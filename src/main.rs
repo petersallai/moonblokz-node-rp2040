@@ -243,8 +243,11 @@ fn provision(
     }
 }
 
-/// Reads `own_node_id` and the signing key from the control plane and builds
-/// the crypto instance; the key goes straight into it and is not kept (FR68).
+/// Reads `own_node_id` and the signing key from the control plane, derives the
+/// blockchain's construction seed from the key and 32 bytes of ring-oscillator
+/// entropy (DEC-377: secret and per-node through the key, fresh per boot
+/// through the entropy), and builds the crypto instance; the key goes straight
+/// into it and is not kept (FR68).
 /// An error (logged) sends the node back to provisioning; it carries whether
 /// `/I_` may erase without an `/E_` confirmation: only an uninitialized
 /// control plane holds nothing to lose.
@@ -254,7 +257,7 @@ fn provision(
 /// may write flash. Out of line, so the control-plane data (about 2 KB) does
 /// not sit in the blockchain task's poll frame.
 #[inline(never)]
-fn load_identity(storage: &mut NodeStorage) -> Result<(u32, Crypto), bool> {
+fn load_identity(storage: &mut NodeStorage) -> Result<(u32, Crypto, [u8; 32]), bool> {
     let own_node_id = match storage.load_control_data() {
         Ok(control) => control.own_node_id,
         Err(StorageError::ControlPlaneUninitialized) => {
@@ -273,8 +276,11 @@ fn load_identity(storage: &mut NodeStorage) -> Result<(u32, Crypto), bool> {
             return Err(false);
         }
     };
+    let mut entropy = [0u8; 32];
+    RoscRng.fill_bytes(&mut entropy);
+    let node_seed = moonblokz_node_runtime::node_seed(&key, &entropy);
     match Crypto::new(key) {
-        Ok(crypto) => Ok((own_node_id, crypto)),
+        Ok(crypto) => Ok((own_node_id, crypto, node_seed)),
         Err(_) => {
             log::error!(
                 "The stored signing key is not valid for this firmware's signature scheme: \
@@ -340,15 +346,13 @@ async fn blockchain_task(flash: Peri<'static, FLASH>) {
         }
     };
 
-    let (own_node_id, crypto) = loop {
+    let (own_node_id, crypto, node_seed) = loop {
         match load_identity(&mut storage) {
             Ok(identity) => break identity,
             Err(erase_armed) => wait_for_initialization(&mut storage, erase_armed).await,
         }
     };
 
-    // Unpredictable, as DEC-230 requires (DEC-296).
-    let prng_seed = RoscRng.next_u64();
     log::info!("Node {} booting the blockchain", own_node_id);
     BOOTED.signal(());
 
@@ -371,7 +375,7 @@ async fn blockchain_task(flash: Peri<'static, FLASH>) {
         &mut storage,
         own_node_id,
         NODE_ZERO_PUBLIC_KEY,
-        prng_seed,
+        node_seed,
         GENESIS_CHAIN_CONFIG,
         LOCAL_COMMANDS.receiver(),
     )

@@ -118,7 +118,7 @@ fn main() -> ! {
         let key = black_box([0u8; PUBLIC_KEY_SIZE]);
         // SAFETY: single-threaded entry, the only reference to SLOT.
         let slot = unsafe { &mut *core::ptr::addr_of_mut!(SLOT) };
-        let bc = Chain::init(slot, crypto, Opaque, config, black_box(5), key, black_box(7));
+        let bc = Chain::init(slot, crypto, Opaque, config, black_box(5), key, black_box([7; 32]));
         probe_restart(bc);
         probe_genesis(bc);
         loop {
