@@ -211,106 +211,6 @@ fn time_support(bc: &mut Chain<'_>, view: SupportView<'_>) -> (u8, u64) {
     (support_code(&outcome), t0.elapsed().as_micros())
 }
 
-/// How a session ended.
-enum End {
-    /// An ERASE or RESTART record at this offset: the caller rebuilds the chain.
-    Rebuild(usize),
-    /// The last record ran.
-    Done,
-}
-
-/// One `Blockchain` lifetime: constructs it in place over `storage`, runs
-/// `initialize_from_storage` (timed; the record that asked for it gets the
-/// line), then replays records until the next ERASE / RESTART.
-///
-/// The slot is a local of this future across the awaits below, so, through
-/// the task's future, it lives in the task's static `TaskStorage`, as in the
-/// node runtime (DEC-290). Each session ends its borrow of `storage`, so the
-/// task can erase it between sessions.
-async fn session(
-    storage: &mut NodeStorage,
-    key: [u8; PRIVATE_KEY_SIZE],
-    own_node_id: u32,
-    start: (usize, u32),
-) -> End {
-    let (mut offset, mut idx) = start;
-    let opening = record_at(offset).map(|(record, _)| record);
-    let mut slot: MaybeUninit<Chain<'_>> = MaybeUninit::uninit();
-    let Ok(crypto) = Crypto::new(key) else {
-        fail(idx, "identity key invalid for this scheme").await;
-    };
-    let chain_config = ChainConfiguration::new(NoopConfigChangeSink, Chain::BUILD_LIMITS);
-    let bc = Blockchain::init(
-        &mut slot,
-        crypto,
-        storage,
-        chain_config,
-        own_node_id,
-        NODE_ZERO_PUBLIC_KEY,
-        BENCH_SEED,
-    );
-    // Load-bearing: keeps `slot` a field of this future (DEC-290).
-    embassy_futures::yield_now().await;
-
-    let (got, us) = time_restart(bc);
-    if let Some(record) = opening {
-        line(format_args!(
-            "R {} {} {} {} us={}",
-            idx, record.kind, record.expect, got, us
-        ))
-        .await;
-        if record.expect != 0 && record.expect != got {
-            fail(idx, "restart outcome").await;
-        }
-        offset = record_at(offset).map_or(offset, |(_, next)| next);
-        idx += 1;
-    }
-
-    while let Some((record, next)) = record_at(offset) {
-        let got = match record.kind {
-            KIND_ERASE | KIND_RESTART => return End::Rebuild(offset),
-            KIND_MARK => {
-                let label = core::str::from_utf8(record.payload).unwrap_or("?");
-                line(format_args!("M {} {}", idx, label)).await;
-                offset = next;
-                idx += 1;
-                continue;
-            }
-            KIND_BLOCK => {
-                let Ok(view) = BlockView::from_bytes(record.payload) else {
-                    fail(idx, "block does not parse").await;
-                };
-                time_block(bc, view)
-            }
-            KIND_TX => {
-                let Some(view) = TransactionView::from_bytes(record.payload) else {
-                    fail(idx, "transaction does not parse").await;
-                };
-                time_transaction(bc, view)
-            }
-            KIND_SUPPORT => {
-                let Some(view) = SupportView::from_bytes(record.payload) else {
-                    fail(idx, "support does not parse").await;
-                };
-                time_support(bc, view)
-            }
-            _ => fail(idx, "unknown record kind").await,
-        };
-        let (code, us) = got;
-        line(format_args!(
-            "R {} {} {} {} us={}",
-            idx, record.kind, record.expect, code, us
-        ))
-        .await;
-        if record.expect != 0 && record.expect != code {
-            fail(idx, "unexpected outcome").await;
-        }
-        offset = next;
-        idx += 1;
-    }
-    End::Done
-}
-
 #[embassy_executor::task]
 async fn bench_task(flash: Peri<'static, FLASH>) {
     let Ok(mut storage) = NodeStorage::new(flash, storage_flash_offset()) else {
@@ -355,11 +255,22 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
     }
 
     stack_paint::paint_core0();
-    loop {
-        let Some((record, _)) = record_at(offset) else {
+    // One iteration per `Blockchain` lifetime ("session"), opened by an ERASE
+    // or RESTART record: construct in place over the storage, run
+    // `initialize_from_storage` (timed, logged under the opening record), then
+    // replay records until the next ERASE / RESTART.
+    //
+    // The slot is a local of this task's own future across the awaits below,
+    // so it lives in the task's static `TaskStorage`, as in the node runtime
+    // (DEC-290) — never in a nested future, which the compiler may build on
+    // the stack and copy (a 190 KB poll frame under bls-min-sig). A fresh slot
+    // per iteration ends the session's borrow of `storage` with the
+    // iteration, so the next ERASE can write it.
+    'sessions: loop {
+        let Some((opening, after_opening)) = record_at(offset) else {
             break;
         };
-        if record.kind == KIND_ERASE {
+        if opening.kind == KIND_ERASE {
             // Not timed: a full erase of the storage region (seconds).
             if storage
                 .init(key, own_node_id, [0u8; INIT_PARAMS_SIZE])
@@ -367,16 +278,80 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
             {
                 fail(idx, "storage init failed").await;
             }
-        } else if record.kind != KIND_RESTART {
+        } else if opening.kind != KIND_RESTART {
             fail(idx, "a session must open with ERASE or RESTART").await;
         }
-        match session(&mut storage, key, own_node_id, (offset, idx)).await {
-            End::Rebuild(next) => {
-                idx += records_between(offset, next);
-                offset = next;
-            }
-            End::Done => break,
+        let mut slot: MaybeUninit<Chain<'_>> = MaybeUninit::uninit();
+        let Ok(crypto) = Crypto::new(key) else {
+            fail(idx, "identity key invalid for this scheme").await;
+        };
+        let chain_config = ChainConfiguration::new(NoopConfigChangeSink, Chain::BUILD_LIMITS);
+        let bc = Blockchain::init(
+            &mut slot,
+            crypto,
+            &mut storage,
+            chain_config,
+            own_node_id,
+            NODE_ZERO_PUBLIC_KEY,
+            BENCH_SEED,
+        );
+        // Load-bearing: keeps `slot` a field of this future (DEC-290).
+        embassy_futures::yield_now().await;
+
+        let (got, us) = time_restart(bc);
+        line(format_args!(
+            "R {} {} {} {} us={}",
+            idx, opening.kind, opening.expect, got, us
+        ))
+        .await;
+        if opening.expect != 0 && opening.expect != got {
+            fail(idx, "restart outcome").await;
         }
+        offset = after_opening;
+        idx += 1;
+
+        while let Some((record, next)) = record_at(offset) {
+            let (code, us) = match record.kind {
+                KIND_ERASE | KIND_RESTART => continue 'sessions,
+                KIND_MARK => {
+                    let label = core::str::from_utf8(record.payload).unwrap_or("?");
+                    line(format_args!("M {} {}", idx, label)).await;
+                    offset = next;
+                    idx += 1;
+                    continue;
+                }
+                KIND_BLOCK => {
+                    let Ok(view) = BlockView::from_bytes(record.payload) else {
+                        fail(idx, "block does not parse").await;
+                    };
+                    time_block(bc, view)
+                }
+                KIND_TX => {
+                    let Some(view) = TransactionView::from_bytes(record.payload) else {
+                        fail(idx, "transaction does not parse").await;
+                    };
+                    time_transaction(bc, view)
+                }
+                KIND_SUPPORT => {
+                    let Some(view) = SupportView::from_bytes(record.payload) else {
+                        fail(idx, "support does not parse").await;
+                    };
+                    time_support(bc, view)
+                }
+                _ => fail(idx, "unknown record kind").await,
+            };
+            line(format_args!(
+                "R {} {} {} {} us={}",
+                idx, record.kind, record.expect, code, us
+            ))
+            .await;
+            if record.expect != 0 && record.expect != code {
+                fail(idx, "unexpected outcome").await;
+            }
+            offset = next;
+            idx += 1;
+        }
+        break;
     }
     line(format_args!(
         "STACK core0 {}",
@@ -384,22 +359,6 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
     ))
     .await;
     line(format_args!("BENCH done")).await;
-}
-
-/// The number of records in `[from, to)`.
-fn records_between(from: usize, to: usize) -> u32 {
-    let mut count = 0;
-    let mut offset = from;
-    while offset < to {
-        match record_at(offset) {
-            Some((_, next)) => {
-                count += 1;
-                offset = next;
-            }
-            None => break,
-        }
-    }
-    count
 }
 
 #[embassy_executor::main]
