@@ -33,7 +33,11 @@ stack reservation. The node build needs the anchor and genesis-config files
                                          (schnorr only: the base is built with
                                          its defaults, older code has no BLS)
 
-Needs the thumbv6m-none-eabi target, arm-none-eabi-size / -nm / -objdump.
+The run fails (DEC-327) when the node ELF links the VM's mnemonic table: a
+device call to `moonblokz_vm::instruction()` (about 592 B) costs the node
+nothing today only through dead-code elimination.
+
+Needs the thumbv6m-none-eabi target, arm-none-eabi-size / -nm / -objdump / -objcopy.
 """
 import argparse, json, math, os, re, shutil, subprocess, sys, tempfile
 
@@ -71,6 +75,9 @@ NODE_ROOTS = re.compile(
     re.M)
 FIT_POINTS = (200, 300)  # node counts the per-node static RAM is measured at
 ROOTS = ["probe_receive", "probe_restart", "probe_genesis", "probe_tick", "probe_support"]
+# DEC-327: mnemonics no other node string contains; any one of them in the
+# node's .rodata, or the `instruction` lookup itself, means the table is linked.
+VM_MNEMONICS = (b"JMPNZ", b"PUSH_U64", b"GETCHAININFO")
 ENTRY = {"probe_receive": "receive_block", "probe_restart": "initialize_from_storage",
          "probe_genesis": "process_genesis", "probe_tick": "on_tick",
          "probe_support": "receive_support"}
@@ -98,6 +105,19 @@ def symbol_size(elf, pattern):
         if len(p) == 4 and re.search(pattern, p[3]):
             return int(p[1], 16)
     return 0
+
+
+def vm_mnemonics(elf, scratch):
+    """The VM mnemonic-table evidence in the node ELF (DEC-327): the mnemonic
+    strings found in .rodata, plus the `instruction` lookup if it is linked."""
+    ro = os.path.join(scratch, "node.rodata.bin")
+    run(["arm-none-eabi-objcopy", "-O", "binary", "--only-section=.rodata", elf, ro], "/")
+    with open(ro, "rb") as fh:
+        data = fh.read()
+    found = [m.decode() for m in VM_MNEMONICS if m in data]
+    if symbol_size(elf, r"\bmoonblokz_vm::instruction\b"):
+        found.append("moonblokz_vm::instruction")
+    return found
 
 
 def flash_of(s):
@@ -130,7 +150,8 @@ def measure(ws, scratch, scheme=None):
             "core1_stack": symbol_size(elf, r"CORE1_STACK"),
             "links_blockchain": symbol_size(elf, r"moonblokz_blockchain") > 0,
             "chain_pool": symbol_size(elf, r"::blockchain_task::POOL$"),
-            "peak": 0, "poll_frame": 0}
+            "peak": 0, "poll_frame": 0,
+            "vm_mnemonics": vm_mnemonics(elf, scratch)}
     if node["links_blockchain"] and not node["chain_pool"]:
         # Fail closed: without the pool the peak and the gate would read 0.
         sys.exit("node ELF links the blockchain but blockchain_task::POOL was not found")
@@ -294,6 +315,9 @@ def main():
     try:
         after = measure(LIVE, os.path.join(scratch, "after"), args.scheme)
         after["scheme"] = args.scheme
+        if after["node"]["vm_mnemonics"]:
+            sys.exit("footprint gate failed (DEC-327): the node links the VM mnemonic table (%s)"
+                     % ", ".join(after["node"]["vm_mnemonics"]))
         if not args.base:
             print(json.dumps(after, indent=2))
             gate = after["budget"] or {}
