@@ -301,13 +301,64 @@ def table(before, after):
     return "\n".join(out)
 
 
+# Story 12.3 (DEC-418): the bench ELF's blockchain entry points, for the node
+# peaks the probe cannot give — `receive_transaction` (not in the probe) and
+# `receive_block`'s continuation path as the board links it.
+# The bench's out-of-line wrapper of each entry point (`src/bin/bench.rs`).
+BENCH_ENTRIES = {"receive_block": "time_block", "receive_transaction": "time_transaction",
+                 "receive_support": "time_support", "initialize_from_storage": "time_restart"}
+
+
+def measure_bench(scratch, scheme, inputs):
+    """Builds the `bench` binary against `inputs/<scheme>` and reports its
+    flash, the deepest task poll, each blockchain entry point's worst-case
+    stack, and the DEC-327 gate on the bench ELF."""
+    d = os.path.join(inputs, scheme)
+    env = dict(os.environ, CARGO_TARGET_DIR=os.path.join(scratch, "target-bench"),
+               MOONBLOKZ_BENCH_INPUTS=d, MOONBLOKZ_NODE_ZERO_PUBLIC_KEY=os.path.join(d, "node-zero.pk"))
+    run(["cargo", "build", "--release", "--no-default-features", "--features", scheme + ",bench",
+         "--bin", "bench"], os.path.join(LIVE, "moonblokz-node-rp2040"), env)
+    elf = os.path.join(scratch, "target-bench", "thumbv6m-none-eabi", "release", "bench")
+    listing = run(["arm-none-eabi-objdump", "-d", "--no-show-raw-insn", elf], "/")
+    dis = os.path.join(scratch, "bench.dis")
+    with open(dis, "w") as fh:
+        fh.write(listing)
+    names = re.findall(r"^[0-9a-f]+ <(\S+)>:$", listing, re.M)
+    result = {"scheme": scheme, "flash": flash_of(sections(elf)),
+              "vm_mnemonics": vm_mnemonics(elf, scratch), "entries": {}}
+    polls = sorted(set(n for n in names if "TaskStorage$LT$F$GT$4poll" in n))
+    targets = [("task_poll", polls)] + [
+        (entry, [n for n in names if n.startswith("_ZN5bench%d%s17h" % (len(f), f))])
+        for entry, f in BENCH_ENTRIES.items()]
+    for label, roots in targets:
+        if not roots:
+            sys.exit("bench ELF: no root found for %s" % label)
+        out = run([sys.executable, "-I", os.path.join(HERE, "stack_depth.py"), dis] + roots, "/")
+        found = [int(d) for d in re.findall(r"worst-case (\d+) B", out)]
+        result["entries"][label] = max(found) if found else None
+    return result
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--base", help="REPO=REF,... for the before workspace")
     ap.add_argument("--json", action="store_true", help="print raw measurements")
     ap.add_argument("--scheme", choices=["schnorr", "bls-min-sig", "bls-min-pk"],
                     default="schnorr", help="signature scheme of the live build")
+    ap.add_argument("--bench-inputs", help="Story 12.3: measure the bench ELF built against "
+                    "DIR/<scheme> (the bench_inputs generator's output) instead of the node")
     args = ap.parse_args()
+    if args.bench_inputs:
+        scratch = tempfile.mkdtemp(prefix="footprint-bench-")
+        try:
+            bench = measure_bench(scratch, args.scheme, os.path.abspath(args.bench_inputs))
+        finally:
+            shutil.rmtree(scratch, ignore_errors=True)
+        print(json.dumps(bench, indent=2))
+        if bench["vm_mnemonics"]:
+            sys.exit("footprint gate failed (DEC-327): the bench links the VM mnemonic table (%s)"
+                     % ", ".join(bench["vm_mnemonics"]))
+        return
     if args.base and args.scheme != "schnorr":
         sys.exit("--base compares schnorr builds only (older code has no BLS)")
     scratch = tempfile.mkdtemp(prefix="footprint-")

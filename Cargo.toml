@@ -21,10 +21,22 @@ bls-min-pk = ["moonblokz-node-runtime/bls-min-pk", "moonblokz-storage/bls-min-pk
 # Paints both cores' stacks and logs their high-water marks, plus a Core 1
 # heartbeat (Story 12.1 AC8). Never in release firmware.
 stack-report = []
+# The Story 12.3 RP2040 timing bench (DEC-418): the `bench` binary, which links
+# the blockchain directly and replays generated inputs over the production
+# profile. Never in the node firmware; the node binary does not use it.
+bench = ["dep:moonblokz-blockchain", "dep:moonblokz-configuration", "dep:moonblokz-chain-types"]
 
 [[bin]]
 name = "moonblokz-node-rp2040"
 path = "src/main.rs"
+test = false
+bench = false
+doc = false
+
+[[bin]]
+name = "bench"
+path = "src/bin/bench.rs"
+required-features = ["bench"]
 test = false
 bench = false
 doc = false
@@ -54,6 +66,12 @@ moonblokz-crypto = { path = "../moonblokz-crypto-lib", default-features = false 
 moonblokz-storage = { path="../moonblokz-storage", default-features = false, features = ["backend-rp2040", "block-size-2016"] }
 
 rp2040-hal = { version = "0.11"}
+
+# Story 12.3 bench only (feature `bench`, DEC-418). The scheme and block-size
+# features reach these through the runtime's forwarding (feature unification).
+moonblokz-blockchain = { path = "../moonblokz-blockchain", default-features = false, optional = true }
+moonblokz-configuration = { path = "../moonblokz-configuration", default-features = false, optional = true }
+moonblokz-chain-types = { path = "../moonblokz-chain-types", default-features = false, optional = true }
 
 [profile.release]
 lto = true

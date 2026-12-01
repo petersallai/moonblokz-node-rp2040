@@ -23,7 +23,7 @@ use embassy_sync::signal::Signal;
 use embassy_time::Timer;
 use moonblokz_crypto::{Crypto, CryptoTrait, PRIVATE_KEY_SIZE, PUBLIC_KEY_SIZE};
 use moonblokz_node_runtime::LocalCommand;
-use moonblokz_storage::{INIT_PARAMS_SIZE, MoonblokzStorage, StorageError, StorageTrait};
+use moonblokz_storage::{INIT_PARAMS_SIZE, StorageError, StorageTrait};
 use static_cell::StaticCell;
 
 /// Raw USB console lines, from the console on Core 1 to Core 0.
@@ -36,10 +36,8 @@ static LOCAL_COMMANDS: Channel<CriticalSectionRawMutex, LocalCommand, 1> = Chann
 /// reads `COMMAND_CHANNEL` at a time.
 static BOOTED: Signal<CriticalSectionRawMutex, ()> = Signal::new();
 
-/// The RP2040 flash size, `__flash_size` in `memory.x`. The backend lays out its
-/// slots from this and the start address of the storage region.
-const FLASH_SIZE: usize = 2048 * 1024;
-type NodeStorage = MoonblokzStorage<FLASH_SIZE>;
+mod profile;
+use profile::*;
 
 /// The chain's trust anchor, node #0's public key, baked at build (FR69,
 /// DEC-291). A file of the wrong size for the scheme is a compile error.
@@ -47,30 +45,6 @@ const NODE_ZERO_PUBLIC_KEY: [u8; PUBLIC_KEY_SIZE] =
     *include_bytes!(env!("MOONBLOKZ_NODE_ZERO_PUBLIC_KEY"));
 /// The genesis chain-config content, used only by node #0's `/G_` (DEC-292).
 static GENESIS_CHAIN_CONFIG: &[u8] = include_bytes!(env!("MOONBLOKZ_GENESIS_CHAIN_CONFIG"));
-
-// The capacity profile per scheme (DEC-254): a `MAX_NODES` whose static RAM and
-// stacks fit 264 KB, beside the architecture §5 defaults. Story 12.1 re-fitted
-// it to 800 / 240 / 95 against the real rp2040 storage and the blockchain task
-// on Core 0; Story 12.2's stack diet restores 1000 / 258 / 211 exactly, the
-// surplus kept as headroom (DEC-300). Keep in step with the footprint probe's
-// `PROFILE_MAX_NODES`.
-#[cfg(feature = "schnorr")]
-const MAX_NODES: usize = 1000;
-#[cfg(feature = "bls-min-sig")]
-const MAX_NODES: usize = 258;
-#[cfg(feature = "bls-min-pk")]
-const MAX_NODES: usize = 211;
-const SNAKE_CHAIN_LENGTH_MAX: u32 = 500;
-const MAX_BLOCKS: usize = 600;
-const MAX_BRANCH_COUNT: usize = 40;
-/// The available-UTXO bitfield in bytes (DEC-318): 32 UTXO outputs per block,
-/// the chain default `max_block_utxo_output`. A chain declaring more is refused.
-const AVAILABLE_UTXO_BYTES: usize = 4;
-/// The mempool (Story 7.3, DEC-351): a 20 160 B compacted buffer and 128
-/// index entries — system-constraints §1's `MEMPOOL_COMPACT_BYTES` /
-/// `MEMPOOL_MAX_ENTRIES`, inside its 24 883 B reservation.
-const MEMPOOL_COMPACT_BYTES: usize = 20_160;
-const MEMPOOL_MAX_ENTRIES: usize = 128;
 
 // Core 1 runs the USB console (later the radio) on its own stack; the
 // blockchain task runs on Core 0's main stack (DEC-289). Measured with the
@@ -454,27 +428,14 @@ async fn main(spawner: Spawner) {
 /// Painted-stack high-water marks for both cores (Story 12.1 AC8). Not built in
 /// release firmware.
 #[cfg(feature = "stack-report")]
+mod stack_paint;
+
+#[cfg(feature = "stack-report")]
 mod stack_report {
     use embassy_time::Timer;
 
+    use super::stack_paint::{GUARD, core0_range, fill, used};
     use super::{CORE1_STACK, CORE1_STACK_SIZE};
-
-    const PAINT: u32 = 0xA5A5_A5A5;
-    /// The MPU guard covers 32 bytes at the bottom of each stack (rounded up to
-    /// a 32-byte boundary); stay clear of it.
-    const GUARD: usize = 64;
-
-    unsafe extern "C" {
-        // cortex-m-rt: Core 0's stack runs from `_stack_start` down to `_stack_end`.
-        static _stack_start: u32;
-        static _stack_end: u32;
-    }
-
-    fn core0_range() -> (usize, usize) {
-        let bottom = core::ptr::addr_of!(_stack_end) as usize + GUARD;
-        let top = core::ptr::addr_of!(_stack_start) as usize;
-        (bottom, top)
-    }
 
     fn core1_range() -> (usize, usize) {
         let bottom = core::ptr::addr_of!(CORE1_STACK) as usize + GUARD;
@@ -484,33 +445,9 @@ mod stack_report {
     /// Paints Core 0's free stack below the current frame and all of Core 1's
     /// stack; Core 1 has not started yet.
     pub fn paint() {
-        let (bottom, _) = core0_range();
-        let below_sp = (cortex_m::register::msp::read() as usize - 256) & !3;
-        fill(bottom, below_sp);
+        super::stack_paint::paint_core0();
         let (bottom, top) = core1_range();
         fill(bottom, top);
-    }
-
-    fn fill(from: usize, to: usize) {
-        let mut word = from as *mut u32;
-        while (word as usize) < to {
-            // SAFETY: the range lies in a stack's unused part (below the live
-            // frame, or Core 1's stack before it starts), word-aligned.
-            unsafe {
-                word.write_volatile(PAINT);
-                word = word.add(1);
-            }
-        }
-    }
-
-    /// Bytes from the lowest overwritten word to the top of the range.
-    fn used((bottom, top): (usize, usize)) -> usize {
-        let mut word = bottom as *const u32;
-        // SAFETY: reads inside the stack range, word-aligned.
-        while (word as usize) < top && unsafe { word.read_volatile() } == PAINT {
-            word = unsafe { word.add(1) };
-        }
-        top - word as usize
     }
 
     /// Logs both high-water marks every 5 s (Core 0).
