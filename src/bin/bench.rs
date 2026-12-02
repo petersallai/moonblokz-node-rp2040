@@ -254,7 +254,9 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
         line(format_args!("SEED {} us={}", i, us)).await;
     }
 
+    line(format_args!("PAINT start")).await;
     stack_paint::paint_core0();
+    line(format_args!("PAINT done")).await;
     // One iteration per `Blockchain` lifetime ("session"), opened by an ERASE
     // or RESTART record: construct in place over the storage, run
     // `initialize_from_storage` (timed, logged under the opening record), then
@@ -270,6 +272,15 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
         let Some((opening, after_opening)) = record_at(offset) else {
             break;
         };
+        // The generator labels each session with a MARK before its opening
+        // record.
+        if opening.kind == KIND_MARK {
+            let label = core::str::from_utf8(opening.payload).unwrap_or("?");
+            line(format_args!("M {} {}", idx, label)).await;
+            offset = after_opening;
+            idx += 1;
+            continue;
+        }
         if opening.kind == KIND_ERASE {
             // Not timed: a full erase of the storage region (seconds).
             if storage

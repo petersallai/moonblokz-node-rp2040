@@ -28,7 +28,7 @@ VOL = '/Volumes/RPI-RP2'
 STORAGE, LENGTH = 0x10000000 + 800 * 1024, 1248 * 1024
 INACTIVITY_S = 3600
 KINDS = {16: 'block', 17: 'tx', 18: 'support', 32: 'restart', 33: 'erase'}
-LINE = re.compile(r'(BENCH .*|SEED \d+ us=\d+|M \d+ .*|R \d+ \d+ \d+ \d+ us=\d+|FAIL .*|STACK core0 \d+)\s*$')
+LINE = re.compile(r'(PAINT \w+|BENCH .*|SEED \d+ us=\d+|M \d+ .*|R \d+ \d+ \d+ \d+ us=\d+|FAIL .*|STACK core0 \d+)\s*$')
 
 
 def ev(scheme, msg):
@@ -148,7 +148,7 @@ def collect(scheme, log_path):
                     continue
                 last = time.time()
                 body = m.group(1)
-                if body.startswith(('M ', 'FAIL', 'BENCH', 'STACK')):
+                if body.startswith(('M ', 'FAIL', 'BENCH', 'STACK', 'PAINT')):
                     ev(scheme, body)
                 if body.startswith('FAIL'):
                     return False
