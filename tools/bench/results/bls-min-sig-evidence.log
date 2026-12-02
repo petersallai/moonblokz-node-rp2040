@@ -1,0 +1,77 @@
+[INFO] bench: BENCH start records=65
+[INFO] bench: SEED 0 us=1340
+[INFO] bench: SEED 1 us=526
+[INFO] bench: SEED 2 us=423
+[INFO] bench: SEED 3 us=403
+[INFO] bench: SEED 4 us=422
+[INFO] bench: SEED 5 us=400
+[INFO] bench: SEED 6 us=418
+[INFO] bench: SEED 7 us=414
+[INFO] bench: PAINT start
+[INFO] bench: PAINT done
+[INFO] bench: M 1 E3 erase
+[INFO] bench: R 2 33 0 1 us=252542
+[INFO] bench: M 3 E3 #1 collecting
+[INFO] bench: R 4 16 2 2 us=13462565
+[INFO] bench: M 5 E3 #0 genesis pass
+[INFO] bench: R 6 16 2 2 us=67286846
+[INFO] bench: M 7 E3 #2 tx
+[INFO] bench: R 8 16 2 2 us=160934719
+[INFO] bench: M 9 E3 #3 tx
+[INFO] bench: R 10 16 2 2 us=26873111
+[INFO] bench: M 11 E3 #4 tx
+[INFO] bench: R 12 16 2 2 us=53690688
+[INFO] bench: M 13 E3 #5 tx
+[INFO] bench: R 14 16 2 2 us=26879952
+[INFO] bench: M 15 E3 #6 tx
+[INFO] bench: R 16 16 2 2 us=26878081
+[INFO] bench: M 17 E3 #7 tx
+[INFO] bench: R 18 16 2 2 us=26877304
+[INFO] bench: M 19 E3 #8 balance
+[INFO] bench: R 20 16 2 2 us=13469374
+[INFO] bench: M 21 E3 #9 config
+[INFO] bench: R 22 16 2 2 us=26879757
+[INFO] bench: M 23 E3 #10 balance
+[INFO] bench: R 24 16 2 2 us=13473512
+[INFO] bench: M 25 E3 #11 tx
+[INFO] bench: R 26 16 2 2 us=26886078
+[INFO] bench: M 27 E3 #12 tx
+[INFO] bench: R 28 16 2 2 us=26882740
+[INFO] bench: M 29 E3 #13 deviation
+[INFO] bench: R 30 16 2 2 us=13475273
+[INFO] bench: M 31 E3 #14 evidence signers=3
+[INFO] bench: R 32 16 2 2 us=31056090
+[INFO] bench: M 33 E4 erase
+[INFO] bench: R 34 33 0 1 us=252620
+[INFO] bench: M 35 E4 #1 collecting
+[INFO] bench: R 36 16 2 2 us=13461180
+[INFO] bench: M 37 E4 #0 genesis pass
+[INFO] bench: R 38 16 2 2 us=67291647
+[INFO] bench: M 39 E4 #2 tx
+[INFO] bench: R 40 16 2 2 us=160933814
+[INFO] bench: M 41 E4 #3 tx
+[INFO] bench: R 42 16 2 2 us=26875687
+[INFO] bench: M 43 E4 #4 tx
+[INFO] bench: R 44 16 2 2 us=67094758
+[INFO] bench: M 45 E4 #5 tx
+[INFO] bench: R 46 16 2 2 us=26877443
+[INFO] bench: M 47 E4 #6 tx
+[INFO] bench: R 48 16 2 2 us=26877882
+[INFO] bench: M 49 E4 #7 tx
+[INFO] bench: R 50 16 2 2 us=26880685
+[INFO] bench: M 51 E4 #8 balance
+[INFO] bench: R 52 16 2 2 us=13473395
+[INFO] bench: M 53 E4 #9 config
+[INFO] bench: R 54 16 2 2 us=26880722
+[INFO] bench: M 55 E4 #10 tx
+[INFO] bench: R 56 16 2 2 us=26878772
+[INFO] bench: M 57 E4 #11 tx
+[INFO] bench: R 58 16 2 2 us=26884676
+[INFO] bench: M 59 E4 #12 tx
+[INFO] bench: R 60 16 2 2 us=26878637
+[INFO] bench: M 61 E4 #13 deviation
+[INFO] bench: R 62 16 2 2 us=26881315
+[INFO] bench: M 63 E4 #14 evidence signers=4
+[INFO] bench: R 64 16 2 2 us=33061312
+[INFO] bench: STACK core0 46944
+[INFO] bench: BENCH done
