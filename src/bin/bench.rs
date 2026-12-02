@@ -223,6 +223,11 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
             count += 1;
             offset = next;
         }
+        // A record whose length runs past the end would otherwise end the
+        // replay early and still print `BENCH done`.
+        if offset != INPUTS.len() {
+            fail(count, "inputs.bin is truncated after this record").await;
+        }
         count
     };
     line(format_args!("BENCH start records={}", records)).await;
@@ -374,7 +379,9 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
 
 #[embassy_executor::main]
 async fn main(spawner: Spawner) {
-    let _ = embassy_rp::install_core0_stack_guard();
+    // The painted Core 0 high-water mark relies on the guard turning an
+    // overflow into a fault; its absence is reported once the console runs.
+    let stack_guard = embassy_rp::install_core0_stack_guard();
     let peripherals = embassy_rp::init(Default::default());
     let usb = peripherals.USB;
     embassy_rp::multicore::spawn_core1(
@@ -389,5 +396,8 @@ async fn main(spawner: Spawner) {
     );
     // Let the host script's terminal connect.
     Timer::after_secs(5).await;
+    if stack_guard.is_err() {
+        line(format_args!("WARN core0 stack guard not installed")).await;
+    }
     spawner.spawn(bench_task(peripherals.FLASH)).unwrap();
 }

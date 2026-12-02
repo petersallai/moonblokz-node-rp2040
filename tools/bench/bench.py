@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """Story 12.3 RP2040 timing bench, unattended (DEC-414..418).
 
-    bench.py <scheme> [--inputs DIR] [--skip-gen] [--summary-only]
+    bench.py <scheme> [--inputs DIR] [--variant evidence] [--tag NAME] [--port DEV]
+             [--skip-gen] [--summary-only]
+
+`--variant evidence` runs the inputs in DIR/<scheme>/evidence/ (D9: the approval
+evidence check at two signer counts); `--tag NAME` names the results
+`<scheme>[-<variant>]-<NAME>` (D10: repeated runs); `--port` picks the console
+when more than one board is attached.
 
 Steps, for one scheme (schnorr | bls-min-sig | bls-min-pk):
   1. generate the bench inputs with moonblokz-blockchain's ignored
@@ -24,11 +30,28 @@ NODE = os.path.abspath(os.path.join(HERE, '..', '..'))
 CHAIN = os.path.abspath(os.path.join(NODE, '..', 'moonblokz-blockchain'))
 RESULTS = os.path.join(HERE, 'results')
 VOL = '/Volumes/RPI-RP2'
-# memory.x: the storage region from 800 KiB to the end of the 2 MiB flash.
-STORAGE, LENGTH = 0x10000000 + 800 * 1024, 1248 * 1024
 INACTIVITY_S = 3600
 KINDS = {16: 'block', 17: 'tx', 18: 'support', 32: 'restart', 33: 'erase'}
-LINE = re.compile(r'(PAINT \w+|BENCH .*|SEED \d+ us=\d+|M \d+ .*|R \d+ \d+ \d+ \d+ us=\d+|FAIL .*|STACK core0 \d+)\s*$')
+LINE = re.compile(r'(PAINT \w+|WARN .*|BENCH .*|SEED \d+ us=\d+|M \d+ .*|R \d+ \d+ \d+ \d+ us=\d+|FAIL .*|STACK core0 \d+)\s*$')
+PORT = None
+
+
+def storage_region():
+    """The storage region (start address, length) from memory.x, so the erase
+    UF2 follows the linker script."""
+    text = open(os.path.join(NODE, 'memory.x')).read()
+
+    def size(expr):
+        expr = expr.strip().replace('K', '*1024').replace('M', '*1024*1024')
+        if not re.fullmatch(r'[0-9a-fA-Fx*+\- ]+', expr):
+            sys.exit(f'memory.x: cannot read size {expr!r}')
+        return eval(expr)  # digits, hex and + - * only (checked above)
+
+    m = re.search(r'FLASH\s*:\s*ORIGIN\s*=\s*(0x[0-9a-fA-F]+)\s*,\s*LENGTH\s*=\s*([^\n]+)', text)
+    st = re.search(r'STORAGE\s*:\s*ORIGIN\s*=\s*ORIGIN\(FLASH\)\s*\+\s*LENGTH\(FLASH\)\s*,\s*LENGTH\s*=\s*([^\n]+)', text)
+    if not m or not st:
+        sys.exit('memory.x: FLASH / STORAGE regions not found in the expected form')
+    return int(m.group(1), 16) + size(m.group(2)), size(st.group(1))
 
 
 def ev(scheme, msg):
@@ -42,17 +65,17 @@ def generate(scheme, inputs):
                    cwd=CHAIN, env=env, check=True)
 
 
-def build(scheme, inputs):
-    d = os.path.join(inputs, scheme)
+def build(scheme, d, name):
     env = dict(os.environ, MOONBLOKZ_BENCH_INPUTS=d,
                MOONBLOKZ_NODE_ZERO_PUBLIC_KEY=os.path.join(d, 'node-zero.pk'))
     subprocess.run(['cargo', 'build', '--release', '--no-default-features', '--features',
                     f'{scheme},bench', '--bin', 'bench'], cwd=NODE, env=env, check=True)
-    elf = os.path.join(NODE, 'target', 'thumbv6m-none-eabi', 'release', 'bench')
+    target = os.environ.get('CARGO_TARGET_DIR', os.path.join(NODE, 'target'))
+    elf = os.path.join(target, 'thumbv6m-none-eabi', 'release', 'bench')
     os.makedirs(RESULTS, exist_ok=True)
-    uf2 = os.path.join(RESULTS, f'{scheme}.uf2')
+    uf2 = os.path.join(RESULTS, f'{name}.uf2')
     subprocess.run(['elf2uf2-rs', elf, uf2], check=True)
-    erase = os.path.join(RESULTS, f'{scheme}.erase.uf2')
+    erase = os.path.join(RESULTS, f'{name}.erase.uf2')
     append_erase(uf2, erase)
     return erase
 
@@ -60,6 +83,7 @@ def build(scheme, inputs):
 def append_erase(src, dst):
     """The firmware UF2 plus 0xFF blocks over the storage region (one copy)."""
     m0_, m1_, mend, = 0x0A324655, 0x9E5D5157, 0x0AB16F30
+    STORAGE, LENGTH = storage_region()
     data = open(src, 'rb').read()
     blocks = []
     for i in range(0, len(data), 512):
@@ -79,7 +103,11 @@ def append_erase(src, dst):
 
 
 def port():
+    if PORT:
+        return PORT if os.path.exists(PORT) else None
     p = glob.glob('/dev/cu.usbmodem*')
+    if len(p) > 1:
+        sys.exit(f'FAILED: more than one board attached ({", ".join(p)}); name one with --port')
     return p[0] if p else None
 
 
@@ -105,12 +133,21 @@ def open_port(timeout=120):
 
 
 def flash(scheme, uf2):
+    # `/BS` can take tens of seconds while Core 0 is inside a BLS verification
+    # (2026-12-02): wait 60 s, sending it once more half way.
+    for attempt in range(2):
+        if os.path.isdir(VOL):
+            break
+        try:
+            fd = open_port(10)
+            os.write(fd, b'/BS\r')
+            os.close(fd)
+        except OSError:
+            pass  # the board is already re-enumerating
+        if wait_for(lambda: os.path.isdir(VOL), 30):
+            break
     if not os.path.isdir(VOL):
-        fd = open_port(10)
-        os.write(fd, b'/BS\r')
-        os.close(fd)
-        if not wait_for(lambda: os.path.isdir(VOL), 30):
-            sys.exit('FAILED: RPI-RP2 did not appear after /BS')
+        sys.exit('FAILED: RPI-RP2 did not appear after /BS (replug holding BOOTSEL)')
     for attempt in range(3):
         time.sleep(2)  # a freshly mounted drive may not take writes yet
         subprocess.run(['cp', '-X', uf2, VOL + '/'], stderr=subprocess.DEVNULL)
@@ -122,9 +159,20 @@ def flash(scheme, uf2):
 
 
 def collect(scheme, log_path):
+    """Collects one run. A reset (re-enumeration, a second `BENCH start`, or a
+    record index that does not advance by one) fails the run: the bench would
+    replay from the start and the log would mix two runs. At `BENCH done` every
+    record index 1..records−1 must have been seen (a dropped console line
+    fails it). Every failure prints the last bench line."""
     fd = open_port()
     ev(scheme, 'console open')
-    buf, last = b'', time.time()
+    buf, last, last_line = b'', time.time(), '(none)'
+    records, expect_idx = None, 1
+
+    def failed(why):
+        ev(scheme, f'FAILED: {why}; last line: {last_line}')
+        return False
+
     with open(log_path, 'w') as log:
         while time.time() - last < INACTIVITY_S:
             try:
@@ -133,10 +181,7 @@ def collect(scheme, log_path):
             except OSError:
                 chunk = None
             if chunk is None or (r and chunk == b''):
-                os.close(fd)  # re-enumeration (a reset): reopen
-                fd = open_port()
-                ev(scheme, 'port reopened (the board reset?)')
-                continue
+                return failed('the console closed (the board reset or dropped off USB)')
             buf += chunk
             while b'\n' in buf:
                 raw, buf = buf.split(b'\n', 1)
@@ -148,14 +193,25 @@ def collect(scheme, log_path):
                     continue
                 last = time.time()
                 body = m.group(1)
-                if body.startswith(('M ', 'FAIL', 'BENCH', 'STACK', 'PAINT')):
+                if body.startswith(('M ', 'FAIL', 'BENCH', 'STACK', 'PAINT', 'WARN')):
                     ev(scheme, body)
+                if body.startswith('BENCH start'):
+                    if records is not None:
+                        return failed('a second BENCH start (the board reset)')
+                    records = int(body.split('records=')[1])
+                elif body.startswith(('M ', 'R ')):
+                    idx = int(body.split()[1])
+                    if idx != expect_idx:
+                        return failed(f'record {expect_idx} expected, {idx} seen (a lost line or a reset)')
+                    expect_idx += 1
                 if body.startswith('FAIL'):
-                    return False
+                    return failed('the bench reported a failure')
                 if body == 'BENCH done':
+                    if records is None or expect_idx != records:
+                        return failed(f'BENCH done after {expect_idx - 1} of {records} records')
                     return True
-    ev(scheme, f'FAILED: no bench line for {INACTIVITY_S} s')
-    return False
+                last_line = body
+    return failed(f'no bench line for {INACTIVITY_S} s')
 
 
 def summarize(scheme, log_path):
@@ -197,29 +253,39 @@ def summarize(scheme, log_path):
             out.append(f"| {p['label']} | {KINDS.get(kind, kind)} | {len(t)} | {outcomes} | "
                        f'{min(t)} | {statistics.median(t)} | {max(t)} | {idxs} |')
     out += ['', 'Per-record times are in the log (`R <idx> <kind> <expect> <got> us=<t>`).', '']
-    path = os.path.join(RESULTS, f'{scheme}.summary.md')
+    path = os.path.splitext(log_path)[0] + '.summary.md'
     open(path, 'w').write('\n'.join(out))
     ev(scheme, f'summary: {path}')
 
 
 def main():
+    global PORT
     ap = argparse.ArgumentParser()
     ap.add_argument('scheme', choices=['schnorr', 'bls-min-sig', 'bls-min-pk'])
     ap.add_argument('--inputs', default=os.path.join(NODE, 'target', 'bench-inputs'))
+    ap.add_argument('--variant', choices=['evidence'])
+    ap.add_argument('--tag')
+    ap.add_argument('--port')
     ap.add_argument('--skip-gen', action='store_true')
     ap.add_argument('--summary-only', action='store_true')
     a = ap.parse_args()
+    PORT = a.port
     os.makedirs(RESULTS, exist_ok=True)
-    log_path = os.path.join(RESULTS, f'{a.scheme}.log')
+    name = '-'.join(x for x in (a.scheme, a.variant, a.tag) if x)
+    log_path = os.path.join(RESULTS, f'{name}.log')
+    inputs = os.path.join(os.path.abspath(a.inputs), a.scheme, *( [a.variant] if a.variant else []))
     if not a.summary_only:
         if not a.skip_gen:
             generate(a.scheme, os.path.abspath(a.inputs))
-        uf2 = build(a.scheme, os.path.abspath(a.inputs))
-        flash(a.scheme, uf2)
-        ok = collect(a.scheme, log_path)
-        summarize(a.scheme, log_path)
+        uf2 = build(a.scheme, inputs, name)
+        counts = os.path.join(inputs, 'counts.tsv')
+        if os.path.exists(counts):
+            open(os.path.join(RESULTS, f'{name}.counts.tsv'), 'w').write(open(counts).read())
+        flash(name, uf2)
+        ok = collect(name, log_path)
+        summarize(name, log_path)
         sys.exit(0 if ok else 1)
-    summarize(a.scheme, log_path)
+    summarize(name, log_path)
 
 
 if __name__ == '__main__':

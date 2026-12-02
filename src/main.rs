@@ -425,11 +425,12 @@ async fn main(spawner: Spawner) {
     }
 }
 
-/// Painted-stack high-water marks for both cores (Story 12.1 AC8). Not built in
-/// release firmware.
+/// The painted-stack helpers, shared with the Story 12.3 bench.
 #[cfg(feature = "stack-report")]
 mod stack_paint;
 
+/// Painted-stack high-water marks for both cores (Story 12.1 AC8). Not built in
+/// release firmware.
 #[cfg(feature = "stack-report")]
 mod stack_report {
     use embassy_time::Timer;

@@ -324,10 +324,15 @@ def measure_bench(scratch, scheme, inputs):
     with open(dis, "w") as fh:
         fh.write(listing)
     names = re.findall(r"^[0-9a-f]+ <(\S+)>:$", listing, re.M)
+    # The flash includes the embedded `inputs.bin`; its size is reported beside
+    # it, so the bench's code size is `flash − inputs_bytes`.
     result = {"scheme": scheme, "flash": flash_of(sections(elf)),
+              "inputs_bytes": os.path.getsize(os.path.join(d, "inputs.bin")),
               "vm_mnemonics": vm_mnemonics(elf, scratch), "entries": {}}
     polls = sorted(set(n for n in names if "TaskStorage$LT$F$GT$4poll" in n))
-    targets = [("task_poll", polls)] + [
+    # `deepest_task_poll`: the deepest `TaskStorage::poll` of the ELF, Core 1's
+    # console tasks included — the bench task's is the deepest in practice.
+    targets = [("deepest_task_poll", polls)] + [
         (entry, [n for n in names if n.startswith("_ZN5bench%d%s17h" % (len(f), f))])
         for entry, f in BENCH_ENTRIES.items()]
     for label, roots in targets:
@@ -349,6 +354,8 @@ def main():
                     "DIR/<scheme> (the bench_inputs generator's output) instead of the node")
     args = ap.parse_args()
     if args.bench_inputs:
+        if args.base:
+            sys.exit("--bench-inputs measures the bench ELF only; it does not take --base")
         scratch = tempfile.mkdtemp(prefix="footprint-bench-")
         try:
             bench = measure_bench(scratch, args.scheme, os.path.abspath(args.bench_inputs))
