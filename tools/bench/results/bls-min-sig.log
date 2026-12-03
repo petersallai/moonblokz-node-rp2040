@@ -1,0 +1,340 @@
+[INFO] bench: BENCH start records=328
+[INFO] bench: SEED 0 us=1334
+[INFO] bench: SEED 1 us=481
+[INFO] bench: SEED 2 us=379
+[INFO] bench: SEED 3 us=362
+[INFO] bench: SEED 4 us=341
+[INFO] bench: SEED 5 us=364
+[INFO] bench: SEED 6 us=363
+[INFO] bench: SEED 7 us=361
+[INFO] bench: PAINT start
+[INFO] bench: PAINT done
+[INFO] bench: M 1 A erase
+[INFO] bench: R 2 33 0 1 us=252560
+[INFO] bench: M 3 A #1 collecting
+[INFO] bench: R 4 16 2 2 us=13471736
+[INFO] bench: M 5 A #0 genesis pass
+[INFO] bench: R 6 16 2 2 us=67331953
+[INFO] bench: M 7 A #2 tx
+[INFO] bench: R 8 16 2 2 us=161054348
+[INFO] bench: M 9 A #3 tx
+[INFO] bench: R 10 16 2 2 us=26894511
+[INFO] bench: M 11 A #4 tx
+[INFO] bench: R 12 16 2 2 us=53727611
+[INFO] bench: M 13 A #5 tx
+[INFO] bench: R 14 16 2 2 us=26897222
+[INFO] bench: M 15 A #6 tx
+[INFO] bench: R 16 16 2 2 us=26894370
+[INFO] bench: M 17 A #7 tx
+[INFO] bench: R 18 16 2 2 us=26895374
+[INFO] bench: M 19 A #8 balance
+[INFO] bench: R 20 16 2 2 us=13479638
+[INFO] bench: M 21 A #9 config
+[INFO] bench: R 22 16 2 2 us=26896116
+[INFO] bench: M 23 A #10 balance
+[INFO] bench: R 24 16 2 2 us=13485011
+[INFO] bench: M 25 A #11 tx
+[INFO] bench: R 26 16 2 2 us=26901755
+[INFO] bench: M 27 A restart genesis-anchored 12
+[INFO] bench: R 28 32 2 2 us=389480077
+[INFO] bench: M 29 A #12 tx
+[INFO] bench: R 30 16 2 2 us=26900194
+[INFO] bench: M 31 A #13 deviation
+[INFO] bench: R 32 16 2 2 us=13482541
+[INFO] bench: M 33 A support member x3
+[INFO] bench: R 34 18 1 1 us=13425308
+[INFO] bench: R 35 18 1 1 us=13425204
+[INFO] bench: R 36 18 1 1 us=13425781
+[INFO] bench: M 37 A support non-member
+[INFO] bench: R 38 18 2 2 us=7715
+[INFO] bench: M 39 A support duplicate
+[INFO] bench: R 40 18 2 2 us=779
+[INFO] bench: M 41 A #14 evidence
+[INFO] bench: R 42 16 2 2 us=31081239
+[INFO] bench: M 43 A #15 tx
+[INFO] bench: R 44 16 2 2 us=26897822
+[INFO] bench: M 45 A #16 balance
+[INFO] bench: R 46 16 2 2 us=13482598
+[INFO] bench: M 47 S #17 config replay
+[INFO] bench: R 48 16 2 2 us=26897561
+[INFO] bench: M 49 S #18 balance replay
+[INFO] bench: R 50 16 2 2 us=13492015
+[INFO] bench: M 51 S #19 scan n=1 d=1 r=0
+[INFO] bench: R 52 16 2 2 us=26900699
+[INFO] bench: M 53 S #20 scan n=1 d=8 r=2
+[INFO] bench: R 54 16 2 2 us=26908843
+[INFO] bench: M 55 S #21 scan n=22 d=8 r=3
+[INFO] bench: R 56 16 2 2 us=308661181
+[INFO] bench: M 57 S #22 scan n=1 d=2 r=1
+[INFO] bench: R 58 16 2 2 us=26900701
+[INFO] bench: M 59 S #23 scan n=1 d=3 r=2
+[INFO] bench: R 60 16 2 2 us=26907442
+[INFO] bench: M 61 S #24 scan n=1 d=4 r=3
+[INFO] bench: R 62 16 2 2 us=26909521
+[INFO] bench: M 63 S #25 config replay
+[INFO] bench: R 64 16 2 2 us=26893635
+[INFO] bench: M 65 S #26 balance replay
+[INFO] bench: R 66 16 2 2 us=13482499
+[INFO] bench: M 67 S #27 scan n=1 d=5 r=2
+[INFO] bench: R 68 16 2 2 us=26907394
+[INFO] bench: M 69 S #28 scan n=1 d=6 r=3
+[INFO] bench: R 70 16 2 2 us=26907806
+[INFO] bench: M 71 S #29 scan n=1 d=7 r=4
+[INFO] bench: R 72 16 2 2 us=26911641
+[INFO] bench: M 73 S #30 scan n=1 d=8 r=5
+[INFO] bench: R 74 16 2 2 us=26911250
+[INFO] bench: M 75 S #31 scan n=22 d=8 r=5
+[INFO] bench: R 76 16 2 2 us=308669963
+[INFO] bench: M 77 S #32 scan n=1 d=1 r=0
+[INFO] bench: R 78 16 2 2 us=26899683
+[INFO] bench: M 79 M #33 config replay
+[INFO] bench: R 80 16 2 2 us=26898078
+[INFO] bench: M 81 M #34 balance replay
+[INFO] bench: R 82 16 2 2 us=13485199
+[INFO] bench: M 83 M tx accept anchor h x80
+[INFO] bench: R 84 17 2 2 us=13417331
+[INFO] bench: R 85 17 2 2 us=13417200
+[INFO] bench: R 86 17 2 2 us=13416124
+[INFO] bench: R 87 17 2 2 us=13416851
+[INFO] bench: R 88 17 2 2 us=13417384
+[INFO] bench: R 89 17 2 2 us=13416801
+[INFO] bench: R 90 17 2 2 us=13416790
+[INFO] bench: R 91 17 2 2 us=13417716
+[INFO] bench: R 92 17 2 2 us=13416810
+[INFO] bench: R 93 17 2 2 us=13418146
+[INFO] bench: R 94 17 2 2 us=13417575
+[INFO] bench: R 95 17 2 2 us=13416160
+[INFO] bench: R 96 17 2 2 us=13416602
+[INFO] bench: R 97 17 2 2 us=13418170
+[INFO] bench: R 98 17 2 2 us=13418986
+[INFO] bench: R 99 17 2 2 us=13417610
+[INFO] bench: R 100 17 2 2 us=13418234
+[INFO] bench: R 101 17 2 2 us=13416089
+[INFO] bench: R 102 17 2 2 us=13417756
+[INFO] bench: R 103 17 2 2 us=13418208
+[INFO] bench: R 104 17 2 2 us=13416878
+[INFO] bench: R 105 17 2 2 us=13416436
+[INFO] bench: R 106 17 2 2 us=13418203
+[INFO] bench: R 107 17 2 2 us=13416422
+[INFO] bench: R 108 17 2 2 us=13415696
+[INFO] bench: R 109 17 2 2 us=13416359
+[INFO] bench: R 110 17 2 2 us=13417821
+[INFO] bench: R 111 17 2 2 us=13416562
+[INFO] bench: R 112 17 2 2 us=13415831
+[INFO] bench: R 113 17 2 2 us=13416878
+[INFO] bench: R 114 17 2 2 us=13416817
+[INFO] bench: R 115 17 2 2 us=13416147
+[INFO] bench: R 116 17 2 2 us=13417493
+[INFO] bench: R 117 17 2 2 us=13415377
+[INFO] bench: R 118 17 2 2 us=13416632
+[INFO] bench: R 119 17 2 2 us=13417247
+[INFO] bench: R 120 17 2 2 us=13416808
+[INFO] bench: R 121 17 2 2 us=13416814
+[INFO] bench: R 122 17 2 2 us=13417561
+[INFO] bench: R 123 17 2 2 us=13417219
+[INFO] bench: R 124 17 2 2 us=13418431
+[INFO] bench: R 125 17 2 2 us=13417488
+[INFO] bench: R 126 17 2 2 us=13418839
+[INFO] bench: R 127 17 2 2 us=13417436
+[INFO] bench: R 128 17 2 2 us=13415295
+[INFO] bench: R 129 17 2 2 us=13415586
+[INFO] bench: R 130 17 2 2 us=13416788
+[INFO] bench: R 131 17 2 2 us=13416224
+[INFO] bench: R 132 17 2 2 us=13417437
+[INFO] bench: R 133 17 2 2 us=13417720
+[INFO] bench: R 134 17 2 2 us=13414933
+[INFO] bench: R 135 17 2 2 us=13417970
+[INFO] bench: R 136 17 2 2 us=13417695
+[INFO] bench: R 137 17 2 2 us=13417734
+[INFO] bench: R 138 17 2 2 us=13415925
+[INFO] bench: R 139 17 2 2 us=13417022
+[INFO] bench: R 140 17 2 2 us=13417562
+[INFO] bench: R 141 17 2 2 us=13415687
+[INFO] bench: R 142 17 2 2 us=13417348
+[INFO] bench: R 143 17 2 2 us=13417125
+[INFO] bench: R 144 17 2 2 us=13414627
+[INFO] bench: R 145 17 2 2 us=13417666
+[INFO] bench: R 146 17 2 2 us=13417609
+[INFO] bench: R 147 17 2 2 us=13416260
+[INFO] bench: R 148 17 2 2 us=13418100
+[INFO] bench: R 149 17 2 2 us=13417031
+[INFO] bench: R 150 17 2 2 us=13418041
+[INFO] bench: R 151 17 2 2 us=13417598
+[INFO] bench: R 152 17 2 2 us=13418680
+[INFO] bench: R 153 17 2 2 us=13418118
+[INFO] bench: R 154 17 2 2 us=13417399
+[INFO] bench: R 155 17 2 2 us=13416845
+[INFO] bench: R 156 17 2 2 us=13417469
+[INFO] bench: R 157 17 2 2 us=13417880
+[INFO] bench: R 158 17 2 2 us=13416189
+[INFO] bench: R 159 17 2 2 us=13418686
+[INFO] bench: R 160 17 2 2 us=13416909
+[INFO] bench: R 161 17 2 2 us=13415858
+[INFO] bench: R 162 17 2 2 us=13416701
+[INFO] bench: R 163 17 2 2 us=13416612
+[INFO] bench: M 164 M tx accept anchor h+1-W x8
+[INFO] bench: R 165 17 2 2 us=13430922
+[INFO] bench: R 166 17 2 2 us=13431919
+[INFO] bench: R 167 17 2 2 us=13430704
+[INFO] bench: R 168 17 2 2 us=13429585
+[INFO] bench: R 169 17 2 2 us=13431394
+[INFO] bench: R 170 17 2 2 us=13430841
+[INFO] bench: R 171 17 2 2 us=13430817
+[INFO] bench: R 172 17 2 2 us=13430315
+[INFO] bench: M 173 M tx accept high fee x4
+[INFO] bench: R 174 17 2 2 us=13417416
+[INFO] bench: R 175 17 2 2 us=13418168
+[INFO] bench: R 176 17 2 2 us=13416706
+[INFO] bench: R 177 17 2 2 us=13417368
+[INFO] bench: M 178 M tx defer unknown node x12
+[INFO] bench: R 179 17 5 5 us=1786
+[INFO] bench: R 180 17 5 5 us=1592
+[INFO] bench: R 181 17 5 5 us=1530
+[INFO] bench: R 182 17 5 5 us=1554
+[INFO] bench: R 183 17 5 5 us=1528
+[INFO] bench: R 184 17 5 5 us=1529
+[INFO] bench: R 185 17 5 5 us=1562
+[INFO] bench: R 186 17 5 5 us=1573
+[INFO] bench: R 187 17 5 5 us=1577
+[INFO] bench: R 188 17 5 5 us=1577
+[INFO] bench: R 189 17 5 5 us=1562
+[INFO] bench: R 190 17 5 5 us=1569
+[INFO] bench: M 191 M tx defer short balance x12
+[INFO] bench: R 192 17 5 5 us=13418535
+[INFO] bench: R 193 17 5 5 us=13416096
+[INFO] bench: R 194 17 5 5 us=13416828
+[INFO] bench: R 195 17 5 5 us=13417341
+[INFO] bench: R 196 17 5 5 us=13416866
+[INFO] bench: R 197 17 5 5 us=13415928
+[INFO] bench: R 198 17 5 5 us=13416426
+[INFO] bench: R 199 17 5 5 us=13417819
+[INFO] bench: R 200 17 5 5 us=13417291
+[INFO] bench: R 201 17 5 5 us=13416955
+[INFO] bench: R 202 17 5 5 us=13417720
+[INFO] bench: R 203 17 5 5 us=13417536
+[INFO] bench: M 204 M tx defer vote target x12
+[INFO] bench: R 205 17 5 5 us=13417483
+[INFO] bench: R 206 17 5 5 us=13417896
+[INFO] bench: R 207 17 5 5 us=13417698
+[INFO] bench: R 208 17 5 5 us=13418199
+[INFO] bench: R 209 17 5 5 us=13417587
+[INFO] bench: R 210 17 5 5 us=13417628
+[INFO] bench: R 211 17 5 5 us=13416696
+[INFO] bench: R 212 17 5 5 us=13418869
+[INFO] bench: R 213 17 5 5 us=13416879
+[INFO] bench: R 214 17 5 5 us=13417220
+[INFO] bench: R 215 17 5 5 us=13418247
+[INFO] bench: R 216 17 5 5 us=13417761
+[INFO] bench: M 217 M tx duplicate in mempool x2
+[INFO] bench: R 218 17 4 4 us=331
+[INFO] bench: R 219 17 4 4 us=206
+[INFO] bench: M 220 M tx reject bad signature
+[INFO] bench: R 221 17 6 6 us=13414751
+[INFO] bench: M 222 M tx reject fee below minimum
+[INFO] bench: R 223 17 6 6 us=1216
+[INFO] bench: M 224 M tx reject anchor below window
+[INFO] bench: R 225 17 6 6 us=145
+[INFO] bench: M 226 M tx already confirmed
+[INFO] bench: R 227 17 3 3 us=4535
+[INFO] bench: M 228 M #35 pool block 13 tx
+[INFO] bench: R 229 16 2 2 us=13552489
+[INFO] bench: M 230 M tx accept high fee x3
+[INFO] bench: R 231 17 2 2 us=13417078
+[INFO] bench: R 232 17 2 2 us=13418684
+[INFO] bench: R 233 17 2 2 us=13417438
+[INFO] bench: M 234 M #36 pool block FR13
+[INFO] bench: R 235 16 4 4 us=13543486
+[INFO] bench: M 236 M restart window-anchored W8
+[INFO] bench: R 237 32 2 2 us=818821861
+[INFO] bench: M 238 B erase
+[INFO] bench: R 239 33 0 1 us=252692
+[INFO] bench: M 240 B #5 tx
+[INFO] bench: R 241 16 2 2 us=56722
+[INFO] bench: M 242 B #6 tx
+[INFO] bench: R 243 16 2 2 us=61316
+[INFO] bench: M 244 B #7 tx
+[INFO] bench: R 245 16 2 2 us=59363
+[INFO] bench: M 246 B #8 balance
+[INFO] bench: R 247 16 2 2 us=62120
+[INFO] bench: M 248 B #9 config
+[INFO] bench: R 249 16 2 2 us=13471253
+[INFO] bench: M 250 B #10 balance
+[INFO] bench: R 251 16 2 2 us=60881
+[INFO] bench: M 252 B #11 tx
+[INFO] bench: R 253 16 2 2 us=59725
+[INFO] bench: M 254 B #12 tx
+[INFO] bench: R 255 16 2 2 us=62384
+[INFO] bench: M 256 B #13 balance
+[INFO] bench: R 257 16 2 2 us=56532
+[INFO] bench: M 258 B #14 evidence
+[INFO] bench: R 259 16 2 2 us=60547
+[INFO] bench: M 260 B #15 tx
+[INFO] bench: R 261 16 2 2 us=55822
+[INFO] bench: M 262 B #16 balance
+[INFO] bench: R 263 16 2 2 us=165533826
+[INFO] bench: M 264 B restart window-anchored W8
+[INFO] bench: R 265 32 2 2 us=179030679
+[INFO] bench: M 266 C erase
+[INFO] bench: R 267 33 0 1 us=252712
+[INFO] bench: M 268 C #10 tx
+[INFO] bench: R 269 16 2 2 us=56636
+[INFO] bench: M 270 C #11 tx
+[INFO] bench: R 271 16 2 2 us=61371
+[INFO] bench: M 272 C #12 tx
+[INFO] bench: R 273 16 2 2 us=58306
+[INFO] bench: M 274 C #13 tx
+[INFO] bench: R 275 16 2 2 us=60532
+[INFO] bench: M 276 C #14 tx
+[INFO] bench: R 277 16 2 2 us=58225
+[INFO] bench: M 278 C #15 tx
+[INFO] bench: R 279 16 2 2 us=61713
+[INFO] bench: M 280 C #16 balance
+[INFO] bench: R 281 16 2 2 us=58931
+[INFO] bench: M 282 C #17 config
+[INFO] bench: R 283 16 2 2 us=13476189
+[INFO] bench: M 284 C #18 tx
+[INFO] bench: R 285 16 2 2 us=58093
+[INFO] bench: M 286 C #19 tx
+[INFO] bench: R 287 16 2 2 us=60596
+[INFO] bench: M 288 C #20 tx
+[INFO] bench: R 289 16 2 2 us=60062
+[INFO] bench: M 290 C #21 tx
+[INFO] bench: R 291 16 2 2 us=62378
+[INFO] bench: M 292 C #22 tx
+[INFO] bench: R 293 16 2 2 us=60319
+[INFO] bench: M 294 C #23 tx
+[INFO] bench: R 295 16 2 2 us=63919
+[INFO] bench: M 296 C #24 tx
+[INFO] bench: R 297 16 2 2 us=58863
+[INFO] bench: M 298 C #25 tx
+[INFO] bench: R 299 16 2 2 us=61008
+[INFO] bench: M 300 C #26 tx
+[INFO] bench: R 301 16 2 2 us=60374
+[INFO] bench: M 302 C #27 tx
+[INFO] bench: R 303 16 2 2 us=62244
+[INFO] bench: M 304 C #28 tx
+[INFO] bench: R 305 16 2 2 us=58920
+[INFO] bench: M 306 C #29 tx
+[INFO] bench: R 307 16 2 2 us=61175
+[INFO] bench: M 308 C #30 deviation
+[INFO] bench: R 309 16 2 2 us=56989
+[INFO] bench: M 310 C #31 evidence
+[INFO] bench: R 311 16 2 2 us=60917
+[INFO] bench: M 312 C #32 balance
+[INFO] bench: R 313 16 2 2 us=56872
+[INFO] bench: M 314 C #33 config
+[INFO] bench: R 315 16 2 2 us=447404056
+[INFO] bench: M 316 C restart window-anchored W16
+[INFO] bench: R 317 32 2 2 us=447550015
+[INFO] bench: M 318 T #34 scan n=1 d=16 r=12
+[INFO] bench: R 319 16 2 2 us=26928901
+[INFO] bench: M 320 T #35 scan n=22 d=16 r=12
+[INFO] bench: R 321 16 2 2 us=308687763
+[INFO] bench: M 322 T #36 scan n=1 d=8 r=4
+[INFO] bench: R 323 16 2 2 us=26911654
+[INFO] bench: M 324 T #37 scan n=1 d=16 r=12
+[INFO] bench: R 325 16 2 2 us=26930366
+[INFO] bench: M 326 T #38 scan n=22 d=16 r=12
+[INFO] bench: R 327 16 2 2 us=308688959
+[INFO] bench: STACK core0 61952
+[INFO] bench: BENCH done

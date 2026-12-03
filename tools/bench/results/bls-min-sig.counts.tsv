@@ -1,0 +1,228 @@
+idx	kind	label	block_sigs	tx_sigs	aggregates	scan_reads
+2	33	A erase	0	0	0	0
+4	16	A #1 collecting	0	0	0	0
+6	16	A #0 genesis pass	2	2	0	0
+8	16	A #2 tx	1	6	0	0
+10	16	A #3 tx	1	1	0	0
+12	16	A #4 tx	1	3	0	0
+14	16	A #5 tx	1	1	0	0
+16	16	A #6 tx	1	1	0	0
+18	16	A #7 tx	1	1	0	0
+20	16	A #8 balance	1	0	0	0
+22	16	A #9 config	1	0	0	0
+24	16	A #10 balance	1	0	0	0
+26	16	A #11 tx	1	1	0	0
+28	32	A restart genesis-anchored 12	12	16	0	0
+30	16	A #12 tx	1	1	0	0
+32	16	A #13 deviation	1	0	0	0
+34	18	A support member x3	0	0	0	0
+35	18	A support member x3	0	0	0	0
+36	18	A support member x3	0	0	0	0
+38	18	A support non-member	0	0	0	0
+40	18	A support duplicate	0	0	0	0
+42	16	A #14 evidence	1	0	1	0
+44	16	A #15 tx	1	1	0	0
+46	16	A #16 balance	1	0	0	0
+48	16	S #17 config replay	1	0	0	0
+50	16	S #18 balance replay	1	0	0	0
+52	16	S #19 scan n=1 d=1 r=0	1	1	0	0
+54	16	S #20 scan n=1 d=8 r=2	1	1	0	2
+56	16	S #21 scan n=22 d=8 r=3	1	22	0	3
+58	16	S #22 scan n=1 d=2 r=1	1	1	0	1
+60	16	S #23 scan n=1 d=3 r=2	1	1	0	2
+62	16	S #24 scan n=1 d=4 r=3	1	1	0	3
+64	16	S #25 config replay	1	0	0	0
+66	16	S #26 balance replay	1	0	0	0
+68	16	S #27 scan n=1 d=5 r=2	1	1	0	2
+70	16	S #28 scan n=1 d=6 r=3	1	1	0	3
+72	16	S #29 scan n=1 d=7 r=4	1	1	0	4
+74	16	S #30 scan n=1 d=8 r=5	1	1	0	5
+76	16	S #31 scan n=22 d=8 r=5	1	22	0	5
+78	16	S #32 scan n=1 d=1 r=0	1	1	0	0
+80	16	M #33 config replay	1	0	0	0
+82	16	M #34 balance replay	1	0	0	0
+84	17	M tx accept anchor h x80	0	1	0	0
+85	17	M tx accept anchor h x80	0	1	0	0
+86	17	M tx accept anchor h x80	0	1	0	0
+87	17	M tx accept anchor h x80	0	1	0	0
+88	17	M tx accept anchor h x80	0	1	0	0
+89	17	M tx accept anchor h x80	0	1	0	0
+90	17	M tx accept anchor h x80	0	1	0	0
+91	17	M tx accept anchor h x80	0	1	0	0
+92	17	M tx accept anchor h x80	0	1	0	0
+93	17	M tx accept anchor h x80	0	1	0	0
+94	17	M tx accept anchor h x80	0	1	0	0
+95	17	M tx accept anchor h x80	0	1	0	0
+96	17	M tx accept anchor h x80	0	1	0	0
+97	17	M tx accept anchor h x80	0	1	0	0
+98	17	M tx accept anchor h x80	0	1	0	0
+99	17	M tx accept anchor h x80	0	1	0	0
+100	17	M tx accept anchor h x80	0	1	0	0
+101	17	M tx accept anchor h x80	0	1	0	0
+102	17	M tx accept anchor h x80	0	1	0	0
+103	17	M tx accept anchor h x80	0	1	0	0
+104	17	M tx accept anchor h x80	0	1	0	0
+105	17	M tx accept anchor h x80	0	1	0	0
+106	17	M tx accept anchor h x80	0	1	0	0
+107	17	M tx accept anchor h x80	0	1	0	0
+108	17	M tx accept anchor h x80	0	1	0	0
+109	17	M tx accept anchor h x80	0	1	0	0
+110	17	M tx accept anchor h x80	0	1	0	0
+111	17	M tx accept anchor h x80	0	1	0	0
+112	17	M tx accept anchor h x80	0	1	0	0
+113	17	M tx accept anchor h x80	0	1	0	0
+114	17	M tx accept anchor h x80	0	1	0	0
+115	17	M tx accept anchor h x80	0	1	0	0
+116	17	M tx accept anchor h x80	0	1	0	0
+117	17	M tx accept anchor h x80	0	1	0	0
+118	17	M tx accept anchor h x80	0	1	0	0
+119	17	M tx accept anchor h x80	0	1	0	0
+120	17	M tx accept anchor h x80	0	1	0	0
+121	17	M tx accept anchor h x80	0	1	0	0
+122	17	M tx accept anchor h x80	0	1	0	0
+123	17	M tx accept anchor h x80	0	1	0	0
+124	17	M tx accept anchor h x80	0	1	0	0
+125	17	M tx accept anchor h x80	0	1	0	0
+126	17	M tx accept anchor h x80	0	1	0	0
+127	17	M tx accept anchor h x80	0	1	0	0
+128	17	M tx accept anchor h x80	0	1	0	0
+129	17	M tx accept anchor h x80	0	1	0	0
+130	17	M tx accept anchor h x80	0	1	0	0
+131	17	M tx accept anchor h x80	0	1	0	0
+132	17	M tx accept anchor h x80	0	1	0	0
+133	17	M tx accept anchor h x80	0	1	0	0
+134	17	M tx accept anchor h x80	0	1	0	0
+135	17	M tx accept anchor h x80	0	1	0	0
+136	17	M tx accept anchor h x80	0	1	0	0
+137	17	M tx accept anchor h x80	0	1	0	0
+138	17	M tx accept anchor h x80	0	1	0	0
+139	17	M tx accept anchor h x80	0	1	0	0
+140	17	M tx accept anchor h x80	0	1	0	0
+141	17	M tx accept anchor h x80	0	1	0	0
+142	17	M tx accept anchor h x80	0	1	0	0
+143	17	M tx accept anchor h x80	0	1	0	0
+144	17	M tx accept anchor h x80	0	1	0	0
+145	17	M tx accept anchor h x80	0	1	0	0
+146	17	M tx accept anchor h x80	0	1	0	0
+147	17	M tx accept anchor h x80	0	1	0	0
+148	17	M tx accept anchor h x80	0	1	0	0
+149	17	M tx accept anchor h x80	0	1	0	0
+150	17	M tx accept anchor h x80	0	1	0	0
+151	17	M tx accept anchor h x80	0	1	0	0
+152	17	M tx accept anchor h x80	0	1	0	0
+153	17	M tx accept anchor h x80	0	1	0	0
+154	17	M tx accept anchor h x80	0	1	0	0
+155	17	M tx accept anchor h x80	0	1	0	0
+156	17	M tx accept anchor h x80	0	1	0	0
+157	17	M tx accept anchor h x80	0	1	0	0
+158	17	M tx accept anchor h x80	0	1	0	0
+159	17	M tx accept anchor h x80	0	1	0	0
+160	17	M tx accept anchor h x80	0	1	0	0
+161	17	M tx accept anchor h x80	0	1	0	0
+162	17	M tx accept anchor h x80	0	1	0	0
+163	17	M tx accept anchor h x80	0	1	0	0
+165	17	M tx accept anchor h+1-W x8	0	1	0	5
+166	17	M tx accept anchor h+1-W x8	0	1	0	5
+167	17	M tx accept anchor h+1-W x8	0	1	0	5
+168	17	M tx accept anchor h+1-W x8	0	1	0	5
+169	17	M tx accept anchor h+1-W x8	0	1	0	5
+170	17	M tx accept anchor h+1-W x8	0	1	0	5
+171	17	M tx accept anchor h+1-W x8	0	1	0	5
+172	17	M tx accept anchor h+1-W x8	0	1	0	5
+174	17	M tx accept high fee x4	0	1	0	0
+175	17	M tx accept high fee x4	0	1	0	0
+176	17	M tx accept high fee x4	0	1	0	0
+177	17	M tx accept high fee x4	0	1	0	0
+179	17	M tx defer unknown node x12	0	0	0	0
+180	17	M tx defer unknown node x12	0	0	0	0
+181	17	M tx defer unknown node x12	0	0	0	0
+182	17	M tx defer unknown node x12	0	0	0	0
+183	17	M tx defer unknown node x12	0	0	0	0
+184	17	M tx defer unknown node x12	0	0	0	0
+185	17	M tx defer unknown node x12	0	0	0	0
+186	17	M tx defer unknown node x12	0	0	0	0
+187	17	M tx defer unknown node x12	0	0	0	0
+188	17	M tx defer unknown node x12	0	0	0	0
+189	17	M tx defer unknown node x12	0	0	0	0
+190	17	M tx defer unknown node x12	0	0	0	0
+192	17	M tx defer short balance x12	0	1	0	0
+193	17	M tx defer short balance x12	0	1	0	0
+194	17	M tx defer short balance x12	0	1	0	0
+195	17	M tx defer short balance x12	0	1	0	0
+196	17	M tx defer short balance x12	0	1	0	0
+197	17	M tx defer short balance x12	0	1	0	0
+198	17	M tx defer short balance x12	0	1	0	0
+199	17	M tx defer short balance x12	0	1	0	0
+200	17	M tx defer short balance x12	0	1	0	0
+201	17	M tx defer short balance x12	0	1	0	0
+202	17	M tx defer short balance x12	0	1	0	0
+203	17	M tx defer short balance x12	0	1	0	0
+205	17	M tx defer vote target x12	0	1	0	0
+206	17	M tx defer vote target x12	0	1	0	0
+207	17	M tx defer vote target x12	0	1	0	0
+208	17	M tx defer vote target x12	0	1	0	0
+209	17	M tx defer vote target x12	0	1	0	0
+210	17	M tx defer vote target x12	0	1	0	0
+211	17	M tx defer vote target x12	0	1	0	0
+212	17	M tx defer vote target x12	0	1	0	0
+213	17	M tx defer vote target x12	0	1	0	0
+214	17	M tx defer vote target x12	0	1	0	0
+215	17	M tx defer vote target x12	0	1	0	0
+216	17	M tx defer vote target x12	0	1	0	0
+218	17	M tx duplicate in mempool x2	0	0	0	0
+219	17	M tx duplicate in mempool x2	0	0	0	0
+221	17	M tx reject bad signature	0	1	0	0
+223	17	M tx reject fee below minimum	0	0	0	0
+225	17	M tx reject anchor below window	0	0	0	0
+227	17	M tx already confirmed	0	0	0	1
+229	16	M #35 pool block 13 tx	1	0	0	0
+231	17	M tx accept high fee x3	0	1	0	0
+232	17	M tx accept high fee x3	0	1	0	0
+233	17	M tx accept high fee x3	0	1	0	0
+235	16	M #36 pool block FR13	1	0	0	1
+237	32	M restart window-anchored W8	13	49	0	16
+239	33	B erase	0	0	0	0
+241	16	B #5 tx	0	0	0	0
+243	16	B #6 tx	0	0	0	0
+245	16	B #7 tx	0	0	0	0
+247	16	B #8 balance	0	0	0	0
+249	16	B #9 config	0	0	0	0
+251	16	B #10 balance	0	0	0	0
+253	16	B #11 tx	0	0	0	0
+255	16	B #12 tx	0	0	0	0
+257	16	B #13 balance	0	0	0	0
+259	16	B #14 evidence	0	0	0	0
+261	16	B #15 tx	0	0	0	0
+263	16	B #16 balance	12	3	1	0
+265	32	B restart window-anchored W8	12	3	1	0
+267	33	C erase	0	0	0	0
+269	16	C #10 tx	0	0	0	0
+271	16	C #11 tx	0	0	0	0
+273	16	C #12 tx	0	0	0	0
+275	16	C #13 tx	0	0	0	0
+277	16	C #14 tx	0	0	0	0
+279	16	C #15 tx	0	0	0	0
+281	16	C #16 balance	0	0	0	0
+283	16	C #17 config	0	0	0	0
+285	16	C #18 tx	0	0	0	0
+287	16	C #19 tx	0	0	0	0
+289	16	C #20 tx	0	0	0	0
+291	16	C #21 tx	0	0	0	0
+293	16	C #22 tx	0	0	0	0
+295	16	C #23 tx	0	0	0	0
+297	16	C #24 tx	0	0	0	0
+299	16	C #25 tx	0	0	0	0
+301	16	C #26 tx	0	0	0	0
+303	16	C #27 tx	0	0	0	0
+305	16	C #28 tx	0	0	0	0
+307	16	C #29 tx	0	0	0	0
+309	16	C #30 deviation	0	0	0	0
+311	16	C #31 evidence	0	0	0	0
+313	16	C #32 balance	0	0	0	0
+315	16	C #33 config	24	13	1	0
+317	32	C restart window-anchored W16	24	13	1	0
+319	16	T #34 scan n=1 d=16 r=12	1	1	0	12
+321	16	T #35 scan n=22 d=16 r=12	1	22	0	12
+323	16	T #36 scan n=1 d=8 r=4	1	1	0	4
+325	16	T #37 scan n=1 d=16 r=12	1	1	0	12
+327	16	T #38 scan n=22 d=16 r=12	1	22	0	12
