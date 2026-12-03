@@ -10,17 +10,21 @@
 #![no_main]
 
 use core::panic::PanicInfo;
+use core::sync::atomic::{AtomicU32, Ordering};
 
+use cortex_m::peripheral::syst::SystClkSource;
+use cortex_m_rt::exception;
 use embassy_executor::{Executor, Spawner};
-use embassy_rp::Peri;
 use embassy_rp::clocks::RoscRng;
 use embassy_rp::gpio::{Level, Output};
 use embassy_rp::multicore::Stack;
 use embassy_rp::peripherals::FLASH;
+use embassy_rp::watchdog::Watchdog;
+use embassy_rp::{Peri, pac};
 use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
 use embassy_sync::channel::Channel;
 use embassy_sync::signal::Signal;
-use embassy_time::Timer;
+use embassy_time::{Duration, Instant, Timer};
 use moonblokz_crypto::{Crypto, CryptoTrait, PRIVATE_KEY_SIZE, PUBLIC_KEY_SIZE};
 use moonblokz_node_runtime::LocalCommand;
 use moonblokz_storage::{INIT_PARAMS_SIZE, StorageError, StorageTrait};
@@ -68,6 +72,80 @@ fn storage_flash_offset() -> usize {
 fn panic(_info: &PanicInfo) -> ! {
     // Reboot the node in the case of a panic. This is a simple way to recover from unexpected errors in an embedded environment.
     rp2040_hal::reset()
+}
+
+/// A `HardFault` resets the chip the way a panic does, instead of halting the
+/// core (DEC-322). A fault while stacking the exception (an M0+ stack
+/// overflow) locks the core up without reaching here: the watchdog resets that.
+#[exception(trampoline = false)]
+unsafe fn HardFault() -> ! {
+    rp2040_hal::reset()
+}
+
+// The watchdog and the boot-loop counter (DEC-322, DEC-431). A blockchain call
+// runs for minutes (a BLS genesis, an evidence check, a restart), longer than
+// the watchdog's 8.39 s maximum (RP2040-E1), so Core 0's `SysTick` exception
+// feeds it, preempting that call, while Core 1's heartbeat is fresh. A locked-up
+// or halted core stops the feeding; a `HardFault` resets at once.
+
+/// The watchdog's period, within the RP2040's 8.39 s maximum.
+const WATCHDOG_PERIOD_US: u32 = 8_000_000;
+/// Core 1 counts as hung once its last heartbeat is this old.
+const CORE1_STALE_SECS: u32 = 10;
+/// The boot settles this long after it reaches a waiting state; then the
+/// boot-loop counter clears.
+const SETTLE_SECS: u32 = 10;
+/// This many resets in a row without a settled boot stop the node in safe mode.
+const BOOT_LOOP_LIMIT: u32 = 3;
+
+/// Core 1's last heartbeat, in seconds since boot.
+static CORE1_ALIVE: AtomicU32 = AtomicU32::new(0);
+/// When the boot reached a waiting state, in seconds since boot plus one; 0
+/// before that.
+static SETTLING_SINCE: AtomicU32 = AtomicU32::new(0);
+
+fn now_secs() -> u32 {
+    Instant::now().as_secs() as u32
+}
+
+/// The boot-loop counter: the resets since the last settled boot, in watchdog
+/// scratch register 2. The scratch registers survive every reset but a
+/// power-on or RUN-pin reset, which clears them; the bootrom uses 4 to 7.
+fn boot_loop_counter() -> pac::common::Reg<u32, pac::common::RW> {
+    pac::WATCHDOG.scratch2()
+}
+
+/// Every 100 ms on Core 0: feeds the watchdog while Core 1's heartbeat is
+/// fresh, and clears the boot-loop counter once the boot has settled.
+#[exception]
+fn SysTick() {
+    // Core 1's stamp is read first, so it is never newer than `now`.
+    let core1_alive = CORE1_ALIVE.load(Ordering::Relaxed);
+    let now = now_secs();
+    if now - core1_alive < CORE1_STALE_SECS {
+        pac::WATCHDOG
+            .load()
+            .write_value(pac::watchdog::regs::Load(2 * WATCHDOG_PERIOD_US));
+    }
+    let since = SETTLING_SINCE.load(Ordering::Relaxed);
+    if since != 0 && now >= since + SETTLE_SECS {
+        boot_loop_counter().write_value(0);
+    }
+}
+
+/// The boot reached a waiting state: the boot outcome is logged (the
+/// runtime's `booted` hook), or provisioning waits for the operator.
+fn boot_waits() {
+    SETTLING_SINCE.store(now_secs() + 1, Ordering::Relaxed);
+}
+
+/// Core 1's heartbeat for the watchdog feeder.
+#[embassy_executor::task]
+async fn core1_heartbeat() {
+    loop {
+        CORE1_ALIVE.store(now_secs(), Ordering::Relaxed);
+        Timer::after_secs(1).await;
+    }
 }
 
 /// Parse a parameter from a command string.
@@ -323,7 +401,10 @@ async fn blockchain_task(flash: Peri<'static, FLASH>) {
     let (own_node_id, crypto, node_seed) = loop {
         match load_identity(&mut storage) {
             Ok(identity) => break identity,
-            Err(erase_armed) => wait_for_initialization(&mut storage, erase_armed).await,
+            Err(erase_armed) => {
+                boot_waits();
+                wait_for_initialization(&mut storage, erase_armed).await
+            }
         }
     };
 
@@ -352,21 +433,36 @@ async fn blockchain_task(flash: Peri<'static, FLASH>) {
         node_seed,
         GENESIS_CHAIN_CONFIG,
         LOCAL_COMMANDS.receiver(),
+        boot_waits,
     )
     .await
 }
 
 #[embassy_executor::main]
 async fn main(spawner: Spawner) {
-    // First: a Core 0 stack overflow becomes a HardFault, which halts the core,
-    // instead of running silently into `.bss`, where the blockchain lives (a
-    // reset needs a watchdog; deferred-work). Core 1 gets its guard from
-    // `spawn_core1`. The result is logged once the console runs.
+    // First: a Core 0 stack overflow becomes a HardFault, which resets the
+    // chip, instead of running silently into `.bss`, where the blockchain
+    // lives. Core 1 gets its guard from `spawn_core1`. The result is logged
+    // once the console runs.
     let stack_guard = embassy_rp::install_core0_stack_guard();
     #[cfg(feature = "stack-report")]
     stack_report::paint();
 
     let peripherals = embassy_rp::init(Default::default());
+
+    // The watchdog, fed by `SysTick` every 100 ms (DEC-322, DEC-431).
+    Watchdog::new(peripherals.WATCHDOG).start(Duration::from_micros(WATCHDOG_PERIOD_US as u64));
+    // SAFETY: nothing else uses the SysTick timer; embassy-time runs on TIMER.
+    let mut systick = unsafe { cortex_m::Peripherals::steal() }.SYST;
+    systick.set_clock_source(SystClkSource::Core);
+    systick.set_reload(embassy_rp::clocks::clk_sys_freq() / 10 - 1);
+    systick.clear_current();
+    systick.enable_interrupt();
+    systick.enable_counter();
+    let resets = boot_loop_counter().read();
+    let boot_loop = resets >= BOOT_LOOP_LIMIT;
+    // Safe mode clears the counter, so the next reset tries again.
+    boot_loop_counter().write_value(if boot_loop { 0 } else { resets + 1 });
 
     let usb = peripherals.USB;
     embassy_rp::multicore::spawn_core1(
@@ -382,6 +478,7 @@ async fn main(spawner: Spawner) {
                     usb,
                     Some(COMMAND_CHANNEL.sender()),
                 );
+                spawner.spawn(core1_heartbeat()).unwrap();
                 #[cfg(feature = "stack-report")]
                 spawner.spawn(stack_report::heartbeat()).unwrap();
             });
@@ -397,6 +494,17 @@ async fn main(spawner: Spawner) {
     log::info!("Starting up");
     if stack_guard.is_err() {
         log::warn!("Core 0 stack guard not installed");
+    }
+    if boot_loop {
+        // A boot fault must not reset forever (DEC-322): the blockchain is not
+        // started; the console and the watchdog keep running.
+        loop {
+            log::error!(
+                "Boot loop: reset repeatedly before the boot settled; the blockchain is not started. \
+                 Send /RS or power-cycle to retry, or flash a fixed firmware"
+            );
+            Timer::after_secs(10).await;
+        }
     }
     spawner.spawn(blockchain_task(peripherals.FLASH)).unwrap();
     #[cfg(feature = "stack-report")]
