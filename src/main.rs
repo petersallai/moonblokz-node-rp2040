@@ -10,7 +10,7 @@
 #![no_main]
 
 use core::panic::PanicInfo;
-use core::sync::atomic::{AtomicU32, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 use cortex_m::peripheral::syst::SystClkSource;
 use cortex_m_rt::exception;
@@ -82,24 +82,34 @@ unsafe fn HardFault() -> ! {
     rp2040_hal::reset()
 }
 
-// The watchdog and the boot-loop counter (DEC-322, DEC-431). A blockchain call
-// runs for minutes (a BLS genesis, an evidence check, a restart), longer than
-// the watchdog's 8.39 s maximum (RP2040-E1), so Core 0's `SysTick` exception
-// feeds it, preempting that call, while Core 1's heartbeat is fresh. A locked-up
-// or halted core stops the feeding; a `HardFault` resets at once.
+// The watchdog and the boot-loop counter (DEC-322, DEC-431, DEC-432). A
+// blockchain call runs for minutes (a BLS genesis, an evidence check, a
+// restart), longer than the watchdog's 8.39 s maximum (RP2040-E1), so Core 0's
+// `SysTick` exception feeds it, preempting that call, while Core 1's heartbeat
+// is fresh and Core 0's executor has not stalled past its phase's bound. A
+// locked-up or halted core stops the feeding; a `HardFault` resets at once.
 
 /// The watchdog's period, within the RP2040's 8.39 s maximum.
 const WATCHDOG_PERIOD_US: u32 = 8_000_000;
 /// Core 1 counts as hung once its last heartbeat is this old.
 const CORE1_STALE_SECS: u32 = 10;
+/// Core 0's executor counts as stuck once a call has run this long in Ready:
+/// the longest legitimate Ready call, a switch replay, stays well below it.
+const READY_STALL_SECS: u32 = 12 * 3600;
+/// ... and outside Ready, above a join's worst full-size FR3 pass (about 69 h:
+/// 600 blocks of 31 `bls-min-sig` signatures).
+const NOT_READY_STALL_SECS: u32 = 100 * 3600;
 /// The boot settles this long after it reaches a waiting state; then the
 /// boot-loop counter clears.
 const SETTLE_SECS: u32 = 10;
 /// This many resets in a row without a settled boot stop the node in safe mode.
 const BOOT_LOOP_LIMIT: u32 = 3;
 
-/// Core 1's last heartbeat, in seconds since boot.
+/// Each core's last heartbeat, in seconds since boot.
+static CORE0_ALIVE: AtomicU32 = AtomicU32::new(0);
 static CORE1_ALIVE: AtomicU32 = AtomicU32::new(0);
+/// Whether the blockchain was Ready after its last call.
+static READY: AtomicBool = AtomicBool::new(false);
 /// When the boot reached a waiting state, in seconds since boot plus one; 0
 /// before that.
 static SETTLING_SINCE: AtomicU32 = AtomicU32::new(0);
@@ -116,13 +126,20 @@ fn boot_loop_counter() -> pac::common::Reg<u32, pac::common::RW> {
 }
 
 /// Every 100 ms on Core 0: feeds the watchdog while Core 1's heartbeat is
-/// fresh, and clears the boot-loop counter once the boot has settled.
+/// fresh and Core 0's is within its phase's bound, and clears the boot-loop
+/// counter once the boot has settled.
 #[exception]
 fn SysTick() {
-    // Core 1's stamp is read first, so it is never newer than `now`.
+    // The stamps are read first, so they are never newer than `now`.
+    let core0_alive = CORE0_ALIVE.load(Ordering::Relaxed);
     let core1_alive = CORE1_ALIVE.load(Ordering::Relaxed);
     let now = now_secs();
-    if now - core1_alive < CORE1_STALE_SECS {
+    let core0_bound = if READY.load(Ordering::Relaxed) {
+        READY_STALL_SECS
+    } else {
+        NOT_READY_STALL_SECS
+    };
+    if now - core1_alive < CORE1_STALE_SECS && now - core0_alive < core0_bound {
         pac::WATCHDOG
             .load()
             .write_value(pac::watchdog::regs::Load(2 * WATCHDOG_PERIOD_US));
@@ -133,17 +150,27 @@ fn SysTick() {
     }
 }
 
-/// The boot reached a waiting state: the boot outcome is logged (the
-/// runtime's `booted` hook), or provisioning waits for the operator.
+/// The boot reached a waiting state: provisioning waits for the operator, or
+/// the boot outcome is logged (the first [`after_call`]).
 fn boot_waits() {
     SETTLING_SINCE.store(now_secs() + 1, Ordering::Relaxed);
 }
 
-/// Core 1's heartbeat for the watchdog feeder.
-#[embassy_executor::task]
-async fn core1_heartbeat() {
+/// The runtime's hook after every blockchain call (Core 0): the first settles
+/// the boot, each one stamps Core 0's progress and its phase.
+fn after_call(ready: bool) {
+    if SETTLING_SINCE.load(Ordering::Relaxed) == 0 {
+        boot_waits();
+    }
+    CORE0_ALIVE.store(now_secs(), Ordering::Relaxed);
+    READY.store(ready, Ordering::Relaxed);
+}
+
+/// A core's heartbeat for the watchdog feeder: one instance per core.
+#[embassy_executor::task(pool_size = 2)]
+async fn heartbeat(alive: &'static AtomicU32) {
     loop {
-        CORE1_ALIVE.store(now_secs(), Ordering::Relaxed);
+        alive.store(now_secs(), Ordering::Relaxed);
         Timer::after_secs(1).await;
     }
 }
@@ -433,7 +460,7 @@ async fn blockchain_task(flash: Peri<'static, FLASH>) {
         node_seed,
         GENESIS_CHAIN_CONFIG,
         LOCAL_COMMANDS.receiver(),
-        boot_waits,
+        after_call,
     )
     .await
 }
@@ -478,7 +505,7 @@ async fn main(spawner: Spawner) {
                     usb,
                     Some(COMMAND_CHANNEL.sender()),
                 );
-                spawner.spawn(core1_heartbeat()).unwrap();
+                spawner.spawn(heartbeat(&CORE1_ALIVE)).unwrap();
                 #[cfg(feature = "stack-report")]
                 spawner.spawn(stack_report::heartbeat()).unwrap();
             });
@@ -495,6 +522,7 @@ async fn main(spawner: Spawner) {
     if stack_guard.is_err() {
         log::warn!("Core 0 stack guard not installed");
     }
+    spawner.spawn(heartbeat(&CORE0_ALIVE)).unwrap();
     if boot_loop {
         // A boot fault must not reset forever (DEC-322): the blockchain is not
         // started; the console and the watchdog keep running.
