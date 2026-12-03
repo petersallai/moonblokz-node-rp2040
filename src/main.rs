@@ -94,7 +94,10 @@ const WATCHDOG_PERIOD_US: u32 = 8_000_000;
 /// Core 1 counts as hung once its last heartbeat is this old.
 const CORE1_STALE_SECS: u32 = 10;
 /// Core 0's executor counts as stuck once a call has run this long in Ready:
-/// the longest legitimate Ready call, a switch replay, stays well below it.
+/// the longest legitimate Ready call, a switch replay, stays well below it. A
+/// DEC-205 re-entry runs a full FR3 pass in the call that leaves Ready; one
+/// above this bound (a recent joiner's dense BLS store) is reset once, and the
+/// restart finishes it under the bound below (DEC-432, accepted).
 const READY_STALL_SECS: u32 = 12 * 3600;
 /// ... and outside Ready, above a join's worst full-size FR3 pass (about 69 h:
 /// 600 blocks of 31 `bls-min-sig` signatures).
