@@ -175,6 +175,11 @@ def measure(ws, scratch, scheme=None):
     shutil.copytree(os.path.join(HERE, "probe"), probe, dirs_exist_ok=True)
     with open(os.path.join(probe, "Cargo.toml.in")) as fh:
         toml = fh.read().replace("@WS@", ws)
+    # The reference tier's feature, as the measured workspace names it
+    # (Story 12.4 renamed block-size-2016 to block-size-2015, DEC-425).
+    with open(os.path.join(ws, "moonblokz-blockchain", "Cargo.toml")) as fh:
+        tier = "block-size-2015" if "block-size-2015" in fh.read() else "block-size-2016"
+    toml = toml.replace("@TIER@", tier)
     with open(os.path.join(probe, "Cargo.toml"), "w") as fh:
         fh.write(toml)
     penv = dict(os.environ, FOOTPRINT_WS=ws, CARGO_TARGET_DIR=os.path.join(scratch, "target-probe"))

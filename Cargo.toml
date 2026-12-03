@@ -60,10 +60,10 @@ log = "0.4"
 
 rp-usb-console = { path="../rp-usb-console" }
 moonblokz-radio-lib = { path = "../moonblokz-radio-lib", default-features = false, features = ["radio-device-rp-lora-sx1262","memory-config-medium","connection-matrix-logging"] }
-moonblokz-node-runtime = { path = "../moonblokz-node-runtime", default-features = false, features = ["block-size-2016"] }
+moonblokz-node-runtime = { path = "../moonblokz-node-runtime", default-features = false, features = ["block-size-2015"] }
 moonblokz-crypto = { path = "../moonblokz-crypto-lib", default-features = false }
 # The node is the binary, so it is the one place a storage backend is chosen.
-moonblokz-storage = { path="../moonblokz-storage", default-features = false, features = ["backend-rp2040", "block-size-2016"] }
+moonblokz-storage = { path="../moonblokz-storage", default-features = false, features = ["backend-rp2040", "block-size-2015"] }
 
 rp2040-hal = { version = "0.11"}
 

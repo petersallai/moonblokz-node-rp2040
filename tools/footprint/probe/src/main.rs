@@ -35,11 +35,25 @@ impl StorageTrait for Opaque {
     fn init(&mut self, _k: [u8; PRIVATE_KEY_SIZE], _n: u32, _p: [u8; INIT_PARAMS_SIZE]) -> Result<(), StorageError> {
         black_box(Ok(()))
     }
+    #[cfg(storage_slot_flag)]
+    fn save_block(&mut self, idx: u32, block: &Block, flag: bool) -> Result<(), StorageError> {
+        black_box((idx, block.serialized_bytes(), flag));
+        black_box(Ok(()))
+    }
+    #[cfg(storage_slot_flag)]
+    fn read_block_into(&self, idx: u32, out: &mut [u8; MAX_BLOCK_SIZE]) -> Result<bool, StorageError> {
+        // A flash-mapped slot copied into the caller's buffer, with its flag
+        // (Story 12.4, DEC-426).
+        black_box(idx);
+        out.copy_from_slice(black_box(&FLASH[..]));
+        black_box(Ok(black_box(false)))
+    }
+    #[cfg(not(storage_slot_flag))]
     fn save_block(&mut self, idx: u32, block: &Block) -> Result<(), StorageError> {
         black_box((idx, block.serialized_bytes()));
         black_box(Ok(()))
     }
-    #[cfg(storage_read_into)]
+    #[cfg(all(storage_read_into, not(storage_slot_flag)))]
     fn read_block_into(&self, idx: u32, out: &mut [u8; MAX_BLOCK_SIZE]) -> Result<(), StorageError> {
         // A flash-mapped slot copied into the caller's buffer.
         black_box(idx);

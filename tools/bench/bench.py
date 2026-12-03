@@ -61,7 +61,7 @@ def ev(scheme, msg):
 def generate(scheme, inputs):
     env = dict(os.environ, MOONBLOKZ_BENCH_INPUTS=inputs)
     subprocess.run(['cargo', 'test', '--lib', '--no-default-features', '--features',
-                    f'{scheme},block-size-2016', 'bench_inputs', '--', '--ignored'],
+                    f'{scheme},block-size-2015', 'bench_inputs', '--', '--ignored'],
                    cwd=CHAIN, env=env, check=True)
 
 
