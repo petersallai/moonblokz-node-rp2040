@@ -1,4 +1,5 @@
-# Rendered by footprint.py: @WS@ is the workspace being measured.
+# Rendered by footprint.py: @WS@ is the workspace being measured, @TIER@ its
+# reference-tier feature.
 [package]
 name = "footprint-probe"
 version = "0.1.0"
@@ -10,7 +11,7 @@ cortex-m-rt = "0.7"
 embassy-rp = { version = "0.8", features = ["unstable-pac", "time-driver", "critical-section-impl", "rp2040"] }
 # The scheme and the block-size tier reach every crate through the blockchain's
 # forwarding (Story 6.17): one scheme feature below picks it for the whole graph.
-moonblokz-blockchain = { path = "@WS@/moonblokz-blockchain", default-features = false, features = ["block-size-2016"] }
+moonblokz-blockchain = { path = "@WS@/moonblokz-blockchain", default-features = false, features = ["@TIER@"] }
 moonblokz-chain-types = { path = "@WS@/moonblokz-chain-types", default-features = false }
 moonblokz-configuration = { path = "@WS@/moonblokz-configuration", default-features = false }
 moonblokz-storage = { path = "@WS@/moonblokz-storage", default-features = false }
