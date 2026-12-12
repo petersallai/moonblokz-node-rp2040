@@ -24,3 +24,5 @@ examples/moonblokz-radio-embedded-test/target
 .DS_Store
 .vscode
 Cargo.lock
+# Python bytecode
+__pycache__/
