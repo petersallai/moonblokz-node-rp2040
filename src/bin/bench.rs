@@ -123,8 +123,12 @@ fn record_at(offset: usize) -> Option<(Record, usize)> {
     ))
 }
 
-fn now_ms() -> u64 {
-    Instant::now().as_millis()
+/// The clock the bench hands the chain for record `idx` (Story 8.4): one
+/// step of 2^32 ms per record, past any FR9 wait (ID 1 is a `u32` of ms), so
+/// no block is paced — the generator's expected outcomes are unpaced, and the
+/// bench times the per-block step, not the wait. Monotonic across sessions.
+fn virtual_now(idx: u32) -> u64 {
+    (u64::from(idx) + 1) << 32
 }
 
 async fn line(args: core::fmt::Arguments<'_>) {
@@ -149,6 +153,7 @@ fn block_code(outcome: &ReceiveBlockOutcome) -> u8 {
         ReceiveBlockOutcome::Rejected(RejectReason::OutOfWindow) => 5,
         ReceiveBlockOutcome::Rejected(RejectReason::InvalidEvidence) => 6,
         ReceiveBlockOutcome::Rejected(RejectReason::Unstorable) => 7,
+        ReceiveBlockOutcome::Deferred { .. } => 8,
     }
 }
 
@@ -184,30 +189,30 @@ fn init_code(outcome: &InitOutcome) -> u8 {
 // its own (AC7), and the outcome is reduced to its code before returning.
 
 #[inline(never)]
-fn time_restart(bc: &mut Chain<'_>) -> (u8, u64) {
+fn time_restart(bc: &mut Chain<'_>, now: u64) -> (u8, u64) {
     let t0 = Instant::now();
-    let (outcome, _) = bc.initialize_from_storage(now_ms());
+    let (outcome, _) = bc.initialize_from_storage(now);
     (init_code(&outcome), t0.elapsed().as_micros())
 }
 
 #[inline(never)]
-fn time_block(bc: &mut Chain<'_>, view: BlockView<'_>) -> (u8, u64) {
+fn time_block(bc: &mut Chain<'_>, view: BlockView<'_>, now: u64) -> (u8, u64) {
     let t0 = Instant::now();
-    let (outcome, _) = bc.receive_block(view, now_ms());
+    let (outcome, _) = bc.receive_block(view, now);
     (block_code(&outcome), t0.elapsed().as_micros())
 }
 
 #[inline(never)]
-fn time_transaction(bc: &mut Chain<'_>, view: TransactionView<'_>) -> (u8, u64) {
+fn time_transaction(bc: &mut Chain<'_>, view: TransactionView<'_>, now: u64) -> (u8, u64) {
     let t0 = Instant::now();
-    let (outcome, _) = bc.receive_transaction(view, now_ms());
+    let (outcome, _) = bc.receive_transaction(view, now);
     (transaction_code(&outcome), t0.elapsed().as_micros())
 }
 
 #[inline(never)]
-fn time_support(bc: &mut Chain<'_>, view: SupportView<'_>) -> (u8, u64) {
+fn time_support(bc: &mut Chain<'_>, view: SupportView<'_>, now: u64) -> (u8, u64) {
     let t0 = Instant::now();
-    let (outcome, _) = bc.receive_support(view, now_ms());
+    let (outcome, _) = bc.receive_support(view, now);
     (support_code(&outcome), t0.elapsed().as_micros())
 }
 
@@ -314,7 +319,7 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
         // Load-bearing: keeps `slot` a field of this future (DEC-290).
         embassy_futures::yield_now().await;
 
-        let (got, us) = time_restart(bc);
+        let (got, us) = time_restart(bc, virtual_now(idx));
         line(format_args!(
             "R {} {} {} {} us={}",
             idx, opening.kind, opening.expect, got, us
@@ -340,19 +345,19 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
                     let Ok(view) = BlockView::from_bytes(record.payload) else {
                         fail(idx, "block does not parse").await;
                     };
-                    time_block(bc, view)
+                    time_block(bc, view, virtual_now(idx))
                 }
                 KIND_TX => {
                     let Some(view) = TransactionView::from_bytes(record.payload) else {
                         fail(idx, "transaction does not parse").await;
                     };
-                    time_transaction(bc, view)
+                    time_transaction(bc, view, virtual_now(idx))
                 }
                 KIND_SUPPORT => {
                     let Some(view) = SupportView::from_bytes(record.payload) else {
                         fail(idx, "support does not parse").await;
                     };
-                    time_support(bc, view)
+                    time_support(bc, view, virtual_now(idx))
                 }
                 _ => fail(idx, "unknown record kind").await,
             };
