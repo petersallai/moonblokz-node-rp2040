@@ -17,6 +17,7 @@ import argparse, glob, os, re, statistics, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMES = ['schnorr', 'bls-min-sig', 'bls-min-pk']
 H = 50                 # the default verification horizon: the twin scan's window
+W = 500                # the default active-chain length: `fact_unique`'s walk
 SUBGROUP_FULL = 79     # 2r - 1 at the default required_support r = 40
 
 # The console prefixes each line (`[INFO] bench: `); match the body anywhere.
@@ -112,6 +113,14 @@ def analyze(path):
         (f'Fill per included candidate (upper bound: K2 / {n}; also carries the inversion and '
          f'the size-check skips of the other {len(intake) - n} pool entries)', t2 / n, 'K2 / n'),
     ]
+    k2b = find(by, 'K2b tick fillshort')
+    pool = lambda label: int(re.search(r'pool=(\d+)', label).group(1))
+    if n_of(k2b) != n or pool(k2) <= pool(k2b):
+        fail(f'K2b must include K1\'s count from a smaller pool: {k2} / {k2b}')
+    skipped = pool(k2) - pool(k2b)
+    rows.append((f'Walk per skipped candidate ({pool(k2)} against {pool(k2b)} pool entries, {n} included '
+                 f'in both; each visit also runs `top_after`\'s ranked scan)', (t2 - one('K2b tick fillshort')) / skipped,
+                 f'(K2 − K2b) / {skipped}'))
     k3i, k3c = one('K3 tick idle'), one('K3 tick create n=2')
     rows += [
         ('Tick with nothing due, gate open, empty pool (K3 idle)', k3i, 'direct'),
@@ -120,8 +129,6 @@ def analyze(path):
         (f'Per further included candidate, fill + own-block admission ({n} against 2 included; '
          f'K1 also walks a full pool)', (t1 - k3c) / (n - 2), f'(K1 − K3 create) / ({n} − 2)'),
     ]
-    notes.append(f'The walk per skipped candidate is not isolated: the inputs give one fill size '
-                 f'(K2 walks all {len(intake)} entries and applies {n}); it is inside the K2 / n bound.')
     steps = [('R0', 'replenishment (the base)'), ('R1', 'parent recovery'),
              ('R2', 'creation + grace (one candidate)'), ('R3', 'pacing release'),
              ('R4', 'twin scan, first candidate'), ('R5', 'twin scan, second candidate')]
@@ -133,8 +140,10 @@ def analyze(path):
         rows.append((f'+ {what} (spread {spread(q[s])})', ms(q[s]) - ms(q[prev]), f'{s} − {prev}'))
         prev = s
     rows.append(('Direct case, every co-armable term (R3) over the base', ms(q['R3']) - base, 'R3 − R0'))
+    rows.append(('… with two deviation-sibling candidates (R5) over the base', ms(q['R5']) - base, 'R5 − R0'))
     vq = get(find_q(by, 'V'))
-    rows.append((f'Run case: replenishment + recovery + grace + evidence (V Q, spread {spread(vq)})',
+    rows.append((f'Run case: replenishment + recovery + grace + evidence (V Q, spread {spread(vq)}; '
+                 f'release cannot co-exist: inside the own run a child of the run block is invalid, DEC-484)',
                  ms(vq), 'direct'))
     rows.append(('Run case over the direct base', ms(vq) - base, 'V Q − R0'))
     rows += [
@@ -170,10 +179,36 @@ def analyze(path):
         rows.append((f'Support arm at a full subgroup (m = {SUBGROUP_FULL}), upper bound',
                      a_hi + (SUBGROUP_FULL - m_hi) * bound, f'm = {m_hi} arm + ({SUBGROUP_FULL} − {m_hi}) × bound'))
     twin = (ms(q['R5']) - ms(q['R3'])) / 2
-    rows.append((f'Twin scan per candidate (mean of two)', twin, '(R5 − R3) / 2'))
+    rows.append((f'Twin scan per deviation-sibling candidate (another creator; mean of two)', twin, '(R5 − R3) / 2'))
     notes.append(f'Twin scan count model: if every active position in `[f − H, f − 1]` held one '
-                 f'candidate (a full `H` window), {H} candidates ≈ {H * twin:.1f} ms per root while '
-                 f'the creation gate is open; each further held sibling of a position adds one more.')
+                 f'deviation-sibling candidate (a full `H` window), {H} candidates ≈ {H * twin:.1f} ms per '
+                 f'scan while the creation gate is open; each further held sibling of a position adds one more.')
+    # Real twins (same creator as the active block): `fact_unique` walks to the fact block.
+    rt = {s: get(find_q(by, s)) for s in ('R6', 'R7', 'R8')}
+    d = {s: int(re.search(r'd=(\d+)', find_q(by, s)).group(1)) for s in ('R7', 'R8')}
+    first, second = ms(rt['R7']) - ms(rt['R6']), ms(rt['R8']) - ms(rt['R7'])
+    rows.append((f'Twin-world base: replenishment, creation, grace (R6, spread {spread(rt["R6"])})', ms(rt['R6']), 'direct'))
+    rows.append((f'+ one real twin, fact block at d = {d["R7"]} (spread {spread(rt["R7"])})', first, 'R7 − R6'))
+    rows.append((f'+ a second real twin, fact block at d = {d["R8"]} (spread {spread(rt["R8"])})', second, 'R8 − R7'))
+    steps = d['R8'] - d['R7']
+    per_step = (second - first) / steps
+    noise = max(max(v) - min(v) for v in rt.values()) / 1000
+    if abs(second - first) > noise:
+        rows.append(('Real-twin walk per entry (one `ancestor_at` and one `fact_unique` step)', per_step,
+                     f'((R8 − R7) − (R7 − R6)) / {steps}'))
+        walk = per_step
+    else:
+        walk = noise / steps
+        rows.append(('Real-twin walk per entry: not measurable, upper bound', walk,
+                     f'difference {second - first:+.2f} ms within the Q spread {noise:.2f} ms; spread / {steps}'))
+    full = first + walk * ((H + W) / 2 - d['R7'])
+    rows.append((f'One real twin at full size (`ancestor_at` ≤ H = {H}, `fact_unique` ≤ W = {W} entries)',
+                 full, f'(R7 − R6) + per-entry × ((H + W) / 2 − {d["R7"]})'))
+    notes.append(f'Real-twin count model: one scan pays per real twin its two header reads, one fact-block read '
+                 f'and a walk of up to H + W entries ({full:.1f} ms at full size); {H} real twins ≈ '
+                 f'{H * full:.0f} ms per scan. The scan runs once per settled root (`creation_instant`), twice '
+                 f'when grace is unarmed and the fill is empty (`fact_due_direct`), and once more in a tick '
+                 f'(`create_own_block`).')
     return rows, notes
 
 
