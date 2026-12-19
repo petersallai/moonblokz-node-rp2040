@@ -136,6 +136,20 @@ def baked_files(scratch, scheme):
     return {"MOONBLOKZ_NODE_ZERO_PUBLIC_KEY": anchor, "MOONBLOKZ_GENESIS_CHAIN_CONFIG": config}
 
 
+def short_frame(line):
+    """`  4472  _ZN…proposer…emit_evidence17h…E` → `  4472  moonblokz_blockchain::api::proposer::emit_evidence`."""
+    m = re.match(r"(\s*\d+\s+)_ZN(\S+?)E(\s.*)?$", line)
+    if not m:
+        return line
+    rest, segs = m.group(2), []
+    while rest and rest[0].isdigit():
+        n = re.match(r"\d+", rest).group(0)
+        seg, rest = rest[len(n):len(n) + int(n)], rest[len(n) + int(n):]
+        if not seg.startswith("_$LT$") and not re.fullmatch(r"h[0-9a-f]{16}", seg):
+            segs.append(seg)
+    return m.group(1) + "::".join(segs) + (m.group(3) or "")
+
+
 def measure(ws, scratch, scheme=None):
     # `scheme=None` builds with each crate's defaults (the base workspace).
     flags = ["--no-default-features", "--features", scheme] if scheme else []
@@ -392,7 +406,7 @@ def main():
             print(json.dumps(after, indent=2))
             if args.paths:
                 print("== node ELF deepest task-poll path (frame B, function)")
-                print("\n".join(path))
+                print("\n".join(short_frame(line) for line in path))
             gate = after["budget"] or {}
             if gate.get("margin", 0) < 0 or gate.get("stack_ok") is False or gate.get("core1_ok") is False:
                 # The measurement is printed; the gate itself fails the run.
