@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Story 12.3 RP2040 timing bench, unattended (DEC-414..418).
 
-    bench.py <scheme> [--inputs DIR] [--variant evidence] [--tag NAME] [--port DEV]
+    bench.py <scheme> [--inputs DIR] [--variant evidence|creation] [--tag NAME] [--port DEV]
              [--skip-gen] [--summary-only]
 
 `--variant evidence` runs the inputs in DIR/<scheme>/evidence/ (D9: the approval
-evidence check at two signer counts); `--tag NAME` names the results
+evidence check at two signer counts); `--variant creation` runs Story 12.5's
+creation and registry inputs in DIR/<scheme>/creation/, and the summary checks
+every `next=` against the host self-check's `counts.tsv` (a mismatch fails); `--tag NAME` names the results
 `<scheme>[-<variant>]-<NAME>` (D10: repeated runs); `--port` picks the console
 when more than one board is attached.
 
@@ -31,8 +33,11 @@ CHAIN = os.path.abspath(os.path.join(NODE, '..', 'moonblokz-blockchain'))
 RESULTS = os.path.join(HERE, 'results')
 VOL = '/Volumes/RPI-RP2'
 INACTIVITY_S = 3600
-KINDS = {16: 'block', 17: 'tx', 18: 'support', 32: 'restart', 33: 'erase'}
-LINE = re.compile(r'(PAINT \w+|WARN .*|BENCH .*|SEED \d+ us=\d+|M \d+ .*|R \d+ \d+ \d+ \d+ us=\d+|FAIL .*|STACK core0 \d+)\s*$')
+KINDS = {16: 'block', 17: 'tx', 18: 'support', 19: 'tick', 32: 'restart', 33: 'erase'}
+# Story 12.5 adds `SIGN`, `I` (a later identity), `C` (a session clock offset)
+# and the `next=` suffix of an `R` line inside a clock session.
+LINE = re.compile(r'(PAINT \w+|WARN .*|BENCH .*|SEED \d+ us=\d+|SIGN \d+ us=\d+|M \d+ .*|I \d+ node=\d+|'
+                  r'C \d+ \d+|R \d+ \d+ \d+ \d+ us=\d+(?: next=(?:-?\d+|idle))?|FAIL .*|STACK core0 \d+)\s*$')
 PORT = None
 
 
@@ -60,7 +65,7 @@ def ev(scheme, msg):
 
 def generate(scheme, inputs):
     env = dict(os.environ, MOONBLOKZ_BENCH_INPUTS=inputs)
-    subprocess.run(['cargo', 'test', '--lib', '--no-default-features', '--features',
+    subprocess.run(['cargo', 'test', '--release', '--lib', '--no-default-features', '--features',
                     f'{scheme},block-size-2015', 'bench_inputs', '--', '--ignored'],
                    cwd=CHAIN, env=env, check=True)
 
@@ -193,13 +198,13 @@ def collect(scheme, log_path):
                     continue
                 last = time.time()
                 body = m.group(1)
-                if body.startswith(('M ', 'FAIL', 'BENCH', 'STACK', 'PAINT', 'WARN')):
+                if body.startswith(('M ', 'I ', 'FAIL', 'BENCH', 'STACK', 'PAINT', 'WARN')):
                     ev(scheme, body)
                 if body.startswith('BENCH start'):
                     if records is not None:
                         return failed('a second BENCH start (the board reset)')
                     records = int(body.split('records=')[1])
-                elif body.startswith(('M ', 'R ')):
+                elif body.startswith(('M ', 'R ', 'I ', 'C ')):
                     idx = int(body.split()[1])
                     if idx != expect_idx:
                         return failed(f'record {expect_idx} expected, {idx} seen (a lost line or a reset)')
@@ -214,8 +219,22 @@ def collect(scheme, log_path):
     return failed(f'no bench line for {INACTIVITY_S} s')
 
 
+def host_next(counts_path):
+    """Story 12.5: the host self-check's `next` per record index from
+    `counts.tsv` (its last column; `-` outside clock sessions)."""
+    if not os.path.exists(counts_path):
+        return {}
+    rows = [line.rstrip('\n').split('\t') for line in open(counts_path)]
+    if not rows or rows[0][-1] != 'next':
+        return {}
+    return {int(r[0]): r[-1] for r in rows[1:] if r[-1] != '-'}
+
+
 def summarize(scheme, log_path):
-    phases, current, seed, stack = [], None, [], None
+    """Writes the summary; returns False when a board `next=` differs from
+    the host's (Story 12.5)."""
+    phases, current, seed, sign, stack = [], None, [], [], None
+    board_next = {}
     for text in open(log_path):
         m = LINE.search(text)
         if not m:
@@ -223,6 +242,8 @@ def summarize(scheme, log_path):
         f = m.group(1).split()
         if f[0] == 'SEED':
             seed.append(int(f[2][3:]))
+        elif f[0] == 'SIGN':
+            sign.append(int(f[2][3:]))
         elif f[0] == 'M':
             current = {'label': ' '.join(f[2:]), 'rows': []}
             phases.append(current)
@@ -231,15 +252,28 @@ def summarize(scheme, log_path):
                 current = {'label': '(before the first mark)', 'rows': []}
                 phases.append(current)
             current['rows'].append((int(f[1]), int(f[2]), int(f[3]), int(f[4]), int(f[5][3:])))
+            if len(f) > 6:
+                board_next[int(f[1])] = f[6][len('next='):]
         elif f[0] == 'STACK':
             stack = int(f[2])
-    out = [f'# Story 12.3 bench — {scheme}', '',
+    out = [f'# RP2040 timing bench — {scheme}', '',
            f'Source log: `{os.path.basename(log_path)}`. Times in µs (1 µs embassy timer).', '']
     if seed:
         out += [f'Node-seed derivation ({len(seed)} runs): min {min(seed)}, median '
                 f'{statistics.median(seed)}, max {max(seed)}', '']
+    if sign:
+        out += [f'Signing, one `CryptoTrait::sign` ({len(sign)} runs): min {min(sign)}, median '
+                f'{statistics.median(sign)}, max {max(sign)}', '']
     if stack is not None:
         out += [f'Core 0 painted high-water: {stack} B', '']
+    host = host_next(os.path.splitext(log_path)[0] + '.counts.tsv')
+    mismatches = [(i, board_next.get(i), host[i]) for i in sorted(host) if board_next.get(i) != host[i]]
+    if host:
+        out += [f'NextCall check against the host self-check: {len(host) - len(mismatches)} of '
+                f'{len(host)} records match.', '']
+        out += [f'- record {i}: board `{b}`, host `{h}`' for i, b, h in mismatches[:20]]
+        if mismatches:
+            out.append('')
     out += ['| Phase | Kind | n | outcomes | min | median | max | records |',
             '|---|---|---:|---|---:|---:|---:|---|']
     for p in phases:
@@ -256,6 +290,9 @@ def summarize(scheme, log_path):
     path = os.path.splitext(log_path)[0] + '.summary.md'
     open(path, 'w').write('\n'.join(out))
     ev(scheme, f'summary: {path}')
+    if mismatches:
+        ev(scheme, f'FAILED: {len(mismatches)} NextCall mismatches against the host')
+    return not mismatches
 
 
 def main():
@@ -263,7 +300,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('scheme', choices=['schnorr', 'bls-min-sig', 'bls-min-pk'])
     ap.add_argument('--inputs', default=os.path.join(NODE, 'target', 'bench-inputs'))
-    ap.add_argument('--variant', choices=['evidence'])
+    ap.add_argument('--variant', choices=['evidence', 'creation'])
     ap.add_argument('--tag')
     ap.add_argument('--port')
     ap.add_argument('--skip-gen', action='store_true')
@@ -283,9 +320,9 @@ def main():
             open(os.path.join(RESULTS, f'{name}.counts.tsv'), 'w').write(open(counts).read())
         flash(name, uf2)
         ok = collect(name, log_path)
-        summarize(name, log_path)
+        ok = summarize(name, log_path) and ok
         sys.exit(0 if ok else 1)
-    summarize(name, log_path)
+    sys.exit(0 if summarize(name, log_path) else 1)
 
 
 if __name__ == '__main__':
