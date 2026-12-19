@@ -4,7 +4,7 @@
     creation.py [--results DIR]
 
 Reads, per scheme, `results/<scheme>-creation.log` (bench.py --variant creation) and
-writes `results/summary-creation.md`: the signing series, the creation ticks
+prints the 12.5 section of `results/summary.md` (analyze.py appends it there): the signing series, the creation ticks
 (K1 at trigger (a) from a full pool, K2 the same fill short of ID 20, K3 at
 trigger (b)), the registry term increments over the cheap-refusal root (R0..R5
 direct case, V run case), the evidence emission and the grace-expiry support
@@ -20,6 +20,12 @@ H = 50                 # the default verification horizon: the twin scan's windo
 SUBGROUP_FULL = 79     # 2r - 1 at the default required_support r = 40
 
 # The console prefixes each line (`[INFO] bench: `); match the body anywhere.
+ARMING = [
+    'The direct-case arming order differs from AC3\'s list where the code ties terms together: '
+    'replenishment is armed from the Ready entry while the fill is short, so it is in the base '
+    '(R0); creation at trigger (b) and grace arm on the same first candidate (R2). Twin-scan '
+    'candidates are held deviation siblings with no fact block due (R4, R5).', '']
+
 R_LINE = re.compile(r'(?:^|\s)R (\d+) (\d+) (\d+) (\d+) us=(\d+)(?: next=(\S+))?\s*$')
 M_LINE = re.compile(r'(?:^|\s)M (\d+) (.*?)\s*$')
 SIGN_LINE = re.compile(r'(?:^|\s)SIGN \d+ us=(\d+)\s*$')
@@ -93,7 +99,11 @@ def analyze(path):
         ('Tick with nothing due, gate open, empty pool (K3 idle)', k3i, 'direct'),
         ('Creation tick at trigger (b), 2 included (K3)', k3c, 'direct'),
         ('Creation over an idle tick, 2 included', k3c - k3i, 'K3 create − K3 idle'),
+        (f'Per further included candidate, fill + own-block admission ({n} against 2 included; '
+         f'K1 also walks a full pool)', (t1 - k3c) / (n - 2), f'(K1 − K3 create) / ({n} − 2)'),
     ]
+    notes.append(f'The walk per skipped candidate is not isolated: the inputs give one fill size '
+                 f'(K2 walks all {len(intake)} entries and applies {n}); it is inside the K2 / n bound.')
     steps = [('R0', 'replenishment (the base)'), ('R1', 'parent recovery'),
              ('R2', 'creation + grace (one candidate)'), ('R3', 'pacing release'),
              ('R4', 'twin scan, first candidate'), ('R5', 'twin scan, second candidate')]
@@ -144,31 +154,38 @@ def find_q(by, step):
     return hits[0]
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--results', default=os.path.join(HERE, 'results'))
-    a = ap.parse_args()
-    out = ['# Story 12.5 — creation and deadline-registry figures (RP2040)', '',
+def report(results, top='#'):
+    """The 12.5 section, or None when no scheme has a creation run."""
+    out = [f'{top} Story 12.5 — creation and deadline-registry figures (RP2040)', '',
            'Medians in ms; spreads are min–max over the repetitions. Source: '
            '`<scheme>-creation.log` (`bench.py --variant creation`). The registry rows '
            'are term increments over the cheap-refusal root (DEC-531): each names the two '
            'states it subtracts; the `MAX_BLOCKS` passes run at the production profile.', '']
+    out += ARMING
     found = False
     for scheme in SCHEMES:
-        path = os.path.join(a.results, f'{scheme}-creation.log')
+        path = os.path.join(results, f'{scheme}-creation.log')
         if not os.path.exists(path):
-            out += [f'## {scheme}', '', '(no run)', '']
+            out += [f'{top}# {scheme}', '', '(no run)', '']
             continue
         found = True
         rows, notes = analyze(path)
-        out += [f'## {scheme}', '', '| Figure | ms | How |', '|---|---:|---|']
+        out += [f'{top}# {scheme}', '', '| Figure | ms | How |', '|---|---:|---|']
         out += [f'| {what} | {v:.2f} | {how} |' for what, v, how in rows]
         out += [''] + [f'- {n}' for n in notes] + ['']
-    if not found:
-        sys.exit('no <scheme>-creation.log in ' + a.results)
-    path = os.path.join(a.results, 'summary-creation.md')
-    open(path, 'w').write('\n'.join(out))
-    print(path)
+        stack = re.findall(r'STACK core0 (\d+)', open(path, errors='replace').read())
+        if stack:
+            out += [f'Core 0 painted high-water: {stack[-1]} B', '']
+    return '\n'.join(out) if found else None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--results', default=os.path.join(HERE, 'results'))
+    text = report(ap.parse_args().results)
+    if text is None:
+        sys.exit('no <scheme>-creation.log')
+    print(text)
 
 
 if __name__ == '__main__':

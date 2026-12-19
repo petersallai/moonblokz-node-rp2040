@@ -16,6 +16,8 @@ an error, not a silent n/a.
 """
 import argparse, glob, os, re, statistics, sys
 
+import creation
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMES = ['schnorr', 'bls-min-sig', 'bls-min-pk']
 W, H = 500, 50
@@ -76,7 +78,7 @@ def runs_of(results, scheme):
     """The main runs of a scheme: `<scheme>.log` and `<scheme>-<tag>.log`, not variants."""
     paths = [os.path.join(results, f'{scheme}.log')]
     paths += sorted(p for p in glob.glob(os.path.join(results, f'{scheme}-*.log'))
-                    if not os.path.basename(p).startswith(f'{scheme}-evidence'))
+                    if not os.path.basename(p).startswith((f'{scheme}-evidence', f'{scheme}-creation')))
     return [p for p in paths if os.path.exists(p)]
 
 
@@ -354,6 +356,9 @@ def main():
     if not results:
         sys.exit(f'no bench logs in {a.results}')
     text = report(results)
+    twelve_five = creation.report(a.results, top='##')  # Story 12.5, beside 12.3's figures
+    if twelve_five:
+        text += '\n\n' + twelve_five
     open(os.path.join(a.results, 'summary.md'), 'w').write(text)
     print(text)
 
