@@ -314,7 +314,8 @@ def table(before, after):
 # `receive_block`'s continuation path as the board links it.
 # The bench's out-of-line wrapper of each entry point (`src/bin/bench.rs`).
 BENCH_ENTRIES = {"receive_block": "time_block", "receive_transaction": "time_transaction",
-                 "receive_support": "time_support", "initialize_from_storage": "time_restart"}
+                 "receive_support": "time_support", "initialize_from_storage": "time_restart",
+                 "on_tick": "time_tick"}  # Story 12.5
 
 
 def measure_bench(scratch, scheme, inputs):
