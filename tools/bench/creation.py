@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Story 12.5 (DEC-510, DEC-531): creation and deadline-registry figures by difference.
+
+    creation.py [--results DIR]
+
+Reads, per scheme, `results/<scheme>-creation.log` (bench.py --variant creation) and
+writes `results/summary-creation.md`: the signing series, the creation ticks
+(K1 at trigger (a) from a full pool, K2 the same fill short of ID 20, K3 at
+trigger (b)), the registry term increments over the cheap-refusal root (R0..R5
+direct case, V run case), the evidence emission and the grace-expiry support
+arm (G1 / G2, the `sibling_due` share subtracted). Every derived figure names
+the two measurements it subtracts (DEC-415). Times in ms. A label the analysis
+needs that a log lacks is an error, not a silent n/a.
+"""
+import argparse, os, re, statistics, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCHEMES = ['schnorr', 'bls-min-sig', 'bls-min-pk']
+H = 50                 # the default verification horizon: the twin scan's window
+SUBGROUP_FULL = 79     # 2r - 1 at the default required_support r = 40
+
+# The console prefixes each line (`[INFO] bench: `); match the body anywhere.
+R_LINE = re.compile(r'(?:^|\s)R (\d+) (\d+) (\d+) (\d+) us=(\d+)(?: next=(\S+))?\s*$')
+M_LINE = re.compile(r'(?:^|\s)M (\d+) (.*?)\s*$')
+SIGN_LINE = re.compile(r'(?:^|\s)SIGN \d+ us=(\d+)\s*$')
+
+
+def parse(path):
+    """`{label: [µs, …]}` for the timed records under each MARK, and the SIGN series."""
+    by_label, sign, label = {}, [], None
+    for raw in open(path, errors='replace'):
+        text = raw.rstrip()
+        m = R_LINE.search(text)
+        if m and label is not None:
+            by_label.setdefault(label, []).append(int(m.group(5)))
+            continue
+        m = M_LINE.search(text)
+        if m:
+            label = m.group(2)
+            continue
+        m = SIGN_LINE.search(text)
+        if m:
+            sign.append(int(m.group(1)))
+    return by_label, sign
+
+
+def find(by_label, prefix):
+    hits = [k for k in by_label if k.startswith(prefix)]
+    if len(hits) != 1:
+        sys.exit(f'label {prefix!r}: {len(hits)} matches ({hits})')
+    return hits[0]
+
+
+def ms(values):
+    return statistics.median(values) / 1000
+
+
+def spread(values):
+    return f'{min(values) / 1000:.2f}–{max(values) / 1000:.2f}'
+
+
+def n_of(label):
+    m = re.search(r'n=(\d+)', label)
+    return int(m.group(1)) if m else None
+
+
+def analyze(path):
+    by, sign = parse(path)
+    get = lambda prefix: by[find(by, prefix)]
+    one = lambda prefix: ms(get(prefix))
+    k1, k2 = find(by, 'K1 tick create'), find(by, 'K2 tick fillshort')
+    if n_of(k1) != n_of(k2):
+        sys.exit(f'K1 and K2 included counts differ: {k1} / {k2}')
+    rows, notes = [], []
+    if not sign:
+        sys.exit(f'{path}: no SIGN series')
+    rows.append(('Signing, one `CryptoTrait::sign` (n = %d, spread %s)' % (len(sign), spread(sign)),
+                 ms(sign), 'direct'))
+    intake = get('K1 tx accept')
+    rows.append(('One accepted transfer at intake (K1, n = %d, spread %s)' % (len(intake), spread(intake)),
+                 ms(intake), 'direct'))
+    n = n_of(k1)
+    t1, t2 = one('K1 tick create'), one('K2 tick fillshort')
+    rows += [
+        (f'Creation tick at trigger (a), full pool, {n} included (K1)', t1, 'direct'),
+        (f'Same fill short of ID 20, nothing built (K2)', t2, 'direct'),
+        ('Build, sign and admit the own block', t1 - t2, 'K1 − K2'),
+        (f'Fill per included candidate (upper bound: K2 / {n})', t2 / n, 'K2 / n'),
+    ]
+    k3i, k3c = one('K3 tick idle'), one('K3 tick create n=2')
+    rows += [
+        ('Tick with nothing due, gate open, empty pool (K3 idle)', k3i, 'direct'),
+        ('Creation tick at trigger (b), 2 included (K3)', k3c, 'direct'),
+        ('Creation over an idle tick, 2 included', k3c - k3i, 'K3 create − K3 idle'),
+    ]
+    steps = [('R0', 'replenishment (the base)'), ('R1', 'parent recovery'),
+             ('R2', 'creation + grace (one candidate)'), ('R3', 'pacing release'),
+             ('R4', 'twin scan, first candidate'), ('R5', 'twin scan, second candidate')]
+    q = {s: get(find_q(by, s)) for s, _ in steps}
+    base = ms(q['R0'])
+    rows.append((f'Cheap-refusal root, replenishment armed (R0, spread {spread(q["R0"])})', base, 'direct'))
+    prev = 'R0'
+    for s, what in steps[1:]:
+        rows.append((f'+ {what} (spread {spread(q[s])})', ms(q[s]) - ms(q[prev]), f'{s} − {prev}'))
+        prev = s
+    rows.append(('Direct case, every co-armable term (R3) over the base', ms(q['R3']) - base, 'R3 − R0'))
+    vq = get(find_q(by, 'V'))
+    rows.append((f'Run case: replenishment + recovery + grace + evidence (V Q, spread {spread(vq)})',
+                 ms(vq), 'direct'))
+    rows.append(('Run case over the direct base', ms(vq) - base, 'V Q − R0'))
+    rows += [
+        ('Deviation creation tick at the grace expiry (V)', one('V tick deviation'), 'direct'),
+        ('Support for the own run, accepted (V, median of 2)', one('V support'), 'direct'),
+        ('Approval-evidence emission tick (V)', one('V tick evidence'), 'direct'),
+    ]
+    support = {}
+    for g in ('G1', 'G2'):
+        lab = find(by, f'{g} tick support m=')
+        m = int(lab.rsplit('=', 1)[1])
+        arm = one(lab) - one(f'{g} tick sibling_due idle')
+        support[m] = arm
+        rows.append((f'Grace-expiry support arm, m = {m} ({g}; `sibling_due` subtracted)', arm,
+                     f'{g} support − {g} sibling_due idle'))
+        rows.append((f'`sibling_due` tick at the same instant ({g})', one(f'{g} tick sibling_due idle'), 'direct'))
+    if len(support) == 2:
+        (m_lo, a_lo), (m_hi, a_hi) = sorted(support.items())
+        slope = (a_hi - a_lo) / (m_hi - m_lo)
+        rows.append(('Support arm per subgroup member', slope, f'slope over m = {m_lo}, {m_hi}'))
+        rows.append((f'Support arm at a full subgroup (m = {SUBGROUP_FULL}, count model)',
+                     a_lo + (SUBGROUP_FULL - m_lo) * slope, 'm_lo arm + (79 − m_lo) × slope'))
+    twin = (ms(q['R5']) - ms(q['R3'])) / 2
+    rows.append((f'Twin scan per candidate (mean of two)', twin, '(R5 − R3) / 2'))
+    notes.append(f'Twin scan count model: if every active position in `[f − H, f − 1]` held one '
+                 f'candidate (a full `H` window), {H} candidates ≈ {H * twin:.1f} ms per root while '
+                 f'the creation gate is open; each further held sibling of a position adds one more.')
+    return rows, notes
+
+
+def find_q(by, step):
+    hits = [k for k in by if k.startswith(f'{step} ') and ' Q x8' in k]
+    if len(hits) != 1:
+        sys.exit(f'step {step}: {len(hits)} Q labels ({hits})')
+    return hits[0]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--results', default=os.path.join(HERE, 'results'))
+    a = ap.parse_args()
+    out = ['# Story 12.5 — creation and deadline-registry figures (RP2040)', '',
+           'Medians in ms; spreads are min–max over the repetitions. Source: '
+           '`<scheme>-creation.log` (`bench.py --variant creation`). The registry rows '
+           'are term increments over the cheap-refusal root (DEC-531): each names the two '
+           'states it subtracts; the `MAX_BLOCKS` passes run at the production profile.', '']
+    found = False
+    for scheme in SCHEMES:
+        path = os.path.join(a.results, f'{scheme}-creation.log')
+        if not os.path.exists(path):
+            out += [f'## {scheme}', '', '(no run)', '']
+            continue
+        found = True
+        rows, notes = analyze(path)
+        out += [f'## {scheme}', '', '| Figure | ms | How |', '|---|---:|---|']
+        out += [f'| {what} | {v:.2f} | {how} |' for what, v, how in rows]
+        out += [''] + [f'- {n}' for n in notes] + ['']
+    if not found:
+        sys.exit('no <scheme>-creation.log in ' + a.results)
+    path = os.path.join(a.results, 'summary-creation.md')
+    open(path, 'w').write('\n'.join(out))
+    print(path)
+
+
+if __name__ == '__main__':
+    main()
