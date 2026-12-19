@@ -221,12 +221,13 @@ def collect(scheme, log_path):
 
 def host_next(counts_path):
     """Story 12.5: the host self-check's `next` per record index from
-    `counts.tsv` (its last column; `-` outside clock sessions)."""
+    `counts.tsv` (its last column; `-` outside clock sessions); None when the
+    file or its `next` column is missing."""
     if not os.path.exists(counts_path):
-        return {}
+        return None
     rows = [line.rstrip('\n').split('\t') for line in open(counts_path)]
     if not rows or rows[0][-1] != 'next':
-        return {}
+        return None
     return {int(r[0]): r[-1] for r in rows[1:] if r[-1] != '-'}
 
 
@@ -267,10 +268,18 @@ def summarize(scheme, log_path):
     if stack is not None:
         out += [f'Core 0 painted high-water: {stack} B', '']
     host = host_next(os.path.splitext(log_path)[0] + '.counts.tsv')
-    mismatches = [(i, board_next.get(i), host[i]) for i in sorted(host) if board_next.get(i) != host[i]]
-    if host:
-        out += [f'NextCall check against the host self-check: {len(host) - len(mismatches)} of '
-                f'{len(host)} records match.', '']
+    mismatches = []
+    if host is None and (board_next or '-creation' in os.path.basename(log_path)):
+        # A run that prints `next=` (or the variant that must) needs the host's column.
+        mismatches = [(None, 'next= printed', 'no counts.tsv next column')]
+        out += ['NextCall check: FAILED, the host `counts.tsv` or its `next` column is missing.', '']
+    elif host is not None:
+        # Both directions: a host value the board did not print, and a board
+        # `next=` where the host wrote `-`.
+        keys = sorted(set(host) | set(board_next))
+        mismatches = [(i, board_next.get(i), host.get(i)) for i in keys if board_next.get(i) != host.get(i)]
+        out += [f'NextCall check against the host self-check: {len(keys) - len(mismatches)} of '
+                f'{len(keys)} records match.', '']
         out += [f'- record {i}: board `{b}`, host `{h}`' for i, b, h in mismatches[:20]]
         if mismatches:
             out.append('')

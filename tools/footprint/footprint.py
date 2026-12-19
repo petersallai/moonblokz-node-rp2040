@@ -180,13 +180,16 @@ def measure(ws, scratch, scheme=None):
         out = run([sys.executable, "-I", os.path.join(HERE, "stack_depth.py"), ndis] + roots, "/")
         # Per root: the worst case and the root's own frame (the first path
         # line), i.e. the task poll frame with the argument copies on the peak.
-        found = re.findall(r"worst-case (\d+) B\n\s+(\d+)\s", out)
-        if not found:
+        # One parse per root: its worst case and its path, frame by frame;
+        # the first path line is the task poll frame. The peak, the poll frame
+        # and the printed path (Story 12.5, DEC-529) come from the same root.
+        blocks = [(int(d), path.rstrip().split("\n"))
+                  for d, path in re.findall(r"== \S+: worst-case (\d+) B\n((?:[ \t]+\d+[ \t]+.*\n?)+)", out)]
+        if not blocks:
             sys.exit("stack_depth.py produced no result for the node ELF")
-        node["peak"], node["poll_frame"] = max((int(d), int(f)) for d, f in found)
-        # Story 12.5 (DEC-529): the deepest root's whole path, frame by frame.
-        blocks = re.findall(r"== \S+: worst-case (\d+) B\n((?:\s+\d+\s+.*\n?)*)", out)
-        node["deepest_path"] = max(blocks, key=lambda b: int(b[0]))[1].rstrip().split("\n")
+        depth, path = max(blocks, key=lambda b: (b[0], int(b[1][0].split()[0])))
+        node["peak"], node["poll_frame"] = depth, int(path[0].split()[0])
+        node["deepest_path"] = path
 
     probe = os.path.join(scratch, "probe")
     shutil.copytree(os.path.join(HERE, "probe"), probe, dirs_exist_ok=True)
@@ -402,7 +405,7 @@ def main():
             sys.exit("footprint gate failed (DEC-327): the node links the VM mnemonic table (%s)"
                      % ", ".join(after["node"]["vm_mnemonics"]))
         if not args.base:
-            path = after["node"].pop("deepest_path")
+            path = after["node"].pop("deepest_path", [])
             print(json.dumps(after, indent=2))
             if args.paths:
                 print("== node ELF deepest task-poll path (frame B, function)")
@@ -415,6 +418,8 @@ def main():
             return
         ws, trees = base_workspace(args.base, scratch)
         before = measure(ws, os.path.join(scratch, "before"))
+        for m in (before, after):  # the path is printed only without --base
+            m["node"].pop("deepest_path", None)
         print(json.dumps({"before": before, "after": after}, indent=2) if args.json
               else table(before, after))
     finally:

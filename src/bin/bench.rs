@@ -136,11 +136,7 @@ fn record_at(offset: usize) -> Option<(Record, usize)> {
     ))
 }
 
-/// The clock the bench hands the chain for record `idx` (Story 8.4): one
-/// step of 2^32 ms per record, past any FR9 wait (ID 1 is a `u32` of ms), so
-/// no block is paced — the generator's expected outcomes are unpaced, and the
-/// bench times the per-block step, not the wait. Monotonic across sessions.
-/// An IDENTITY record's node id and private key.
+/// An IDENTITY record's node id and private key (its size is checked by the caller).
 fn identity_of(record: &Record) -> (u32, [u8; PRIVATE_KEY_SIZE]) {
     let mut id = [0u8; 4];
     id.copy_from_slice(&record.payload[..4]);
@@ -149,6 +145,11 @@ fn identity_of(record: &Record) -> (u32, [u8; PRIVATE_KEY_SIZE]) {
     (u32::from_le_bytes(id), key)
 }
 
+/// The clock the bench hands the chain for record `idx` outside a CLOCK
+/// session (Story 8.4): one step of 2^32 ms per record, past any FR9 wait
+/// (ID 1 is a `u32` of ms), so no block is paced — the generator's expected
+/// outcomes are unpaced, and the bench times the per-block step, not the
+/// wait. Inside a CLOCK session (Story 12.5) `Clock::now` applies instead.
 fn virtual_now(idx: u32) -> u64 {
     (u64::from(idx) + 1) << 32
 }
@@ -341,16 +342,20 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
     }
 
     // Story 12.5: one signature by the first identity's key, as the creation
-    // path's `build_signed_into` makes it (BLS signing was never timed).
-    let Ok(signer) = Crypto::new(key) else {
-        fail(0, "identity key invalid for this scheme").await;
-    };
-    for i in 0..SIGN_REPS {
-        let t0 = Instant::now();
-        let signature = signer.sign(&SIGN_MESSAGE);
-        let us = t0.elapsed().as_micros();
-        core::hint::black_box(signature);
-        line(format_args!("SIGN {} us={}", i, us)).await;
+    // path's `build_signed_into` makes it (DEC-249 timed signing alone; this
+    // times it in the chain's build profile). Scoped, so `signer` does not
+    // stay in the task future beside the sessions.
+    {
+        let Ok(signer) = Crypto::new(key) else {
+            fail(0, "identity key invalid for this scheme").await;
+        };
+        for i in 0..SIGN_REPS {
+            let t0 = Instant::now();
+            let signature = signer.sign(&SIGN_MESSAGE);
+            let us = t0.elapsed().as_micros();
+            core::hint::black_box(signature);
+            line(format_args!("SIGN {} us={}", i, us)).await;
+        }
     }
 
     line(format_args!("PAINT start")).await;

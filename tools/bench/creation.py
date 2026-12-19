@@ -12,7 +12,7 @@ arm (G1 / G2, the `sibling_due` share subtracted). Every derived figure names
 the two measurements it subtracts (DEC-415). Times in ms. A label the analysis
 needs that a log lacks is an error, not a silent n/a.
 """
-import argparse, os, re, statistics, sys
+import argparse, glob, os, re, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMES = ['schnorr', 'bls-min-sig', 'bls-min-pk']
@@ -50,10 +50,18 @@ def parse(path):
     return by_label, sign
 
 
+class CreationError(Exception):
+    """A creation log the analysis cannot use (missing label, incomplete run)."""
+
+
+def fail(message):
+    raise CreationError(message)
+
+
 def find(by_label, prefix):
     hits = [k for k in by_label if k.startswith(prefix)]
     if len(hits) != 1:
-        sys.exit(f'label {prefix!r}: {len(hits)} matches ({hits})')
+        fail(f'label {prefix!r}: {len(hits)} matches ({hits})')
     return hits[0]
 
 
@@ -70,16 +78,26 @@ def n_of(label):
     return int(m.group(1)) if m else None
 
 
+def complete(path):
+    """A run analyze() may use: one `BENCH start`, a `BENCH done`, no `FAIL` line."""
+    text = open(path, errors='replace').read()
+    starts = len(re.findall(r'(?:^|\s)BENCH start', text))
+    if starts != 1 or not re.search(r'(?:^|\s)BENCH done', text) or re.search(r'(?:^|\s)FAIL ', text):
+        fail(f'{path}: not one complete run ({starts} BENCH start, done '
+             f'{bool(re.search(r"BENCH done", text))}, FAIL {bool(re.search(r"(?:^|[ ])FAIL ", text))})')
+
+
 def analyze(path):
+    complete(path)
     by, sign = parse(path)
     get = lambda prefix: by[find(by, prefix)]
     one = lambda prefix: ms(get(prefix))
     k1, k2 = find(by, 'K1 tick create'), find(by, 'K2 tick fillshort')
-    if n_of(k1) != n_of(k2):
-        sys.exit(f'K1 and K2 included counts differ: {k1} / {k2}')
+    if n_of(k1) is None or n_of(k1) != n_of(k2) or n_of(k1) <= 2:
+        fail(f'K1 / K2 included counts must be equal and above 2: {k1} / {k2}')
     rows, notes = [], []
     if not sign:
-        sys.exit(f'{path}: no SIGN series')
+        fail(f'{path}: no SIGN series')
     rows.append(('Signing, one `CryptoTrait::sign` (n = %d, spread %s)' % (len(sign), spread(sign)),
                  ms(sign), 'direct'))
     intake = get('K1 tx accept')
@@ -121,7 +139,7 @@ def analyze(path):
     rows.append(('Run case over the direct base', ms(vq) - base, 'V Q − R0'))
     rows += [
         ('Deviation creation tick at the grace expiry (V)', one('V tick deviation'), 'direct'),
-        ('Support for the own run, accepted (V, median of 2)', one('V support'), 'direct'),
+        (f'Support for the own run, accepted (V, median of {len(get("V support"))})', one('V support'), 'direct'),
         ('Approval-evidence emission tick (V)', one('V tick evidence'), 'direct'),
     ]
     support = {}
@@ -133,12 +151,24 @@ def analyze(path):
         rows.append((f'Grace-expiry support arm, m = {m} ({g}; `sibling_due` subtracted)', arm,
                      f'{g} support − {g} sibling_due idle'))
         rows.append((f'`sibling_due` tick at the same instant ({g})', one(f'{g} tick sibling_due idle'), 'direct'))
-    if len(support) == 2:
-        (m_lo, a_lo), (m_hi, a_hi) = sorted(support.items())
+    if len(support) != 2:
+        fail(f'G1 and G2 must name two subgroup sizes, got {sorted(support)}')
+    (m_lo, a_lo), (m_hi, a_hi) = sorted(support.items())
+    # Each arm is a difference of two single ticks whose work is one signature, so
+    # the signing series' spread is the noise a per-member difference must exceed.
+    noise = (max(sign) - min(sign)) / 1000
+    if abs(a_hi - a_lo) > noise:
         slope = (a_hi - a_lo) / (m_hi - m_lo)
         rows.append(('Support arm per subgroup member', slope, f'slope over m = {m_lo}, {m_hi}'))
         rows.append((f'Support arm at a full subgroup (m = {SUBGROUP_FULL}, count model)',
-                     a_lo + (SUBGROUP_FULL - m_lo) * slope, 'm_lo arm + (79 − m_lo) × slope'))
+                     a_lo + (SUBGROUP_FULL - m_lo) * slope, f'm = {m_lo} arm + ({SUBGROUP_FULL} − {m_lo}) × slope'))
+    else:
+        bound = noise / (m_hi - m_lo)
+        rows.append(('Support arm per subgroup member: not measurable, upper bound', bound,
+                     f'arm(m = {m_hi}) − arm(m = {m_lo}) = {a_hi - a_lo:+.2f} ms, within the signing '
+                     f'spread {noise:.2f} ms; spread / ({m_hi} − {m_lo})'))
+        rows.append((f'Support arm at a full subgroup (m = {SUBGROUP_FULL}), upper bound',
+                     a_hi + (SUBGROUP_FULL - m_hi) * bound, f'm = {m_hi} arm + ({SUBGROUP_FULL} − {m_hi}) × bound'))
     twin = (ms(q['R5']) - ms(q['R3'])) / 2
     rows.append((f'Twin scan per candidate (mean of two)', twin, '(R5 − R3) / 2'))
     notes.append(f'Twin scan count model: if every active position in `[f − H, f − 1]` held one '
@@ -150,7 +180,7 @@ def analyze(path):
 def find_q(by, step):
     hits = [k for k in by if k.startswith(f'{step} ') and ' Q x8' in k]
     if len(hits) != 1:
-        sys.exit(f'step {step}: {len(hits)} Q labels ({hits})')
+        fail(f'step {step}: {len(hits)} Q labels ({hits})')
     return hits[0]
 
 
@@ -169,6 +199,10 @@ def report(results, top='#'):
             out += [f'{top}# {scheme}', '', '(no run)', '']
             continue
         found = True
+        others = sorted(set(glob.glob(os.path.join(results, f'{scheme}-creation-*.log'))))
+        if others:
+            out += [f'(Not read: {", ".join(os.path.basename(o) for o in others)}; tagged creation runs '
+                    'are kept beside the canonical one.)', '']
         rows, notes = analyze(path)
         out += [f'{top}# {scheme}', '', '| Figure | ms | How |', '|---|---:|---|']
         out += [f'| {what} | {v:.2f} | {how} |' for what, v, how in rows]
@@ -182,7 +216,10 @@ def report(results, top='#'):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--results', default=os.path.join(HERE, 'results'))
-    text = report(ap.parse_args().results)
+    try:
+        text = report(ap.parse_args().results)
+    except CreationError as e:
+        sys.exit(f'creation figures: {e}')
     if text is None:
         sys.exit('no <scheme>-creation.log')
     print(text)
