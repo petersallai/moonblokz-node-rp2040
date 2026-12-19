@@ -272,131 +272,202 @@ idx	kind	label	block_sigs	tx_sigs	aggregates	scan_reads	next
 295	17	K2 tx accept x128	0	1	0	0	10
 296	17	K2 tx accept x128	0	1	0	0	10
 297	17	K2 tx accept x128	0	1	0	0	10
-300	19	K2 tick fillshort n=18	0	0	0	0	240010
-302	33	K3 erase	0	0	0	0	-
-304	16	K3 #1 collecting	0	0	0	0	-
-306	16	K3 #0 genesis pass	2	2	0	0	-
-308	16	K3 #2 tx	1	6	0	0	-
-310	16	K3 #3 tx	1	1	0	0	-
-312	16	K3 #4 tx	1	3	0	0	-
-315	16	K3 #5 tx	1	2	0	0	-30064650255
-317	19	K3 tick replenishment	0	0	0	0	500000
-320	19	K3 tick idle	0	0	0	0	500000
-323	17	K3 tx accept x2	0	1	0	0	500000
-324	17	K3 tx accept x2	0	1	0	0	500000
-327	19	K3 tick create n=2	0	0	0	0	500000
-330	33	R erase	0	0	0	0	-
-332	16	R #1 collecting	0	0	0	0	-
-334	16	R #0 genesis pass	2	2	0	0	-
-336	16	R #2 tx	1	6	0	0	-
-338	16	R #3 tx	1	1	0	0	-
-340	16	R #4 tx	1	3	0	0	-
-343	16	R #5 tx	1	2	0	0	-30064650255
-345	19	R tick replenishment	0	0	0	0	500000
-348	17	R0 Q x8 rep	0	0	0	0	500000
-349	17	R0 Q x8 rep	0	0	0	0	500000
-350	17	R0 Q x8 rep	0	0	0	0	500000
-351	17	R0 Q x8 rep	0	0	0	0	500000
-352	17	R0 Q x8 rep	0	0	0	0	500000
-353	17	R0 Q x8 rep	0	0	0	0	500000
-354	17	R0 Q x8 rep	0	0	0	0	500000
-355	17	R0 Q x8 rep	0	0	0	0	500000
-358	16	R1 orphan #9	1	0	0	0	-1468878805232
-361	19	R1 tick recovery	0	0	0	0	120025
-364	17	R1 Q x8 rep+rec	0	0	0	0	120025
-365	17	R1 Q x8 rep+rec	0	0	0	0	120025
-366	17	R1 Q x8 rep+rec	0	0	0	0	120025
-367	17	R1 Q x8 rep+rec	0	0	0	0	120025
-368	17	R1 Q x8 rep+rec	0	0	0	0	120025
-369	17	R1 Q x8 rep+rec	0	0	0	0	120025
-370	17	R1 Q x8 rep+rec	0	0	0	0	120025
-371	17	R1 Q x8 rep+rec	0	0	0	0	120025
-374	17	R2 tx candidate	0	1	0	0	120025
-377	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
-378	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
-379	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
-380	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
-381	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
-382	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
-383	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
-384	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
-387	16	R3 #6 held by the top	1	1	0	0	120025
-390	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-391	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-392	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-393	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-394	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-395	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-396	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-397	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-400	16	R4 #5 sibling by 1	1	0	0	0	120025
-403	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-404	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-405	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-406	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-407	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-408	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-409	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-410	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-413	16	R5 #5 sibling by 4	1	0	0	0	120025
-416	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-417	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-418	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-419	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-420	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-421	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-422	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-423	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
-425	33	V erase	0	0	0	0	-
-427	16	V #1 collecting	0	0	0	0	-
-429	16	V #0 genesis pass	2	2	0	0	-
-431	16	V #2 tx	1	6	0	0	-
-433	16	V #3 tx	1	1	0	0	-
-435	16	V #4 tx	1	3	0	0	-
-438	16	V #5 tx	1	2	0	0	-30064650255
-440	19	V tick replenishment	0	0	0	0	500000
-443	17	V tx candidate	0	1	0	0	500000
-446	19	V tick replenishment @500000	0	0	0	0	1000000
-449	19	V tick replenishment @1000000	0	0	0	0	1140000
-452	19	V tick deviation	0	0	0	0	1140000
-455	16	V orphan #9	1	0	0	0	-1876900698352
-458	19	V tick recovery	0	0	0	0	1260006
-461	18	V support x2 of m=3	0	0	0	0	1260006
-462	18	V support x2 of m=3	0	0	0	0	1140010
-465	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
-466	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
-467	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
-468	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
-469	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
-470	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
-471	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
-472	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
-475	19	V tick evidence	0	0	0	0	1260006
-478	33	G1 erase	0	0	0	0	-
-480	16	G1 #1 collecting	0	0	0	0	-
-482	16	G1 #0 genesis pass	2	2	0	0	-
-484	16	G1 #2 tx	1	6	0	0	-
-486	16	G1 #3 tx	1	1	0	0	-
-488	16	G1 #4 tx	1	3	0	0	-
-491	16	G1 #5 tx	1	2	0	0	-30064650255
-493	19	G1 tick replenishment	0	0	0	0	500000
-496	17	G1 tx candidate	0	1	0	0	500000
-499	19	G1 tick replenishment @500000	0	0	0	0	1000000
-502	16	G1 #6 deviation by 5	1	1	0	0	1000000
-505	19	G1 tick replenishment @1000000	0	0	0	0	1140000
-508	19	G1 tick support m=3	0	0	0	0	1500000
-510	19	G1 tick sibling_due idle	0	0	0	0	1500000
-513	33	G2 erase	0	0	0	0	-
-515	16	G2 #1 collecting	0	0	0	0	-
-517	16	G2 #0 genesis pass	2	2	0	0	-
-519	16	G2 #2 tx	1	6	0	0	-
-521	16	G2 #3 tx	1	1	0	0	-
-523	16	G2 #4 tx	1	3	0	0	-
-526	16	G2 #5 tx	1	2	0	0	-30064650255
-528	19	G2 tick replenishment	0	0	0	0	500000
-531	17	G2 tx candidate	0	1	0	0	500000
-534	19	G2 tick replenishment @500000	0	0	0	0	1000000
-537	16	G2 #6 deviation by 5	1	1	0	0	1000000
-540	19	G2 tick replenishment @1000000	0	0	0	0	1140000
-543	19	G2 tick support m=1	0	0	0	0	1500000
-545	19	G2 tick sibling_due idle	0	0	0	0	1500000
+300	19	K2 tick fillshort n=18 pool=128	0	0	0	0	240010
+302	33	K2b erase	0	0	0	0	-
+304	16	K2b #1 collecting	0	0	0	0	-
+306	16	K2b #0 genesis pass	2	2	0	0	-
+308	16	K2b #2 tx	1	6	0	0	-
+310	16	K2b #3 tx	1	1	0	0	-
+312	16	K2b #4 tx	1	3	0	0	-
+315	16	K2b #5 tx	1	2	0	0	-30064650255
+317	19	K2b tick replenishment	0	0	0	0	500000
+320	17	K2b tx accept x20	0	1	0	0	500000
+321	17	K2b tx accept x20	0	1	0	0	500000
+322	17	K2b tx accept x20	0	1	0	0	500000
+323	17	K2b tx accept x20	0	1	0	0	500000
+324	17	K2b tx accept x20	0	1	0	0	500000
+325	17	K2b tx accept x20	0	1	0	0	500000
+326	17	K2b tx accept x20	0	1	0	0	500000
+327	17	K2b tx accept x20	0	1	0	0	500000
+328	17	K2b tx accept x20	0	1	0	0	500000
+329	17	K2b tx accept x20	0	1	0	0	500000
+330	17	K2b tx accept x20	0	1	0	0	500000
+331	17	K2b tx accept x20	0	1	0	0	500000
+332	17	K2b tx accept x20	0	1	0	0	500000
+333	17	K2b tx accept x20	0	1	0	0	500000
+334	17	K2b tx accept x20	0	1	0	0	500000
+335	17	K2b tx accept x20	0	1	0	0	500000
+336	17	K2b tx accept x20	0	1	0	0	500000
+337	17	K2b tx accept x20	0	1	0	0	500000
+338	17	K2b tx accept x20	0	1	0	0	500000
+339	17	K2b tx accept x20	0	1	0	0	10
+342	19	K2b tick fillshort n=18 pool=20	0	0	0	0	240010
+344	33	K3 erase	0	0	0	0	-
+346	16	K3 #1 collecting	0	0	0	0	-
+348	16	K3 #0 genesis pass	2	2	0	0	-
+350	16	K3 #2 tx	1	6	0	0	-
+352	16	K3 #3 tx	1	1	0	0	-
+354	16	K3 #4 tx	1	3	0	0	-
+357	16	K3 #5 tx	1	2	0	0	-30064650255
+359	19	K3 tick replenishment	0	0	0	0	500000
+362	19	K3 tick idle	0	0	0	0	500000
+365	17	K3 tx accept x2	0	1	0	0	500000
+366	17	K3 tx accept x2	0	1	0	0	500000
+369	19	K3 tick create n=2	0	0	0	0	500000
+372	33	R erase	0	0	0	0	-
+374	16	R #1 collecting	0	0	0	0	-
+376	16	R #0 genesis pass	2	2	0	0	-
+378	16	R #2 tx	1	6	0	0	-
+380	16	R #3 tx	1	1	0	0	-
+382	16	R #4 tx	1	3	0	0	-
+385	16	R #5 tx	1	2	0	0	-30064650255
+387	19	R tick replenishment	0	0	0	0	500000
+390	17	R0 Q x8 rep	0	0	0	0	500000
+391	17	R0 Q x8 rep	0	0	0	0	500000
+392	17	R0 Q x8 rep	0	0	0	0	500000
+393	17	R0 Q x8 rep	0	0	0	0	500000
+394	17	R0 Q x8 rep	0	0	0	0	500000
+395	17	R0 Q x8 rep	0	0	0	0	500000
+396	17	R0 Q x8 rep	0	0	0	0	500000
+397	17	R0 Q x8 rep	0	0	0	0	500000
+400	16	R1 orphan #9	1	0	0	0	-1649267431664
+403	19	R1 tick recovery	0	0	0	0	120025
+406	17	R1 Q x8 rep+rec	0	0	0	0	120025
+407	17	R1 Q x8 rep+rec	0	0	0	0	120025
+408	17	R1 Q x8 rep+rec	0	0	0	0	120025
+409	17	R1 Q x8 rep+rec	0	0	0	0	120025
+410	17	R1 Q x8 rep+rec	0	0	0	0	120025
+411	17	R1 Q x8 rep+rec	0	0	0	0	120025
+412	17	R1 Q x8 rep+rec	0	0	0	0	120025
+413	17	R1 Q x8 rep+rec	0	0	0	0	120025
+416	17	R2 tx candidate	0	1	0	0	120025
+419	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+420	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+421	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+422	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+423	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+424	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+425	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+426	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+429	16	R3 #6 held by the top	1	1	0	0	120025
+432	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+433	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+434	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+435	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+436	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+437	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+438	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+439	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+442	16	R4 #5 sibling by 1	1	0	0	0	120025
+445	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+446	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+447	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+448	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+449	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+450	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+451	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+452	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+455	16	R5 #5 sibling by 4	1	0	0	0	120025
+458	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+459	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+460	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+461	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+462	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+463	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+464	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+465	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+467	33	RT erase	0	0	0	0	-
+469	16	RT #1 collecting	0	0	0	0	-
+471	16	RT #0 genesis pass	2	2	0	0	-
+473	16	RT #2 tx	1	6	0	0	-
+475	16	RT #3 tx	1	1	0	0	-
+477	16	RT #4 tx	1	3	0	0	-
+479	16	RT #5 tx	1	2	0	0	-
+481	16	RT #6 fact	1	0	0	0	-
+483	16	RT #7 tx	1	1	0	0	-
+485	16	RT #8 tx	1	1	0	0	-
+487	16	RT #9 tx	1	1	0	0	-
+489	16	RT #10 tx	1	1	0	0	-
+491	16	RT #11 tx	1	1	0	0	-
+494	16	RT #12 fact	1	0	0	0	-90194192399
+496	19	RT tick replenishment	0	0	0	0	500000
+499	17	RT tx candidate	0	1	0	5	500000
+502	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	500000
+503	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	500000
+504	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	500000
+505	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	500000
+506	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	500000
+507	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	500000
+508	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	500000
+509	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	500000
+512	16	R7 #11 twin by 0	1	0	0	0	500000
+515	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	500000
+516	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	500000
+517	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	500000
+518	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	500000
+519	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	500000
+520	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	500000
+521	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	500000
+522	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	500000
+525	16	R8 #5 twin by 3	1	0	0	0	500000
+528	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	500000
+529	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	500000
+530	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	500000
+531	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	500000
+532	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	500000
+533	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	500000
+534	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	500000
+535	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	500000
+537	33	V erase	0	0	0	0	-
+539	16	V #1 collecting	0	0	0	0	-
+541	16	V #0 genesis pass	2	2	0	0	-
+543	16	V #2 tx	1	6	0	0	-
+545	16	V #3 tx	1	1	0	0	-
+547	16	V #4 tx	1	3	0	0	-
+550	16	V #5 tx	1	2	0	0	-30064650255
+552	19	V tick replenishment	0	0	0	0	500000
+555	17	V tx candidate	0	1	0	0	500000
+558	19	V tick replenishment @500000	0	0	0	0	1000000
+561	19	V tick replenishment @1000000	0	0	0	0	1140000
+564	19	V tick deviation	0	0	0	0	1140000
+567	16	V orphan #9	1	0	0	0	-2357937035504
+570	19	V tick recovery	0	0	0	0	1260006
+573	18	V support x2 of m=3	0	0	0	0	1260006
+574	18	V support x2 of m=3	0	0	0	0	1140010
+577	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+578	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+579	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+580	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+581	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+582	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+583	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+584	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+587	19	V tick evidence	0	0	0	0	1260006
+590	33	G1 erase	0	0	0	0	-
+592	16	G1 #1 collecting	0	0	0	0	-
+594	16	G1 #0 genesis pass	2	2	0	0	-
+596	16	G1 #2 tx	1	6	0	0	-
+598	16	G1 #3 tx	1	1	0	0	-
+600	16	G1 #4 tx	1	3	0	0	-
+603	16	G1 #5 tx	1	2	0	0	-30064650255
+605	19	G1 tick replenishment	0	0	0	0	500000
+608	17	G1 tx candidate	0	1	0	0	500000
+611	19	G1 tick replenishment @500000	0	0	0	0	1000000
+614	16	G1 #6 deviation by 5	1	1	0	0	1000000
+617	19	G1 tick replenishment @1000000	0	0	0	0	1140000
+620	19	G1 tick support m=3	0	0	0	0	1500000
+622	19	G1 tick sibling_due idle	0	0	0	0	1500000
+625	33	G2 erase	0	0	0	0	-
+627	16	G2 #1 collecting	0	0	0	0	-
+629	16	G2 #0 genesis pass	2	2	0	0	-
+631	16	G2 #2 tx	1	6	0	0	-
+633	16	G2 #3 tx	1	1	0	0	-
+635	16	G2 #4 tx	1	3	0	0	-
+638	16	G2 #5 tx	1	2	0	0	-30064650255
+640	19	G2 tick replenishment	0	0	0	0	500000
+643	17	G2 tx candidate	0	1	0	0	500000
+646	19	G2 tick replenishment @500000	0	0	0	0	1000000
+649	16	G2 #6 deviation by 5	1	1	0	0	1000000
+652	19	G2 tick replenishment @1000000	0	0	0	0	1140000
+655	19	G2 tick support m=1	0	0	0	0	1500000
+657	19	G2 tick sibling_due idle	0	0	0	0	1500000

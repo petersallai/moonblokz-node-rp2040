@@ -193,14 +193,16 @@ def analyze(path):
     steps = d['R8'] - d['R7']
     per_step = (second - first) / steps
     noise = max(max(v) - min(v) for v in rt.values()) / 1000
-    if abs(second - first) > noise:
+    if second - first > noise:
         rows.append(('Real-twin walk per entry (one `ancestor_at` and one `fact_unique` step)', per_step,
                      f'((R8 − R7) − (R7 − R6)) / {steps}'))
         walk = per_step
     else:
-        walk = noise / steps
+        # Not above the noise, or negative: the two twins differ in more than the
+        # walk (their reads), so only a bound holds; take the larger of the two.
+        walk = max(noise, abs(second - first)) / steps
         rows.append(('Real-twin walk per entry: not measurable, upper bound', walk,
-                     f'difference {second - first:+.2f} ms within the Q spread {noise:.2f} ms; spread / {steps}'))
+                     f'difference {second - first:+.2f} ms, Q spread {noise:.2f} ms; the larger / {steps}'))
     full = first + walk * ((H + W) / 2 - d['R7'])
     rows.append((f'One real twin at full size (`ancestor_at` ≤ H = {H}, `fact_unique` ≤ W = {W} entries)',
                  full, f'(R7 − R6) + per-entry × ((H + W) / 2 − {d["R7"]})'))
