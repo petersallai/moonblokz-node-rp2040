@@ -85,7 +85,8 @@ def analyze(path):
         (f'Creation tick at trigger (a), full pool, {n} included (K1)', t1, 'direct'),
         (f'Same fill short of ID 20, nothing built (K2)', t2, 'direct'),
         ('Build, sign and admit the own block', t1 - t2, 'K1 − K2'),
-        (f'Fill per included candidate (upper bound: K2 / {n})', t2 / n, 'K2 / n'),
+        (f'Fill per included candidate (upper bound: K2 / {n}; also carries the inversion and '
+         f'the size-check skips of the other {len(intake) - n} pool entries)', t2 / n, 'K2 / n'),
     ]
     k3i, k3c = one('K3 tick idle'), one('K3 tick create n=2')
     rows += [
