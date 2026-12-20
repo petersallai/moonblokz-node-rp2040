@@ -101,3 +101,148 @@ the signature-bound BLS restart) and its aggregate check.
 ## Core 0 painted high-water
 
 schnorr: 35604 B, bls-min-sig: 61952 B, bls-min-pk: 64128 B
+
+
+## Story 12.5 — creation and deadline-registry figures (RP2040)
+
+Medians in ms; spreads are min–max over the repetitions. Source: `<scheme>-creation.log` (`bench.py --variant creation`). The registry rows are term increments over the cheap-refusal root (DEC-531): each names the two states it subtracts; the `MAX_BLOCKS` passes run at the production profile.
+
+The direct-case arming order differs from AC3's list where the code ties terms together: replenishment is armed from the Ready entry while the fill is short, so it is in the base (R0); creation at trigger (b) and grace arm on the same first candidate (R2). Twin-scan candidates are held deviation siblings with no fact block due (R4, R5).
+
+### schnorr
+
+| Figure | ms | How |
+|---|---:|---|
+| Signing, one `CryptoTrait::sign` (n = 8, spread 160.76–161.29) | 160.81 | direct |
+| One accepted transfer at intake (K1, n = 128, spread 216.97–229.47) | 225.28 | direct |
+| Creation tick at trigger (a), full pool, 18 included (K1) | 580.21 | direct |
+| Same fill short of ID 20, nothing built (K2) | 257.26 | direct |
+| Build, sign and admit the own block | 322.94 | K1 − K2 |
+| Fill per included candidate (upper bound: K2 / 18; also carries the inversion and the size-check skips of the other 110 pool entries) | 14.29 | K2 / n |
+| Walk per skipped candidate (128 against 20 pool entries, 18 included in both; each visit also runs `top_after`'s ranked scan) | 2.11 | (K2 − K2b) / 108 |
+| Tick with nothing due, gate open, empty pool (K3 idle) | 3.24 | direct |
+| Creation tick at trigger (b), 2 included (K3) | 244.99 | direct |
+| Creation over an idle tick, 2 included | 241.76 | K3 create − K3 idle |
+| Per further included candidate, fill + own-block admission (18 against 2 included; K1 also walks a full pool) | 20.95 | (K1 − K3 create) / (18 − 2) |
+| Cheap-refusal root, replenishment armed (R0, spread 1.35–1.43) | 1.36 | direct |
+| + parent recovery (spread 1.37–1.47) | 0.02 | R1 − R0 |
+| + creation + grace (one candidate) (spread 1.53–1.69) | 0.17 | R2 − R1 |
+| + pacing release (spread 4.69–4.92) | 3.17 | R3 − R2 |
+| + twin scan, first candidate (spread 10.28–10.40) | 5.61 | R4 − R3 |
+| + twin scan, second candidate (spread 15.31–15.44) | 5.02 | R5 − R4 |
+| Direct case, every co-armable term (R3) over the base | 3.36 | R3 − R0 |
+| … with two deviation-sibling candidates (R5) over the base | 14.00 | R5 − R0 |
+| Run case: replenishment + recovery + grace + evidence (V Q, spread 4.85–5.11; release cannot co-exist: inside the own run a child of the run block is invalid, DEC-484) | 4.87 | direct |
+| Run case over the direct base | 3.51 | V Q − R0 |
+| Deviation creation tick at the grace expiry (V) | 246.10 | direct |
+| Support for the own run, accepted (V, median of 2) | 227.73 | direct |
+| Approval-evidence emission tick (V) | 339.73 | direct |
+| Grace-expiry support arm, m = 3 (G1; `sibling_due` subtracted) | 207.81 | G1 support − G1 sibling_due idle |
+| `sibling_due` tick at the same instant (G1) | 44.13 | direct |
+| Grace-expiry support arm, m = 1 (G2; `sibling_due` subtracted) | 207.81 | G2 support − G2 sibling_due idle |
+| `sibling_due` tick at the same instant (G2) | 44.23 | direct |
+| Support arm per subgroup member: not measurable, upper bound | 0.27 | arm(m = 3) − arm(m = 1) = +0.00 ms, within the signing spread 0.53 ms; spread / (3 − 1) |
+| Support arm at a full subgroup (m = 79), upper bound | 228.11 | m = 3 arm + (79 − 3) × bound |
+| Twin scan per deviation-sibling candidate (another creator; mean of two) | 5.32 | (R5 − R3) / 2 |
+| Twin-world base: replenishment, creation, grace (R6, spread 1.52–1.65) | 1.53 | direct |
+| + one real twin, fact block at d = 1 (spread 9.90–10.02) | 8.41 | R7 − R6 |
+| + a second real twin, fact block at d = 7 (spread 18.29–18.39) | 8.39 | R8 − R7 |
+| Real-twin walk per entry: not measurable, upper bound | 0.02 | difference -0.02 ms, Q spread 0.13 ms; the larger / 6 |
+| One real twin at full size (`ancestor_at` ≤ H = 50, `fact_unique` ≤ W = 500 entries) | 14.53 | (R7 − R6) + per-entry × ((H + W) / 2 − 1) |
+
+- Twin scan count model: if every active position in `[f − H, f − 1]` held one deviation-sibling candidate (a full `H` window), 50 candidates ≈ 265.8 ms per scan while the creation gate is open; each further held sibling of a position adds one more.
+- Real-twin count model: one scan pays per real twin its two header reads, one fact-block read and a walk of up to H + W entries (14.5 ms at full size); 50 real twins ≈ 726 ms per scan. The scan runs once per settled root (`creation_instant`), twice when grace is unarmed and the fill is empty (`fact_due_direct`), and once more in a tick (`create_own_block`).
+
+Core 0 painted high-water: 24688 B
+
+### bls-min-sig
+
+| Figure | ms | How |
+|---|---:|---|
+| Signing, one `CryptoTrait::sign` (n = 8, spread 2023.63–2025.16) | 2024.36 | direct |
+| One accepted transfer at intake (K1, n = 128, spread 13425.70–13431.05) | 13428.54 | direct |
+| Creation tick at trigger (a), full pool, 22 included (K1) | 2400.85 | direct |
+| Same fill short of ID 20, nothing built (K2) | 258.03 | direct |
+| Build, sign and admit the own block | 2142.82 | K1 − K2 |
+| Fill per included candidate (upper bound: K2 / 22; also carries the inversion and the size-check skips of the other 106 pool entries) | 11.73 | K2 / n |
+| Walk per skipped candidate (128 against 24 pool entries, 22 included in both; each visit also runs `top_after`'s ranked scan) | 2.17 | (K2 − K2b) / 104 |
+| Tick with nothing due, gate open, empty pool (K3 idle) | 2.46 | direct |
+| Creation tick at trigger (b), 2 included (K3) | 2095.12 | direct |
+| Creation over an idle tick, 2 included | 2092.66 | K3 create − K3 idle |
+| Per further included candidate, fill + own-block admission (22 against 2 included; K1 also walks a full pool) | 15.29 | (K1 − K3 create) / (22 − 2) |
+| Cheap-refusal root, replenishment armed (R0, spread 1.09–1.18) | 1.10 | direct |
+| + parent recovery (spread 1.09–1.18) | 0.01 | R1 − R0 |
+| + creation + grace (one candidate) (spread 1.28–1.40) | 0.20 | R2 − R1 |
+| + pacing release (spread 4.34–4.52) | 3.08 | R3 − R2 |
+| + twin scan, first candidate (spread 10.16–10.30) | 5.81 | R4 − R3 |
+| + twin scan, second candidate (spread 15.66–15.79) | 5.51 | R5 − R4 |
+| Direct case, every co-armable term (R3) over the base | 3.28 | R3 − R0 |
+| … with two deviation-sibling candidates (R5) over the base | 14.61 | R5 − R0 |
+| Run case: replenishment + recovery + grace + evidence (V Q, spread 4.76–4.98; release cannot co-exist: inside the own run a child of the run block is invalid, DEC-484) | 4.80 | direct |
+| Run case over the direct base | 3.70 | V Q − R0 |
+| Deviation creation tick at the grace expiry (V) | 2101.10 | direct |
+| Support for the own run, accepted (V, median of 2) | 13430.72 | direct |
+| Approval-evidence emission tick (V) | 4086.08 | direct |
+| Grace-expiry support arm, m = 3 (G1; `sibling_due` subtracted) | 2049.19 | G1 support − G1 sibling_due idle |
+| `sibling_due` tick at the same instant (G1) | 20.43 | direct |
+| Grace-expiry support arm, m = 1 (G2; `sibling_due` subtracted) | 2048.74 | G2 support − G2 sibling_due idle |
+| `sibling_due` tick at the same instant (G2) | 20.56 | direct |
+| Support arm per subgroup member: not measurable, upper bound | 0.77 | arm(m = 3) − arm(m = 1) = +0.45 ms, within the signing spread 1.53 ms; spread / (3 − 1) |
+| Support arm at a full subgroup (m = 79), upper bound | 2107.33 | m = 3 arm + (79 − 3) × bound |
+| Twin scan per deviation-sibling candidate (another creator; mean of two) | 5.66 | (R5 − R3) / 2 |
+| Twin-world base: replenishment, creation, grace (R6, spread 1.29–1.43) | 1.30 | direct |
+| + one real twin, fact block at d = 1 (spread 9.82–9.96) | 8.61 | R7 − R6 |
+| + a second real twin, fact block at d = 7 (spread 18.14–18.28) | 8.30 | R8 − R7 |
+| Real-twin walk per entry: not measurable, upper bound | 0.05 | difference -0.32 ms, Q spread 0.14 ms; the larger / 6 |
+| One real twin at full size (`ancestor_at` ≤ H = 50, `fact_unique` ≤ W = 500 entries) | 23.16 | (R7 − R6) + per-entry × ((H + W) / 2 − 1) |
+
+- Twin scan count model: if every active position in `[f − H, f − 1]` held one deviation-sibling candidate (a full `H` window), 50 candidates ≈ 283.1 ms per scan while the creation gate is open; each further held sibling of a position adds one more.
+- Real-twin count model: one scan pays per real twin its two header reads, one fact-block read and a walk of up to H + W entries (23.2 ms at full size); 50 real twins ≈ 1158 ms per scan. The scan runs once per settled root (`creation_instant`), twice when grace is unarmed and the fill is empty (`fact_due_direct`), and once more in a tick (`create_own_block`).
+
+Core 0 painted high-water: 36800 B
+
+### bls-min-pk
+
+| Figure | ms | How |
+|---|---:|---|
+| Signing, one `CryptoTrait::sign` (n = 8, spread 4203.80–4205.15) | 4204.80 | direct |
+| One accepted transfer at intake (K1, n = 128, spread 14953.28–14958.53) | 14955.87 | direct |
+| Creation tick at trigger (a), full pool, 13 included (K1) | 4555.47 | direct |
+| Same fill short of ID 20, nothing built (K2) | 251.11 | direct |
+| Build, sign and admit the own block | 4304.36 | K1 − K2 |
+| Fill per included candidate (upper bound: K2 / 13; also carries the inversion and the size-check skips of the other 115 pool entries) | 19.32 | K2 / n |
+| Walk per skipped candidate (128 against 16 pool entries, 13 included in both; each visit also runs `top_after`'s ranked scan) | 2.05 | (K2 − K2b) / 112 |
+| Tick with nothing due, gate open, empty pool (K3 idle) | 2.40 | direct |
+| Creation tick at trigger (b), 2 included (K3) | 4275.53 | direct |
+| Creation over an idle tick, 2 included | 4273.13 | K3 create − K3 idle |
+| Per further included candidate, fill + own-block admission (13 against 2 included; K1 also walks a full pool) | 25.45 | (K1 − K3 create) / (13 − 2) |
+| Cheap-refusal root, replenishment armed (R0, spread 1.10–1.20) | 1.10 | direct |
+| + parent recovery (spread 1.10–1.20) | 0.01 | R1 − R0 |
+| + creation + grace (one candidate) (spread 1.29–1.41) | 0.19 | R2 − R1 |
+| + pacing release (spread 4.33–4.53) | 3.06 | R3 − R2 |
+| + twin scan, first candidate (spread 9.90–10.04) | 5.58 | R4 − R3 |
+| + twin scan, second candidate (spread 15.02–15.12) | 5.12 | R5 − R4 |
+| Direct case, every co-armable term (R3) over the base | 3.26 | R3 − R0 |
+| … with two deviation-sibling candidates (R5) over the base | 13.96 | R5 − R0 |
+| Run case: replenishment + recovery + grace + evidence (V Q, spread 4.78–5.07; release cannot co-exist: inside the own run a child of the run block is invalid, DEC-484) | 4.82 | direct |
+| Run case over the direct base | 3.71 | V Q − R0 |
+| Deviation creation tick at the grace expiry (V) | 4281.16 | direct |
+| Support for the own run, accepted (V, median of 2) | 14958.91 | direct |
+| Approval-evidence emission tick (V) | 7535.91 | direct |
+| Grace-expiry support arm, m = 3 (G1; `sibling_due` subtracted) | 4228.11 | G1 support − G1 sibling_due idle |
+| `sibling_due` tick at the same instant (G1) | 19.70 | direct |
+| Grace-expiry support arm, m = 1 (G2; `sibling_due` subtracted) | 4228.55 | G2 support − G2 sibling_due idle |
+| `sibling_due` tick at the same instant (G2) | 19.88 | direct |
+| Support arm per subgroup member: not measurable, upper bound | 0.68 | arm(m = 3) − arm(m = 1) = -0.43 ms, within the signing spread 1.36 ms; spread / (3 − 1) |
+| Support arm at a full subgroup (m = 79), upper bound | 4279.64 | m = 3 arm + (79 − 3) × bound |
+| Twin scan per deviation-sibling candidate (another creator; mean of two) | 5.35 | (R5 − R3) / 2 |
+| Twin-world base: replenishment, creation, grace (R6, spread 1.28–1.41) | 1.29 | direct |
+| + one real twin, fact block at d = 1 (spread 9.62–9.72) | 8.36 | R7 − R6 |
+| + a second real twin, fact block at d = 7 (spread 18.12–18.24) | 8.56 | R8 − R7 |
+| Real-twin walk per entry (one `ancestor_at` and one `fact_unique` step) | 0.03 | ((R8 − R7) − (R7 − R6)) / 6 |
+| One real twin at full size (`ancestor_at` ≤ H = 50, `fact_unique` ≤ W = 500 entries) | 17.40 | (R7 − R6) + per-entry × ((H + W) / 2 − 1) |
+
+- Twin scan count model: if every active position in `[f − H, f − 1]` held one deviation-sibling candidate (a full `H` window), 50 candidates ≈ 267.5 ms per scan while the creation gate is open; each further held sibling of a position adds one more.
+- Real-twin count model: one scan pays per real twin its two header reads, one fact-block read and a walk of up to H + W entries (17.4 ms at full size); 50 real twins ≈ 870 ms per scan. The scan runs once per settled root (`creation_instant`), twice when grace is unarmed and the fill is empty (`fact_due_direct`), and once more in a tick (`create_own_block`).
+
+Core 0 painted high-water: 54648 B

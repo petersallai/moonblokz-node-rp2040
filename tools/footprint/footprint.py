@@ -136,6 +136,20 @@ def baked_files(scratch, scheme):
     return {"MOONBLOKZ_NODE_ZERO_PUBLIC_KEY": anchor, "MOONBLOKZ_GENESIS_CHAIN_CONFIG": config}
 
 
+def short_frame(line):
+    """`  4472  _ZN…proposer…emit_evidence17h…E` → `  4472  moonblokz_blockchain::api::proposer::emit_evidence`."""
+    m = re.match(r"(\s*\d+\s+)_ZN(\S+?)E(\s.*)?$", line)
+    if not m:
+        return line
+    rest, segs = m.group(2), []
+    while rest and rest[0].isdigit():
+        n = re.match(r"\d+", rest).group(0)
+        seg, rest = rest[len(n):len(n) + int(n)], rest[len(n) + int(n):]
+        if not seg.startswith("_$LT$") and not re.fullmatch(r"h[0-9a-f]{16}", seg):
+            segs.append(seg)
+    return m.group(1) + "::".join(segs) + (m.group(3) or "")
+
+
 def measure(ws, scratch, scheme=None):
     # `scheme=None` builds with each crate's defaults (the base workspace).
     flags = ["--no-default-features", "--features", scheme] if scheme else []
@@ -150,7 +164,7 @@ def measure(ws, scratch, scheme=None):
             "core1_stack": symbol_size(elf, r"CORE1_STACK"),
             "links_blockchain": symbol_size(elf, r"moonblokz_blockchain") > 0,
             "chain_pool": symbol_size(elf, r"::blockchain_task::POOL$"),
-            "peak": 0, "poll_frame": 0,
+            "peak": 0, "poll_frame": 0, "deepest_path": [],
             "vm_mnemonics": vm_mnemonics(elf, scratch)}
     if node["links_blockchain"] and not node["chain_pool"]:
         # Fail closed: without the pool the peak and the gate would read 0.
@@ -166,10 +180,16 @@ def measure(ws, scratch, scheme=None):
         out = run([sys.executable, "-I", os.path.join(HERE, "stack_depth.py"), ndis] + roots, "/")
         # Per root: the worst case and the root's own frame (the first path
         # line), i.e. the task poll frame with the argument copies on the peak.
-        found = re.findall(r"worst-case (\d+) B\n\s+(\d+)\s", out)
-        if not found:
+        # One parse per root: its worst case and its path, frame by frame;
+        # the first path line is the task poll frame. The peak, the poll frame
+        # and the printed path (Story 12.5, DEC-529) come from the same root.
+        blocks = [(int(d), path.rstrip().split("\n"))
+                  for d, path in re.findall(r"== \S+: worst-case (\d+) B\n((?:[ \t]+\d+[ \t]+.*\n?)+)", out)]
+        if not blocks:
             sys.exit("stack_depth.py produced no result for the node ELF")
-        node["peak"], node["poll_frame"] = max((int(d), int(f)) for d, f in found)
+        depth, path = max(blocks, key=lambda b: (b[0], int(b[1][0].split()[0])))
+        node["peak"], node["poll_frame"] = depth, int(path[0].split()[0])
+        node["deepest_path"] = path
 
     probe = os.path.join(scratch, "probe")
     shutil.copytree(os.path.join(HERE, "probe"), probe, dirs_exist_ok=True)
@@ -311,7 +331,8 @@ def table(before, after):
 # `receive_block`'s continuation path as the board links it.
 # The bench's out-of-line wrapper of each entry point (`src/bin/bench.rs`).
 BENCH_ENTRIES = {"receive_block": "time_block", "receive_transaction": "time_transaction",
-                 "receive_support": "time_support", "initialize_from_storage": "time_restart"}
+                 "receive_support": "time_support", "initialize_from_storage": "time_restart",
+                 "on_tick": "time_tick"}  # Story 12.5
 
 
 def measure_bench(scratch, scheme, inputs):
@@ -355,6 +376,8 @@ def main():
     ap.add_argument("--json", action="store_true", help="print raw measurements")
     ap.add_argument("--scheme", choices=["schnorr", "bls-min-sig", "bls-min-pk"],
                     default="schnorr", help="signature scheme of the live build")
+    ap.add_argument("--paths", action="store_true", help="Story 12.5: also print the node ELF's "
+                    "deepest task-poll path, frame by frame (without --base)")
     ap.add_argument("--bench-inputs", help="Story 12.3: measure the bench ELF built against "
                     "DIR/<scheme> (the bench_inputs generator's output) instead of the node")
     args = ap.parse_args()
@@ -382,7 +405,11 @@ def main():
             sys.exit("footprint gate failed (DEC-327): the node links the VM mnemonic table (%s)"
                      % ", ".join(after["node"]["vm_mnemonics"]))
         if not args.base:
+            path = after["node"].pop("deepest_path", [])
             print(json.dumps(after, indent=2))
+            if args.paths:
+                print("== node ELF deepest task-poll path (frame B, function)")
+                print("\n".join(short_frame(line) for line in path))
             gate = after["budget"] or {}
             if gate.get("margin", 0) < 0 or gate.get("stack_ok") is False or gate.get("core1_ok") is False:
                 # The measurement is printed; the gate itself fails the run.
@@ -391,6 +418,8 @@ def main():
             return
         ws, trees = base_workspace(args.base, scratch)
         before = measure(ws, os.path.join(scratch, "before"))
+        for m in (before, after):  # the path is printed only without --base
+            m["node"].pop("deepest_path", None)
         print(json.dumps({"before": before, "after": after}, indent=2) if args.json
               else table(before, after))
     finally:

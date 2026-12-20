@@ -98,7 +98,7 @@ for root in sys.argv[2:]:
     d, path = depth(root)
     print(f'== {root}: worst-case {d} B')
     for p in path:
-        print(f'   {frames.get(p, 0):6}  {p[:110]}' + ('  [indirect call]' if indirect.get(p) else ''))
+        print(f'   {frames.get(p, 0):6}  {p}' + ('  [indirect call]' if indirect.get(p) else ''))
 big = sorted(frames.items(), key=lambda kv: -kv[1])[:12]
 print('== largest frames')
 for n, f in big: print(f'   {f:6}  {n[:110]}')

@@ -16,6 +16,8 @@ an error, not a silent n/a.
 """
 import argparse, glob, os, re, statistics, sys
 
+import creation
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCHEMES = ['schnorr', 'bls-min-sig', 'bls-min-pk']
 W, H = 500, 50
@@ -73,10 +75,11 @@ def counts(path):
 
 
 def runs_of(results, scheme):
-    """The main runs of a scheme: `<scheme>.log` and `<scheme>-<tag>.log`, not variants."""
+    """The main runs of a scheme: `<scheme>.log` and the D10 repeats `<scheme>-r<N>.log`;
+    not the variants (`-evidence`, `-creation`) nor other stories' runs (12.4's `-s124`)."""
     paths = [os.path.join(results, f'{scheme}.log')]
-    paths += sorted(p for p in glob.glob(os.path.join(results, f'{scheme}-*.log'))
-                    if not os.path.basename(p).startswith(f'{scheme}-evidence'))
+    paths += sorted(p for p in glob.glob(os.path.join(results, f'{scheme}-r*.log'))
+                    if re.fullmatch(rf'{re.escape(scheme)}-r\d+\.log', os.path.basename(p)))
     return [p for p in paths if os.path.exists(p)]
 
 
@@ -354,6 +357,13 @@ def main():
     if not results:
         sys.exit(f'no bench logs in {a.results}')
     text = report(results)
+    try:  # Story 12.5, beside 12.3's figures; its failure must not lose them
+        twelve_five = creation.report(a.results, top='##')
+    except creation.CreationError as e:
+        twelve_five = f'## Story 12.5 — creation and deadline-registry figures (RP2040)\n\nNOT WRITTEN: {e}\n'
+        print(f'creation figures not written: {e}', file=sys.stderr)
+    if twelve_five:
+        text += '\n\n' + twelve_five
     open(os.path.join(a.results, 'summary.md'), 'w').write(text)
     print(text)
 
