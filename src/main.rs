@@ -100,7 +100,7 @@ const CORE1_STALE_SECS: u32 = 10;
 /// restart finishes it under the bound below (DEC-432, accepted).
 const READY_STALL_SECS: u32 = 12 * 3600;
 /// ... and outside Ready, above a join's worst full-size FR3 pass (about 69 h:
-/// 600 blocks of 31 `bls-min-sig` signatures).
+/// 604 blocks of 31 `bls-min-sig` signatures).
 const NOT_READY_STALL_SECS: u32 = 100 * 3600;
 /// The boot settles this long after it reaches a waiting state; then the
 /// boot-loop counter clears.

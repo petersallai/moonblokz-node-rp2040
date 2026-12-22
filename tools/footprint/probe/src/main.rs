@@ -67,7 +67,7 @@ impl StorageTrait for Opaque {
         Block::from_bytes(black_box(&FLASH[..])).map_err(|_| StorageError::BackendIo { code: 1 })
     }
     fn capacity(&self) -> u32 {
-        black_box(600)
+        black_box(604)
     }
     fn set_chain_configuration(&mut self, block: &Block) -> Result<(), StorageError> {
         black_box(block.serialized_bytes());
@@ -109,8 +109,8 @@ type Chain = moonblokz_blockchain::Blockchain<
     Opaque,
     ChainConfiguration<NoopConfigChangeSink>,
     MAX_NODES,
-    500,
-    600,
+    504,
+    604,
     40,
     // `AVAILABLE_UTXO_BYTES` (DEC-318), in step with the node's `src/main.rs`.
     4,
