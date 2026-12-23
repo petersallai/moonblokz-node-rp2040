@@ -21,11 +21,12 @@ pub const MAX_NODES: usize = 1000;
 pub const MAX_NODES: usize = 258;
 #[cfg(feature = "bls-min-pk")]
 pub const MAX_NODES: usize = 211;
-/// The window capacity and the block table (DEC-551): the default window
-/// `W = 504` and `W + 2·H` at the default `H = 50`; 604 blocks fit the
-/// storage region's 618 slots.
+/// The window capacity (DEC-551) and the block table (DEC-560): the default
+/// window `W = 504`, and `W + 3·H` at the default `H = 50`, so a rival branch
+/// of `2·H` blocks fits beside the active chain and its horizon. The storage
+/// region holds exactly these 654 slots.
 pub const SNAKE_CHAIN_LENGTH_MAX: u32 = 504;
-pub const MAX_BLOCKS: usize = 604;
+pub const MAX_BLOCKS: usize = 654;
 pub const MAX_BRANCH_COUNT: usize = 40;
 /// The available-UTXO bitfield in bytes (DEC-318): 32 UTXO outputs per block,
 /// the chain default `max_block_utxo_output`. A chain declaring more is refused.
