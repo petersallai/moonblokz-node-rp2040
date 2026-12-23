@@ -66,6 +66,16 @@ impl StorageTrait for Opaque {
         black_box(idx);
         Block::from_bytes(black_box(&FLASH[..])).map_err(|_| StorageError::BackendIo { code: 1 })
     }
+    #[cfg(storage_slot_mark)]
+    fn mark_block(&mut self, idx: u32) -> Result<(), StorageError> {
+        black_box(idx);
+        black_box(Ok(()))
+    }
+    #[cfg(storage_slot_mark)]
+    fn is_marked(&self, idx: u32) -> Result<bool, StorageError> {
+        black_box(idx);
+        black_box(Ok(black_box(false)))
+    }
     fn capacity(&self) -> u32 {
         black_box(654)
     }
