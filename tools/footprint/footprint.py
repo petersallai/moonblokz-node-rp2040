@@ -9,11 +9,14 @@ Measures one workspace (a directory holding the `moonblokz-*` sibling crates):
   (Story 12.1), the blockchain task's pool (`blockchain_task::POOL`: the
   `Blockchain` in its task future plus the by-value arguments) and the
   blockchain task's worst-case stack, read from the node ELF from the task's
-  poll function. The blockchain task runs on Core 0's main stack (DEC-289);
+  poll function. The blockchain task runs on Core 0's main stack (DEC-289).
+  The node is built with and without `logging`, because both builds ship
+  (DEC-637); a place that writes a record carries the USB console's depth;
 * the footprint probe (moonblokz-node-rp2040/tools/footprint/probe): the blockchain stack at the
   architecture 5 defaults, built with and without the blockchain, for the
   blockchain's flash and static RAM and its worst-case stack per public
-  call (prologue frames summed along the deepest call path, stack_depth.py).
+  call (prologue frames summed along the deepest call path, stack_depth.py),
+  always without `logging`: the probe links no logger.
 
 A node that does not link the blockchain (a base workspace before Story 12.1)
 is estimated as before: the probe's blockchain delta is added and the Core 1
@@ -178,9 +181,10 @@ def check_public_calls(ws):
                  "no root for %s; no call for %s" % (sorted(found - known), sorted(known - found)))
 
 
-def measure(ws, scratch, scheme=None):
-    # `scheme=None` builds with each crate's defaults (the base workspace).
-    flags = ["--no-default-features", "--features", scheme] if scheme else []
+def measure_node(ws, scratch, scheme, logging):
+    """The node ELF; `scheme=None` builds with its defaults (the base workspace)."""
+    features = "%s,logging" % scheme if logging else scheme
+    flags = ["--no-default-features", "--features", features] if scheme else []
     env = dict(os.environ, CARGO_TARGET_DIR=os.path.join(scratch, "target-node"),
                **baked_files(scratch, scheme))
     node_dir = os.path.join(ws, "moonblokz-node-rp2040")
@@ -205,7 +209,7 @@ def measure(ws, scratch, scheme=None):
         ndis = os.path.join(scratch, "node.dis")
         with open(ndis, "w") as fh:
             fh.write(listing)
-        out = run([sys.executable, "-I", os.path.join(HERE, "stack_depth.py"), ndis] + roots, "/")
+        out = run([sys.executable, "-I", os.path.join(HERE, "stack_depth.py"), "--logger", ndis] + roots, "/")
         # Per root: the worst case and the root's own frame (the first path
         # line), i.e. the task poll frame with the argument copies on the peak.
         # One parse per root: its worst case and its path, frame by frame;
@@ -218,7 +222,15 @@ def measure(ws, scratch, scheme=None):
         depth, path = max(blocks, key=lambda b: (b[0], int(b[1][0].split()[0])))
         node["peak"], node["poll_frame"] = depth, int(path[0].split()[0])
         node["deepest_path"] = path
+    return node
 
+
+def measure(ws, scratch, scheme=None):
+    # Both builds ship (DEC-637). The gate and the comparison take the one with
+    # logging, which is the larger.
+    node = measure_node(ws, scratch, scheme, logging=True)
+    # `scheme=None` builds with each crate's defaults (the base workspace).
+    flags = ["--no-default-features", "--features", scheme] if scheme else []
     probe = os.path.join(scratch, "probe")
     shutil.copytree(os.path.join(HERE, "probe"), probe, dirs_exist_ok=True)
     with open(os.path.join(probe, "Cargo.toml.in")) as fh:
@@ -258,7 +270,11 @@ def measure(ws, scratch, scheme=None):
     add = not node["links_blockchain"]
     other = node["ram_static"] - node["core1_stack"] + (bc["ram"] if add else 0)
     budget = fit(scheme, probe, penv, pelf, node, bc, stack) if scheme else None
-    return {"node": node, "blockchain": bc, "budget": budget,
+    silent = None
+    if scheme:
+        silent = measure_node(ws, scratch, scheme, logging=False)
+        silent = {k: silent[k] for k in ("flash", "ram_static", "chain_pool", "peak", "vm_mnemonics")}
+    return {"node": node, "node_without_logging": silent, "blockchain": bc, "budget": budget,
             "estimate": {"flash": node["flash"] + (bc["flash"] if add else 0),
                          "ram_other": other,
                          "stack_reserved": node["core1_stack"],
@@ -435,9 +451,10 @@ def main():
     try:
         after = measure(LIVE, os.path.join(scratch, "after"), args.scheme)
         after["scheme"] = args.scheme
-        if after["node"]["vm_mnemonics"]:
+        linked = after["node"]["vm_mnemonics"] + after["node_without_logging"]["vm_mnemonics"]
+        if linked:
             sys.exit("footprint gate failed (DEC-327): the node links the VM mnemonic table (%s)"
-                     % ", ".join(after["node"]["vm_mnemonics"]))
+                     % ", ".join(linked))
         if not args.base:
             path = after["node"].pop("deepest_path", [])
             print(json.dumps(after, indent=2))

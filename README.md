@@ -26,8 +26,10 @@ Then build (absolute paths; the scheme is one of `schnorr` (default), `bls-min-s
 ```sh
 MOONBLOKZ_NODE_ZERO_PUBLIC_KEY=$PWD/node-zero.pk \
 MOONBLOKZ_GENESIS_CHAIN_CONFIG=$PWD/genesis-config.bin \
-cargo build --release --no-default-features --features schnorr
+cargo build --release --no-default-features --features schnorr,logging
 ```
+
+`logging` puts the blockchain's log records (FR64) on the USB console. Leave it out for a node that is never connected over USB (DEC-637).
 
 Add `,stack-report` to the features for a measurement build. It paints both cores' stacks, logs their high-water marks every 5 s, and logs a Core 1 heartbeat. Never ship it.
 
