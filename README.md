@@ -59,6 +59,7 @@ Build each scheme with `,stack-report` and watch the USB log.
 
 `python3 moonblokz-node-rp2040/tools/footprint/footprint.py --scheme S` (from the workspace root) builds the node and the footprint probe. It reports:
 - the 264 KB inequality, including the blockchain task's pool and the Core 0 stack gate (DEC-289);
-- the largest `MAX_NODES` that fits.
+- the largest `MAX_NODES` that fits;
+- the blockchain module's own flash, and the stack of each public call. The probe makes every public call, also those the node does not use yet (DEC-622), and the tool fails when a new one has no root in `tools/footprint/probe`.
 
 It writes its own dummy anchor and config files.

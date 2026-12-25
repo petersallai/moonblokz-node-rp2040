@@ -1,7 +1,8 @@
 //! Footprint probe (tools/footprint): the blockchain module as the firmware
 //! would link it, at the scheme's RP2040 profile, behind opaque storage and
-//! inputs. One `#[inline(never)]` root per API entry point, for the
-//! stack-depth analysis.
+//! inputs. One `#[inline(never)]` root per public call of the module (DEC-622),
+//! for the stack-depth analysis: the linker drops a call nobody makes, and its
+//! cost with it. `footprint.py` fails when a public call has no root here.
 //!
 //! The profiles (Story 6.17, D12, DEC-254) live here until the node
 //! instantiates the blockchain itself (the bridge, AR12 / Epic 12): `schnorr`
@@ -149,6 +150,8 @@ fn main() -> ! {
             probe_receive(bc);
             probe_support(bc);
             probe_tick(bc);
+            #[cfg(query_calls)]
+            query_calls::probe_all(bc);
         }
     }
     #[cfg(not(feature = "with-chain"))]
@@ -208,4 +211,131 @@ fn probe_support(bc: &mut Chain) {
 #[inline(never)]
 fn probe_tick(bc: &mut Chain) {
     black_box(bc.on_tick(black_box(1)));
+}
+
+/// The transaction entrances, the replenishment responder and the queries.
+#[cfg(all(feature = "with-chain", query_calls))]
+mod query_calls {
+    use super::{Chain, MAX_BLOCK_SIZE, PUBLIC_KEY_SIZE, black_box};
+    use moonblokz_blockchain::{REPLENISHMENT_SNAPSHOT_MAX, StoredBlock};
+    use moonblokz_chain_types::TransactionView;
+
+    /// Calls every root of this module.
+    pub fn probe_all(bc: &mut Chain) {
+        probe_transaction(bc);
+        probe_local_transaction(bc);
+        probe_replenishment(bc);
+        probe_transaction_state(bc);
+        probe_balance(bc);
+        probe_address_utxos(bc);
+        probe_block_by_hash(bc);
+        probe_block_by_sequence(bc);
+        probe_stored_block(bc);
+        probe_mempool_transaction(bc);
+        probe_snapshot(bc);
+        probe_getters(bc);
+    }
+
+    /// A received message, or a buffer of the caller, outside the module's frames.
+    static mut MESSAGE: [u8; MAX_BLOCK_SIZE] = [0u8; MAX_BLOCK_SIZE];
+
+    fn received() -> &'static [u8] {
+        // SAFETY: single-threaded probe; no `answer_buffer` is alive in a root that calls this.
+        let message = unsafe { &*core::ptr::addr_of!(MESSAGE) };
+        black_box(&message[..])
+    }
+
+    fn answer_buffer() -> &'static mut [u8; MAX_BLOCK_SIZE] {
+        // SAFETY: single-threaded probe; each root takes it once and drops it at its end.
+        unsafe { &mut *core::ptr::addr_of_mut!(MESSAGE) }
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_transaction(bc: &mut Chain) {
+        if let Some(tx) = TransactionView::from_bytes(received()) {
+            black_box(bc.receive_transaction(tx, black_box(1)));
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_local_transaction(bc: &mut Chain) {
+        if let Some(tx) = TransactionView::from_bytes(received()) {
+            black_box(bc.submit_local_transaction(tx, black_box(1)));
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_replenishment(bc: &mut Chain) {
+        black_box(bc.receive_replenishment_request(black_box(1), black_box(&[1, 2, 3][..]), black_box(1)));
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_transaction_state(bc: &mut Chain) {
+        if let Some(tx) = TransactionView::from_bytes(received()) {
+            black_box(bc.query_transaction_state(&tx));
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_balance(bc: &mut Chain) {
+        black_box(bc.query_balance(black_box(1)));
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_address_utxos(bc: &mut Chain) {
+        let address = black_box([1u8; PUBLIC_KEY_SIZE]);
+        black_box(bc.query_address_utxos(&address, |utxo| {
+            black_box(utxo);
+        }));
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_block_by_hash(bc: &mut Chain) {
+        let hash = black_box([1u8; 32]);
+        black_box(bc.query_block_by_hash(&hash, answer_buffer()));
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_block_by_sequence(bc: &mut Chain) {
+        black_box(bc.query_block_by_sequence(black_box(1), answer_buffer()));
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_stored_block(bc: &mut Chain) {
+        // Only a tick hands out a `StoredBlock`; the optimizer cannot tell that this is `None`.
+        if let Some(created) = black_box(None::<StoredBlock>) {
+            black_box(bc.stored_block(&created, answer_buffer()));
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_mempool_transaction(bc: &mut Chain) {
+        let hash = black_box([1u8; 32]);
+        black_box(bc.mempool_transaction(&hash));
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_snapshot(bc: &mut Chain) {
+        static mut ITEMS: [u32; REPLENISHMENT_SNAPSHOT_MAX] = [0; REPLENISHMENT_SNAPSHOT_MAX];
+        // SAFETY: single-threaded probe, the only reference to ITEMS.
+        let items = unsafe { &mut *core::ptr::addr_of_mut!(ITEMS) };
+        black_box(bc.replenishment_snapshot(&mut items[..]));
+    }
+
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    fn probe_getters(bc: &mut Chain) {
+        black_box((bc.local_node_id(), bc.current_active_head(), bc.current_phase()));
+    }
 }
