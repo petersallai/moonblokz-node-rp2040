@@ -12,8 +12,8 @@ Measures one workspace (a directory holding the `moonblokz-*` sibling crates):
   poll function. The blockchain task runs on Core 0's main stack (DEC-289);
 * the footprint probe (moonblokz-node-rp2040/tools/footprint/probe): the blockchain stack at the
   architecture 5 defaults, built with and without the blockchain, for the
-  blockchain's flash and static RAM and its worst-case stack per API entry
-  point (prologue frames summed along the deepest call path, stack_depth.py).
+  blockchain's flash and static RAM and its worst-case stack per public
+  call (prologue frames summed along the deepest call path, stack_depth.py).
 
 A node that does not link the blockchain (a base workspace before Story 12.1)
 is estimated as before: the probe's blockchain delta is added and the Core 1
@@ -74,13 +74,24 @@ NODE_ROOTS = re.compile(
     r"^[0-9a-f]+ <(\S*(?:TaskStorage\$LT\$F\$GT\$4poll|__blockchain_task_task_inner_function\S*closure)\S*)>:$",
     re.M)
 FIT_POINTS = (200, 300)  # node counts the per-node static RAM is measured at
-ROOTS = ["probe_receive", "probe_restart", "probe_genesis", "probe_tick", "probe_support"]
 # DEC-327: mnemonics no other node string contains; any one of them in the
 # node's .rodata, or the `instruction` lookup itself, means the table is linked.
 VM_MNEMONICS = (b"JMPNZ", b"PUSH_U64", b"GETCHAININFO")
+# The probe's roots and the public call each makes (DEC-622). `probe_getters`
+# makes the three calls that only read a field.
+GETTERS = ("local_node_id", "current_active_head", "current_phase")
 ENTRY = {"probe_receive": "receive_block", "probe_restart": "initialize_from_storage",
          "probe_genesis": "process_genesis", "probe_tick": "on_tick",
-         "probe_support": "receive_support"}
+         "probe_support": "receive_support", "probe_transaction": "receive_transaction",
+         "probe_local_transaction": "submit_local_transaction",
+         "probe_replenishment": "receive_replenishment_request",
+         "probe_transaction_state": "query_transaction_state",
+         "probe_balance": "query_balance", "probe_address_utxos": "query_address_utxos",
+         "probe_block_by_hash": "query_block_by_hash",
+         "probe_block_by_sequence": "query_block_by_sequence",
+         "probe_stored_block": "stored_block",
+         "probe_mempool_transaction": "mempool_transaction",
+         "probe_snapshot": "replenishment_snapshot", "probe_getters": "getters"}
 
 
 def run(cmd, cwd, env=None):
@@ -150,6 +161,23 @@ def short_frame(line):
     return m.group(1) + "::".join(segs) + (m.group(3) or "")
 
 
+def check_public_calls(ws):
+    """Fails when a public method of the blockchain has no root in the probe, or a
+    root names a method that is gone (DEC-622). `outcomes.rs` holds the getters
+    of the outcome types, not calls of the module."""
+    api = os.path.join(ws, "moonblokz-blockchain", "src", "api")
+    found = set()
+    for name in os.listdir(api):
+        if name.endswith(".rs") and name != "outcomes.rs":
+            with open(os.path.join(api, name)) as fh:
+                found.update(re.findall(
+                    r"^    pub fn (\w+)(?:<[^(]*>)?\(\s*&(?:'\w+ )?(?:mut )?self\b", fh.read(), re.M))
+    known = set(ENTRY.values()) - {"getters"} | set(GETTERS)
+    if found != known:
+        sys.exit("the probe's roots and the blockchain's public calls differ (DEC-622): "
+                 "no root for %s; no call for %s" % (sorted(found - known), sorted(known - found)))
+
+
 def measure(ws, scratch, scheme=None):
     # `scheme=None` builds with each crate's defaults (the base workspace).
     flags = ["--no-default-features", "--features", scheme] if scheme else []
@@ -215,9 +243,14 @@ def measure(ws, scratch, scheme=None):
         run(["cargo", "build", "--release", "--features", "with-chain"], probe, penv)
     chain = sections(pelf)
     dis = os.path.join(scratch, "probe.dis")
+    listing = run(["arm-none-eabi-objdump", "-d", "--no-show-raw-insn", pelf], "/")
     with open(dis, "w") as fh:
-        fh.write(run(["arm-none-eabi-objdump", "-d", "--no-show-raw-insn", pelf], "/"))
-    depth = run([sys.executable, "-I", os.path.join(HERE, "stack_depth.py"), dis] + ROOTS, "/")
+        fh.write(listing)
+    # A base workspace may be older than some calls; the live one has every root.
+    roots = [r for r in ENTRY if "<%s>:" % r in listing]
+    if ws == LIVE and len(roots) != len(ENTRY):
+        sys.exit("probe ELF: no root found for %s" % sorted(set(ENTRY) - set(roots)))
+    depth = run([sys.executable, "-I", os.path.join(HERE, "stack_depth.py"), dis] + roots, "/")
     stack = {ENTRY[r]: int(n) for r, n in re.findall(r"^== (\w+): worst-case (\d+) B", depth, re.M)}
     bc = {"flash": flash_of(chain) - flash_of(base), "ram": symbol_size(pelf, r"\bSLOT\b"),
           "stack": stack}
@@ -327,8 +360,8 @@ def table(before, after):
 
 
 # Story 12.3 (DEC-418): the bench ELF's blockchain entry points, for the node
-# peaks the probe cannot give — `receive_transaction` (not in the probe) and
-# `receive_block`'s continuation path as the board links it.
+# peaks as the board links them (the probe's paths can differ, e.g. on
+# `receive_block`'s continuation path).
 # The bench's out-of-line wrapper of each entry point (`src/bin/bench.rs`).
 BENCH_ENTRIES = {"receive_block": "time_block", "receive_transaction": "time_transaction",
                  "receive_support": "time_support", "initialize_from_storage": "time_restart",
@@ -396,6 +429,7 @@ def main():
         return
     if args.base and args.scheme != "schnorr":
         sys.exit("--base compares schnorr builds only (older code has no BLS)")
+    check_public_calls(LIVE)
     scratch = tempfile.mkdtemp(prefix="footprint-")
     trees = []
     try:
