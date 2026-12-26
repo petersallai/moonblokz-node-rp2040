@@ -3,11 +3,19 @@
 Frames are read from the prologues (`push`, `sub sp`, `add sp, rX` with a
 literal). Calls are `bl`, `blx` through a register loaded from a literal
 (also through `mov` and stack spill slots), and `b` / `b.w` tail calls.
-An unresolved `blx` is listed, not followed.
+An unresolved `blx` is listed, not followed, with one exception (Story 11.1):
+the `log` crate calls the logger through a table of functions, and the
+formatting under it calls each value's `fmt` the same way. `--logger` follows
+both, so a function that writes a record carries the logger's whole depth. It
+fails when it recognizes no logger. `--records` is for a build with the feature
+`logging`: it fails when no function of the blockchain, the mempool or the vote
+crate writes a record.
 
-    stack_depth.py LISTING ROOT...
+    stack_depth.py [--logger] [--records] LISTING ROOT...
 """
 import re, sys
+follow_logger, need_records = '--logger' in sys.argv, '--records' in sys.argv
+sys.argv = [a for a in sys.argv if a not in ('--logger', '--records')]
 dis = open(sys.argv[1]).read().split('\n')
 fn_re = re.compile(r'^([0-9a-f]+) <(.+)>:$')
 ins_re = re.compile(r'^\s*([0-9a-f]+):\s+(\S+)\s*(.*)$')
@@ -94,6 +102,31 @@ def depth(n, stack=()):
     if not any(p.startswith('<cycle') for p in r[1]):
         memo[n] = r
     return r
+# `write` calls the values' `fmt`, which can call `write` again. A record nests
+# three deep (the record, a block's name, its hash, a byte); one more is spare.
+FMT_NESTING = 4
+if follow_logger:
+    front = [n for n in funcs if '__private_api..GlobalLogger' in n and '..Log$GT$3log17h' in n]
+    loggers = [n for n in funcs if '..Log$GT$3log17h' in n and 'NopLogger' not in n and n not in front]
+    writers = [n for n in funcs if re.search('moonblokz_(blockchain|mempool|vote)', n)
+               and any('__private_api3log17h' in c or c in front for c in edges[n])]
+    if not (front and loggers):
+        sys.exit('no logger found')
+    if need_records and not writers:
+        sys.exit('a build with records, and no function that writes one')
+    for n in front:
+        edges[n] |= set(loggers)
+    value = '<a formatted value>'
+    sink = [n for n in funcs if '..fmt..Write$GT$' in n or '3fmt5Write10write_char' in n]
+    values = [n for n in funcs if '$GT$3fmt17h' in n and '..fmt..' in n]
+    frames[value], edges[value] = max([depth(n)[0] for n in sink], default=0), set()
+    for n in funcs:
+        if '4core3fmt' in n and indirect[n]:
+            edges[n].add(value)
+    for _ in range(FMT_NESTING):
+        memo.clear()
+        frames[value] = max([depth(n)[0] for n in values], default=0)
+    memo.clear()
 for root in sys.argv[2:]:
     d, path = depth(root)
     print(f'== {root}: worst-case {d} B')

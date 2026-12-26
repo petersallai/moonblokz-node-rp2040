@@ -15,7 +15,7 @@
 // (the session clock: the first CLOCK of a session fixes the anchor at its own
 // `virtual_now`, every later record runs at anchor + the latest offset) and
 // IDENTITY between sessions (the next ERASE takes it). Output lines (each
-// under the console's 255 B):
+// under the console's 384 B):
 //   `BENCH start records=<n>`
 //   `SEED <i> us=<t>`                       node-seed derivation repetitions
 //   `SIGN <i> us=<t>`                       one signature by the first identity

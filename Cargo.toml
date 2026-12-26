@@ -14,10 +14,13 @@ autobenches = false
 # (and through it the blockchain), the storage backend and the crypto module the
 # firmware builds the signing instance with; exactly one, `schnorr` by default.
 # The chain's capacity profile follows it (DEC-254; `src/main.rs`).
-default = ["schnorr"]
+default = ["schnorr", "logging"]
 schnorr = ["moonblokz-node-runtime/schnorr", "moonblokz-storage/schnorr", "moonblokz-crypto/schnorr"]
 bls-min-sig = ["moonblokz-node-runtime/bls-min-sig", "moonblokz-storage/bls-min-sig", "moonblokz-crypto/bls-min-sig"]
 bls-min-pk = ["moonblokz-node-runtime/bls-min-pk", "moonblokz-storage/bls-min-pk", "moonblokz-crypto/bls-min-pk"]
+# The blockchain's FR64 log records on the USB console (DEC-637). On by default;
+# a node that is never connected over USB is built without it.
+logging = ["moonblokz-node-runtime/logging"]
 # Paints both cores' stacks and logs their high-water marks, plus a Core 1
 # heartbeat (Story 12.1 AC8). Never in release firmware.
 stack-report = []

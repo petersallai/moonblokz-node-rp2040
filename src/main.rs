@@ -315,7 +315,8 @@ fn provision(
     }
     match storage.init(private_key, node_id, [0u8; INIT_PARAMS_SIZE]) {
         Ok(()) => {
-            log::info!("Node {} initialized", node_id);
+            rp_usb_console::set_log_prefix(format_args!("[{}] ", node_id));
+            log::info!("Node initialized");
             Provision::Stored
         }
         Err(error) => {
@@ -351,6 +352,8 @@ fn load_identity(storage: &mut NodeStorage) -> Result<(u32, Crypto, [u8; 32]), b
             return Err(false);
         }
     };
+    // The console writes it in front of every line from here on (DEC-626).
+    rp_usb_console::set_log_prefix(format_args!("[{}] ", own_node_id));
     let key = match storage.load_private_key() {
         Ok(key) => key,
         Err(error) => {
@@ -438,7 +441,7 @@ async fn blockchain_task(flash: Peri<'static, FLASH>) {
         }
     };
 
-    log::info!("Node {} booting the blockchain", own_node_id);
+    log::info!("booting the blockchain");
     BOOTED.signal(());
 
     // The blockchain borrows the storage, which stays in this task's future
