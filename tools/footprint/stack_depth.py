@@ -7,14 +7,15 @@ An unresolved `blx` is listed, not followed, with one exception (Story 11.1):
 the `log` crate calls the logger through a table of functions, and the
 formatting under it calls each value's `fmt` the same way. `--logger` follows
 both, so a function that writes a record carries the logger's whole depth. It
-fails when a blockchain function writes a record and the ELF has no logger.
+fails when it recognizes no logger. `--records` is for a build with the feature
+`logging`: it fails when no function of the blockchain, the mempool or the vote
+crate writes a record.
 
-    stack_depth.py [--logger] LISTING ROOT...
+    stack_depth.py [--logger] [--records] LISTING ROOT...
 """
 import re, sys
-follow_logger = '--logger' in sys.argv
-if follow_logger:
-    sys.argv.remove('--logger')
+follow_logger, need_records = '--logger' in sys.argv, '--records' in sys.argv
+sys.argv = [a for a in sys.argv if a not in ('--logger', '--records')]
 dis = open(sys.argv[1]).read().split('\n')
 fn_re = re.compile(r'^([0-9a-f]+) <(.+)>:$')
 ins_re = re.compile(r'^\s*([0-9a-f]+):\s+(\S+)\s*(.*)$')
@@ -107,10 +108,12 @@ FMT_NESTING = 4
 if follow_logger:
     front = [n for n in funcs if '__private_api..GlobalLogger' in n and '..Log$GT$3log17h' in n]
     loggers = [n for n in funcs if '..Log$GT$3log17h' in n and 'NopLogger' not in n and n not in front]
-    writers = [n for n in funcs if 'moonblokz_blockchain' in n
+    writers = [n for n in funcs if re.search('moonblokz_(blockchain|mempool|vote)', n)
                and any('__private_api3log17h' in c or c in front for c in edges[n])]
-    if writers and not (front and loggers):
-        sys.exit('records but no logger: %s writes one' % writers[0])
+    if not (front and loggers):
+        sys.exit('no logger found')
+    if need_records and not writers:
+        sys.exit('a build with records, and no function that writes one')
     for n in front:
         edges[n] |= set(loggers)
     value = '<a formatted value>'

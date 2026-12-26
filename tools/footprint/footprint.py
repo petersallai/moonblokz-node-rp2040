@@ -209,7 +209,8 @@ def measure_node(ws, scratch, scheme, logging):
         ndis = os.path.join(scratch, "node.dis")
         with open(ndis, "w") as fh:
             fh.write(listing)
-        out = run([sys.executable, "-I", os.path.join(HERE, "stack_depth.py"), "--logger", ndis] + roots, "/")
+        out = run([sys.executable, "-I", os.path.join(HERE, "stack_depth.py"), "--logger"]
+                  + (["--records"] if logging and scheme else []) + [ndis] + roots, "/")
         # Per root: the worst case and the root's own frame (the first path
         # line), i.e. the task poll frame with the argument copies on the peak.
         # One parse per root: its worst case and its path, frame by frame;

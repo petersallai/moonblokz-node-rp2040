@@ -51,8 +51,8 @@ A node that cannot serve its stored chain says so in its boot log (`boot: Reject
 
 Build each scheme with `,stack-report` and watch the USB log.
 
-1. **A node other than #0.** Flash it and send `/I_<id>_<key>_`. After `Node <id> initialized` the boot continues without a reboot: `Node <id> booting the blockchain`, then `boot: StartedCollecting`. With no radio there is no Stored head, so no tick follows (`NextCall::Idle`).
-2. **Node #0.** Flash it with the anchor and genesis-config files made from node #0's key, send `/I_0_<key>_`, wait for `boot: StartedCollecting`, then send `/G_<currency>_`. It logs `genesis: block #0 [..], block #1 [..]`. This is the first real flash write by the blockchain.
+1. **A node other than #0.** Flash it and send `/I_<id>_<key>_`. After `Node initialized` the boot continues without a reboot: `booting the blockchain`, then `boot: StartedCollecting`. With no radio there is no Stored head, so no tick follows (`NextCall::Idle`).
+2. **Node #0.** Flash it with the anchor and genesis-config files made from node #0's key, send `/I_0_<key>_`, wait for `boot: StartedCollecting`, then send `/G_<currency>_`. It logs `genesis: block #0 <hash>, block #1 <hash>`. This is the first real flash write by the blockchain.
 3. **Reboot node #0.** It logs `boot: ResumedReady` with no `BackendIo`. A `/G_` now logs `genesis refused: not node #0 booted on empty storage`.
 4. **Stacks.** Every 5 s the node logs `stack high-water: core0 <n> B, core1 <m> B of 8192`, and `core1 heartbeat` keeps arriving while Core 0 computes during `/G_`. Record the highest marks per scheme against `footprint.py`'s `stack_required` (Core 0) and the 8 KiB `CORE1_STACK`.
 5. **Record** the outcomes, the marks, and the boot-to-`boot:` latency (O-023) in the story's Dev Agent Record.
