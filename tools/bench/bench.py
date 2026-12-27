@@ -350,30 +350,33 @@ def check_commands(scheme, fd, log):
 
 def console_report(text):
     """Story 11.5 AC5: the lines the bench writes for the console's sake; the
-    report and whether they are right. None for a log without them."""
-    if 'BURST end' not in text:
-        return None
+    report and whether they are right. A line that is missing fails."""
+    lines = [line.rstrip('\r') for line in text.splitlines()]
+
+    def at(needle):
+        return next((i for i, line in enumerate(lines) if needle in line), None)
+
+    first, end, long = at('HEAD 100 '), at('BURST end sent='), at(' LONG x')
     room = [int(t) for t in re.findall(r'LINE room us=(\d+)', text)]
     burst = [int(t) for t in re.findall(r'LINE burst us=(\d+)', text)]
-    lines = [line.rstrip('\r') for line in text.splitlines()]
-    first = next(i for i, line in enumerate(lines) if 'HEAD 100 ' in line)
-    end = next(i for i, line in enumerate(lines) if 'BURST end' in line)
+    if None in (first, end, long) or not room or not burst:
+        return ['Console lines: FAILED, some are missing.', ''], False
     part = lines[first:end + 1]
     arrived = sum('HEAD ' in line for line in part)
     notices = [(i, int(m.group(2)), m.group(1)) for i, line in enumerate(part)
                for m in [re.search(r'\[(\w+)\].* (\d+) lines lost$', line)] if m]
-    sent = int(re.search(r'BURST end sent=(\d+)', text).group(1))
+    sent = int(lines[end].split('sent=')[1])
     lost = sum(n for _, n, _ in notices)
-    level = all(part[i + 1].split(']')[0].endswith(level) for i, _, level in notices)
-    long = next(i for i, line in enumerate(lines) if ' LONG x' in line)
-    cut = lines[long].endswith('x...') and lines[long + 1].endswith('AFTER long')
     checks = [('lost lines are counted', bool(notices) and arrived + lost == sent),
-              ('a notice has the level of the next line', bool(notices) and level),
-              ('a long line is cut and ended', cut)]
-    lost_times = sorted(burst)[:lost]
+              ('a notice stands before a line and has its level',
+               part[-2:-1] != [] and '[WARN]' in part[-2] and part[-2].endswith('lines lost')
+               and all(f'[{level}]' in part[i + 1] for i, _, level in notices)),
+              ('a long line is cut and ended',
+               lines[long].endswith('x...') and lines[long + 1:long + 2] == ['[INFO] bench: AFTER long'])]
+    fast = sorted(burst)[:max(lost - 1, 1)]  # the last lost line is not among the times
     out = [f'Head line on the console, room in the queue: median {statistics.median(room)} µs '
-           f'(max {max(room)}); full queue: median '
-           f'{statistics.median(lost_times) if lost_times else "n/a"} µs, {lost} of {sent} lines lost.', '']
+           f'(max {max(room)}); full queue: median {statistics.median(fast)} µs, '
+           f'{lost} of {sent} lines lost.', '']
     out += [f'- {name}: {"yes" if good else "FAILED"}' for name, good in checks] + ['']
     return out, all(good for _, good in checks)
 
@@ -455,8 +458,8 @@ def summarize(scheme, log_path):
                 f'{len(found)} differ or are missing.', '']
         out += [f'- record {i}: board `{b}`, computer `{h}`' for i, h, b in found[:20]] + ['']
         ev(scheme, f'{len(digests) - 1} answers, {len(found)} differ from the computer\'s')
-    console = console_report(open(log_path).read())
-    if console:
+    if digests:  # a log of 11.5
+        console = console_report(open(log_path).read())
         out += console[0]
         ok = ok and console[1]
         ev(scheme, 'console lines: ' + ('as expected' if console[1] else 'FAILED, see the summary'))

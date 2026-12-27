@@ -338,7 +338,17 @@ async fn console_lines() {
     for (no, us) in (100..).zip(&mut times) {
         *us = time_head_line(no);
     }
-    log::warn!("BURST end sent={}", BURST);
+    // Until one is lost, which takes about 10 µs instead of 90: the next line
+    // that gets through, a warning, then has a notice before it.
+    let mut sent = BURST;
+    loop {
+        sent += 1;
+        if time_head_line(99 + sent) < 40 {
+            break;
+        }
+    }
+    Timer::after_millis(500).await;
+    log::warn!("BURST end sent={}", sent);
     Timer::after_millis(500).await;
     for us in times {
         line(format_args!("LINE burst us={}", us)).await;

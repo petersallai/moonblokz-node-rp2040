@@ -44,12 +44,12 @@ class Console(unittest.TestCase):
 
     def test_a_right_log(self):
         self.assertTrue(bench.console_report(self.log())[1])
-        self.assertIsNone(bench.console_report(LOG))
 
     def test_a_wrong_log(self):
         for text in [self.log(notice='[WARN] rp_usb_console: 57 lines lost'),
                      self.log(notice='[INFO] rp_usb_console: 58 lines lost'),
-                     self.log(notice=''), self.log(long='LONG xxx')]:
+                     self.log(notice=''), self.log(long='LONG xxx'),
+                     self.log().replace('[WARN] bench: BURST end sent=60\n', ''), LOG]:
             self.assertFalse(bench.console_report(text)[1], text)
 
 
