@@ -1,0 +1,32 @@
+[package]
+name = "parity"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Replays the bench inputs on the computer or on an emulated 32-bit processor (Story 11.5)"
+
+[features]
+schnorr = ["moonblokz-blockchain/schnorr", "moonblokz-storage/schnorr", "moonblokz-crypto/schnorr"]
+bls-min-sig = ["moonblokz-blockchain/bls-min-sig", "moonblokz-storage/bls-min-sig", "moonblokz-crypto/bls-min-sig"]
+bls-min-pk = ["moonblokz-blockchain/bls-min-pk", "moonblokz-storage/bls-min-pk", "moonblokz-crypto/bls-min-pk"]
+# The FR64 log records, made and thrown away: they change no answer.
+logging = ["moonblokz-blockchain/logging"]
+
+[dependencies]
+moonblokz-blockchain = { path = "../../../moonblokz-blockchain", default-features = false, features = ["block-size-2015"] }
+moonblokz-storage = { path = "../../../moonblokz-storage", default-features = false, features = ["backend-memory"] }
+moonblokz-crypto = { path = "../../../moonblokz-crypto-lib", default-features = false }
+moonblokz-configuration = { path = "../../../moonblokz-configuration", default-features = false }
+moonblokz-chain-types = { path = "../../../moonblokz-chain-types", default-features = false }
+log = "0.4"
+
+[target.'cfg(target_os = "none")'.dependencies]
+cortex-m-rt = "0.7"
+
+# As the firmware's.
+[profile.release]
+lto = true
+opt-level = "z"
+incremental = false
+codegen-units = 1
+panic = "abort"
