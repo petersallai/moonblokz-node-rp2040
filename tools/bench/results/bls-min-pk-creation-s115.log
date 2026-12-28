@@ -1,0 +1,1703 @@
+[INFO] bench: BENCH start records=820
+[INFO] bench: SEED 0 us=1344
+[INFO] bench: SEED 1 us=480
+[INFO] bench: SEED 2 us=387
+[INFO] bench: SEED 3 us=377
+[INFO] bench: SEED 4 us=371
+[INFO] bench: SEED 5 us=353
+[INFO] bench: SEED 6 us=350
+[INFO] bench: SEED 7 us=367
+[INFO] bench: SIGN 0 us=4124391
+[INFO] bench: SIGN 1 us=4124571
+[INFO] bench: SIGN 2 us=4124915
+[INFO] bench: SIGN 3 us=4124793
+[INFO] bench: SIGN 4 us=4125328
+[INFO] bench: SIGN 5 us=4124931
+[INFO] bench: SIGN 6 us=4124222
+[INFO] bench: SIGN 7 us=4125154
+[INFO] bench: PAINT start
+[INFO] bench: PAINT done
+[INFO] bench: M 1 K1 erase
+[INFO] bench: R 2 33 0 1 us=256449 d=972c8613
+[INFO] bench: M 3 K1 #1 collecting
+[INFO] bench: R 4 16 2 2 us=14601574 d=2d44f777
+[INFO] bench: M 5 K1 #0 genesis pass
+[INFO] bench: R 6 16 2 2 us=72964382 d=1ca07de0
+[INFO] bench: M 7 K1 #2 tx
+[INFO] bench: R 8 16 2 2 us=174567266 d=1ca07de0
+[INFO] bench: M 9 K1 #3 tx
+[INFO] bench: R 10 16 2 2 us=29153204 d=1ca07de0
+[INFO] bench: M 11 K1 #4 tx
+[INFO] bench: R 12 16 2 2 us=58234830 d=1ca07de0
+[INFO] bench: C 13 0
+[INFO] bench: M 14 K1 #5 tx
+[INFO] bench: R 15 16 2 2 us=43699619 next=-30064650255 d=1ca07de0
+[INFO] bench: M 16 K1 tick replenishment
+[INFO] bench: R 17 19 6 6 us=3746 next=1000000 d=234a274e
+[INFO] bench: C 18 10
+[INFO] bench: M 19 K1 tx accept x128
+[INFO] bench: R 20 17 2 2 us=14544993 next=900000 d=370a56a8
+[INFO] bench: R 21 17 2 2 us=14545119 next=900000 d=370a56a8
+[INFO] bench: R 22 17 2 2 us=14545364 next=900000 d=370a56a8
+[INFO] bench: R 23 17 2 2 us=14545885 next=900000 d=370a56a8
+[INFO] bench: R 24 17 2 2 us=14544925 next=900000 d=370a56a8
+[INFO] bench: R 25 17 2 2 us=14544663 next=900000 d=370a56a8
+[INFO] bench: R 26 17 2 2 us=14547341 next=900000 d=370a56a8
+[INFO] bench: R 27 17 2 2 us=14545829 next=900000 d=370a56a8
+[INFO] bench: R 28 17 2 2 us=14546815 next=900000 d=370a56a8
+[INFO] bench: R 29 17 2 2 us=14545092 next=900000 d=370a56a8
+[INFO] bench: R 30 17 2 2 us=14546137 next=900000 d=370a56a8
+[INFO] bench: R 31 17 2 2 us=14546424 next=900000 d=370a56a8
+[INFO] bench: R 32 17 2 2 us=14544496 next=10 d=c0ea07b5
+[INFO] bench: R 33 17 2 2 us=14545899 next=10 d=c0ea07b5
+[INFO] bench: R 34 17 2 2 us=14544151 next=10 d=c0ea07b5
+[INFO] bench: R 35 17 2 2 us=14545023 next=10 d=c0ea07b5
+[INFO] bench: R 36 17 2 2 us=14543916 next=10 d=c0ea07b5
+[INFO] bench: R 37 17 2 2 us=14545197 next=10 d=c0ea07b5
+[INFO] bench: R 38 17 2 2 us=14544483 next=10 d=c0ea07b5
+[INFO] bench: R 39 17 2 2 us=14544180 next=10 d=c0ea07b5
+[INFO] bench: R 40 17 2 2 us=14546074 next=10 d=c0ea07b5
+[INFO] bench: R 41 17 2 2 us=14545771 next=10 d=c0ea07b5
+[INFO] bench: R 42 17 2 2 us=14545718 next=10 d=c0ea07b5
+[INFO] bench: R 43 17 2 2 us=14546193 next=10 d=c0ea07b5
+[INFO] bench: R 44 17 2 2 us=14546614 next=10 d=c0ea07b5
+[INFO] bench: R 45 17 2 2 us=14546358 next=10 d=c0ea07b5
+[INFO] bench: R 46 17 2 2 us=14545703 next=10 d=c0ea07b5
+[INFO] bench: R 47 17 2 2 us=14546456 next=10 d=c0ea07b5
+[INFO] bench: R 48 17 2 2 us=14545731 next=10 d=c0ea07b5
+[INFO] bench: R 49 17 2 2 us=14546143 next=10 d=c0ea07b5
+[INFO] bench: R 50 17 2 2 us=14547282 next=10 d=c0ea07b5
+[INFO] bench: R 51 17 2 2 us=14546280 next=10 d=c0ea07b5
+[INFO] bench: R 52 17 2 2 us=14545316 next=10 d=c0ea07b5
+[INFO] bench: R 53 17 2 2 us=14544161 next=10 d=c0ea07b5
+[INFO] bench: R 54 17 2 2 us=14546107 next=10 d=c0ea07b5
+[INFO] bench: R 55 17 2 2 us=14545438 next=10 d=c0ea07b5
+[INFO] bench: R 56 17 2 2 us=14545529 next=10 d=c0ea07b5
+[INFO] bench: R 57 17 2 2 us=14545200 next=10 d=c0ea07b5
+[INFO] bench: R 58 17 2 2 us=14545947 next=10 d=c0ea07b5
+[INFO] bench: R 59 17 2 2 us=14545933 next=10 d=c0ea07b5
+[INFO] bench: R 60 17 2 2 us=14545644 next=10 d=c0ea07b5
+[INFO] bench: R 61 17 2 2 us=14546232 next=10 d=c0ea07b5
+[INFO] bench: R 62 17 2 2 us=14546479 next=10 d=c0ea07b5
+[INFO] bench: R 63 17 2 2 us=14544177 next=10 d=c0ea07b5
+[INFO] bench: R 64 17 2 2 us=14546308 next=10 d=c0ea07b5
+[INFO] bench: R 65 17 2 2 us=14545290 next=10 d=c0ea07b5
+[INFO] bench: R 66 17 2 2 us=14546938 next=10 d=c0ea07b5
+[INFO] bench: R 67 17 2 2 us=14546404 next=10 d=c0ea07b5
+[INFO] bench: R 68 17 2 2 us=14546187 next=10 d=c0ea07b5
+[INFO] bench: R 69 17 2 2 us=14546484 next=10 d=c0ea07b5
+[INFO] bench: R 70 17 2 2 us=14544712 next=10 d=c0ea07b5
+[INFO] bench: R 71 17 2 2 us=14546669 next=10 d=c0ea07b5
+[INFO] bench: R 72 17 2 2 us=14546111 next=10 d=c0ea07b5
+[INFO] bench: R 73 17 2 2 us=14547499 next=10 d=c0ea07b5
+[INFO] bench: R 74 17 2 2 us=14547623 next=10 d=c0ea07b5
+[INFO] bench: R 75 17 2 2 us=14546452 next=10 d=c0ea07b5
+[INFO] bench: R 76 17 2 2 us=14546893 next=10 d=c0ea07b5
+[INFO] bench: R 77 17 2 2 us=14545724 next=10 d=c0ea07b5
+[INFO] bench: R 78 17 2 2 us=14547022 next=10 d=c0ea07b5
+[INFO] bench: R 79 17 2 2 us=14544968 next=10 d=c0ea07b5
+[INFO] bench: R 80 17 2 2 us=14547300 next=10 d=c0ea07b5
+[INFO] bench: R 81 17 2 2 us=14545898 next=10 d=c0ea07b5
+[INFO] bench: R 82 17 2 2 us=14546424 next=10 d=c0ea07b5
+[INFO] bench: R 83 17 2 2 us=14546066 next=10 d=c0ea07b5
+[INFO] bench: R 84 17 2 2 us=14544652 next=10 d=c0ea07b5
+[INFO] bench: R 85 17 2 2 us=14547154 next=10 d=c0ea07b5
+[INFO] bench: R 86 17 2 2 us=14547503 next=10 d=c0ea07b5
+[INFO] bench: R 87 17 2 2 us=14545022 next=10 d=c0ea07b5
+[INFO] bench: R 88 17 2 2 us=14546761 next=10 d=c0ea07b5
+[INFO] bench: R 89 17 2 2 us=14546977 next=10 d=c0ea07b5
+[INFO] bench: R 90 17 2 2 us=14546696 next=10 d=c0ea07b5
+[INFO] bench: R 91 17 2 2 us=14546740 next=10 d=c0ea07b5
+[INFO] bench: R 92 17 2 2 us=14545651 next=10 d=c0ea07b5
+[INFO] bench: R 93 17 2 2 us=14546782 next=10 d=c0ea07b5
+[INFO] bench: R 94 17 2 2 us=14545893 next=10 d=c0ea07b5
+[INFO] bench: R 95 17 2 2 us=14545867 next=10 d=c0ea07b5
+[INFO] bench: R 96 17 2 2 us=14546953 next=10 d=c0ea07b5
+[INFO] bench: R 97 17 2 2 us=14547226 next=10 d=c0ea07b5
+[INFO] bench: R 98 17 2 2 us=14546919 next=10 d=c0ea07b5
+[INFO] bench: R 99 17 2 2 us=14546373 next=10 d=c0ea07b5
+[INFO] bench: R 100 17 2 2 us=14545869 next=10 d=c0ea07b5
+[INFO] bench: R 101 17 2 2 us=14545934 next=10 d=c0ea07b5
+[INFO] bench: R 102 17 2 2 us=14546286 next=10 d=c0ea07b5
+[INFO] bench: R 103 17 2 2 us=14546731 next=10 d=c0ea07b5
+[INFO] bench: R 104 17 2 2 us=14548155 next=10 d=c0ea07b5
+[INFO] bench: R 105 17 2 2 us=14546870 next=10 d=c0ea07b5
+[INFO] bench: R 106 17 2 2 us=14545369 next=10 d=c0ea07b5
+[INFO] bench: R 107 17 2 2 us=14545824 next=10 d=c0ea07b5
+[INFO] bench: R 108 17 2 2 us=14545684 next=10 d=c0ea07b5
+[INFO] bench: R 109 17 2 2 us=14545986 next=10 d=c0ea07b5
+[INFO] bench: R 110 17 2 2 us=14545836 next=10 d=c0ea07b5
+[INFO] bench: R 111 17 2 2 us=14545850 next=10 d=c0ea07b5
+[INFO] bench: R 112 17 2 2 us=14546561 next=10 d=c0ea07b5
+[INFO] bench: R 113 17 2 2 us=14546793 next=10 d=c0ea07b5
+[INFO] bench: R 114 17 2 2 us=14546009 next=10 d=c0ea07b5
+[INFO] bench: R 115 17 2 2 us=14547030 next=10 d=c0ea07b5
+[INFO] bench: R 116 17 2 2 us=14546648 next=10 d=c0ea07b5
+[INFO] bench: R 117 17 2 2 us=14544948 next=10 d=c0ea07b5
+[INFO] bench: R 118 17 2 2 us=14546882 next=10 d=c0ea07b5
+[INFO] bench: R 119 17 2 2 us=14548198 next=10 d=c0ea07b5
+[INFO] bench: R 120 17 2 2 us=14547066 next=10 d=c0ea07b5
+[INFO] bench: R 121 17 2 2 us=14547231 next=10 d=c0ea07b5
+[INFO] bench: R 122 17 2 2 us=14549103 next=10 d=c0ea07b5
+[INFO] bench: R 123 17 2 2 us=14546070 next=10 d=c0ea07b5
+[INFO] bench: R 124 17 2 2 us=14547056 next=10 d=c0ea07b5
+[INFO] bench: R 125 17 2 2 us=14548169 next=10 d=c0ea07b5
+[INFO] bench: R 126 17 2 2 us=14546741 next=10 d=c0ea07b5
+[INFO] bench: R 127 17 2 2 us=14546161 next=10 d=c0ea07b5
+[INFO] bench: R 128 17 2 2 us=14547386 next=10 d=c0ea07b5
+[INFO] bench: R 129 17 2 2 us=14544999 next=10 d=c0ea07b5
+[INFO] bench: R 130 17 2 2 us=14548512 next=10 d=c0ea07b5
+[INFO] bench: R 131 17 2 2 us=14546957 next=10 d=c0ea07b5
+[INFO] bench: R 132 17 2 2 us=14547210 next=10 d=c0ea07b5
+[INFO] bench: R 133 17 2 2 us=14545435 next=10 d=c0ea07b5
+[INFO] bench: R 134 17 2 2 us=14545405 next=10 d=c0ea07b5
+[INFO] bench: R 135 17 2 2 us=14547372 next=10 d=c0ea07b5
+[INFO] bench: R 136 17 2 2 us=14548637 next=10 d=c0ea07b5
+[INFO] bench: R 137 17 2 2 us=14546594 next=10 d=c0ea07b5
+[INFO] bench: R 138 17 2 2 us=14545683 next=10 d=c0ea07b5
+[INFO] bench: R 139 17 2 2 us=14547562 next=10 d=c0ea07b5
+[INFO] bench: R 140 17 2 2 us=14547485 next=10 d=c0ea07b5
+[INFO] bench: R 141 17 2 2 us=14547035 next=10 d=c0ea07b5
+[INFO] bench: R 142 17 2 2 us=14547084 next=10 d=c0ea07b5
+[INFO] bench: R 143 17 2 2 us=14547675 next=10 d=c0ea07b5
+[INFO] bench: R 144 17 2 2 us=14546616 next=10 d=c0ea07b5
+[INFO] bench: R 145 17 2 2 us=14547816 next=10 d=c0ea07b5
+[INFO] bench: R 146 17 2 2 us=14547261 next=10 d=c0ea07b5
+[INFO] bench: R 147 17 2 2 us=14547022 next=10 d=c0ea07b5
+[INFO] bench: C 148 20
+[INFO] bench: M 149 K1 tick create n=13
+[INFO] bench: R 150 19 3 3 us=4475321 next=240020 d=d8e12fcf
+[INFO] bench: M 151 reads
+[INFO] bench: R 152 25 0 0 us=2142 d=3700a25f
+[INFO] bench: R 153 25 0 0 us=1952 d=165cfff5
+[INFO] bench: R 154 25 0 0 us=1936 d=82666c2e
+[INFO] bench: R 155 25 0 0 us=1926 d=0db6480c
+[INFO] bench: R 156 25 0 0 us=1917 d=bd351800
+[INFO] bench: R 157 25 0 0 us=1943 d=1157e70e
+[INFO] bench: R 158 25 0 0 us=756 d=01faa0ea
+[INFO] bench: R 159 28 0 0 us=10814 d=873515d4
+[INFO] bench: R 160 28 0 0 us=10453 d=dc9caf8e
+[INFO] bench: R 161 28 0 0 us=11969 d=6f1829d3
+[INFO] bench: R 162 28 0 0 us=10620 d=4b9dec3d
+[INFO] bench: R 163 28 0 0 us=10776 d=4b039cac
+[INFO] bench: R 164 28 0 0 us=10504 d=33ab41de
+[INFO] bench: R 165 28 0 0 us=12134 d=e58361e0
+[INFO] bench: R 166 28 0 0 us=864 d=b8840bb1
+[INFO] bench: R 167 27 0 0 us=12060 d=e58361e0
+[INFO] bench: R 168 26 0 0 us=1922 d=2cf37424
+[INFO] bench: R 169 24 0 0 us=1369 d=e12ab5be
+[INFO] bench: M 170 K2 erase
+[INFO] bench: R 171 33 0 1 us=256399 d=972c8613
+[INFO] bench: M 172 K2 #1 collecting
+[INFO] bench: R 173 16 2 2 us=14597430 d=2d44f777
+[INFO] bench: M 174 K2 #0 genesis pass
+[INFO] bench: R 175 16 2 2 us=72972971 d=4fb8c31f
+[INFO] bench: M 176 K2 #2 tx
+[INFO] bench: R 177 16 2 2 us=174573484 d=4fb8c31f
+[INFO] bench: M 178 K2 #3 tx
+[INFO] bench: R 179 16 2 2 us=29154289 d=4fb8c31f
+[INFO] bench: M 180 K2 #4 tx
+[INFO] bench: R 181 16 2 2 us=58237515 d=4fb8c31f
+[INFO] bench: C 182 0
+[INFO] bench: M 183 K2 #5 tx
+[INFO] bench: R 184 16 2 2 us=43695397 next=-30064650255 d=4fb8c31f
+[INFO] bench: M 185 K2 tick replenishment
+[INFO] bench: R 186 19 6 6 us=3772 next=1000000 d=95e9d781
+[INFO] bench: C 187 10
+[INFO] bench: M 188 K2 tx accept x128
+[INFO] bench: R 189 17 2 2 us=14545177 next=900000 d=b9483b46
+[INFO] bench: R 190 17 2 2 us=14546274 next=900000 d=b9483b46
+[INFO] bench: R 191 17 2 2 us=14545668 next=900000 d=b9483b46
+[INFO] bench: R 192 17 2 2 us=14544696 next=900000 d=b9483b46
+[INFO] bench: R 193 17 2 2 us=14545798 next=900000 d=b9483b46
+[INFO] bench: R 194 17 2 2 us=14545149 next=900000 d=b9483b46
+[INFO] bench: R 195 17 2 2 us=14545980 next=900000 d=b9483b46
+[INFO] bench: R 196 17 2 2 us=14545328 next=900000 d=b9483b46
+[INFO] bench: R 197 17 2 2 us=14546328 next=900000 d=b9483b46
+[INFO] bench: R 198 17 2 2 us=14543860 next=900000 d=b9483b46
+[INFO] bench: R 199 17 2 2 us=14544090 next=900000 d=b9483b46
+[INFO] bench: R 200 17 2 2 us=14546130 next=900000 d=b9483b46
+[INFO] bench: R 201 17 2 2 us=14546036 next=900000 d=b9483b46
+[INFO] bench: R 202 17 2 2 us=14546118 next=900000 d=b9483b46
+[INFO] bench: R 203 17 2 2 us=14543884 next=900000 d=b9483b46
+[INFO] bench: R 204 17 2 2 us=14546817 next=10 d=5a0a16fd
+[INFO] bench: R 205 17 2 2 us=14545414 next=10 d=5a0a16fd
+[INFO] bench: R 206 17 2 2 us=14545521 next=10 d=5a0a16fd
+[INFO] bench: R 207 17 2 2 us=14545266 next=10 d=5a0a16fd
+[INFO] bench: R 208 17 2 2 us=14545156 next=10 d=5a0a16fd
+[INFO] bench: R 209 17 2 2 us=14544416 next=10 d=5a0a16fd
+[INFO] bench: R 210 17 2 2 us=14546714 next=10 d=5a0a16fd
+[INFO] bench: R 211 17 2 2 us=14545653 next=10 d=5a0a16fd
+[INFO] bench: R 212 17 2 2 us=14545617 next=10 d=5a0a16fd
+[INFO] bench: R 213 17 2 2 us=14545981 next=10 d=5a0a16fd
+[INFO] bench: R 214 17 2 2 us=14545917 next=10 d=5a0a16fd
+[INFO] bench: R 215 17 2 2 us=14544802 next=10 d=5a0a16fd
+[INFO] bench: R 216 17 2 2 us=14545603 next=10 d=5a0a16fd
+[INFO] bench: R 217 17 2 2 us=14546268 next=10 d=5a0a16fd
+[INFO] bench: R 218 17 2 2 us=14545322 next=10 d=5a0a16fd
+[INFO] bench: R 219 17 2 2 us=14547613 next=10 d=5a0a16fd
+[INFO] bench: R 220 17 2 2 us=14544501 next=10 d=5a0a16fd
+[INFO] bench: R 221 17 2 2 us=14546180 next=10 d=5a0a16fd
+[INFO] bench: R 222 17 2 2 us=14546131 next=10 d=5a0a16fd
+[INFO] bench: R 223 17 2 2 us=14545147 next=10 d=5a0a16fd
+[INFO] bench: R 224 17 2 2 us=14544455 next=10 d=5a0a16fd
+[INFO] bench: R 225 17 2 2 us=14545898 next=10 d=5a0a16fd
+[INFO] bench: R 226 17 2 2 us=14545238 next=10 d=5a0a16fd
+[INFO] bench: R 227 17 2 2 us=14544734 next=10 d=5a0a16fd
+[INFO] bench: R 228 17 2 2 us=14547381 next=10 d=5a0a16fd
+[INFO] bench: R 229 17 2 2 us=14545899 next=10 d=5a0a16fd
+[INFO] bench: R 230 17 2 2 us=14544730 next=10 d=5a0a16fd
+[INFO] bench: R 231 17 2 2 us=14546257 next=10 d=5a0a16fd
+[INFO] bench: R 232 17 2 2 us=14544696 next=10 d=5a0a16fd
+[INFO] bench: R 233 17 2 2 us=14546534 next=10 d=5a0a16fd
+[INFO] bench: R 234 17 2 2 us=14545470 next=10 d=5a0a16fd
+[INFO] bench: R 235 17 2 2 us=14547070 next=10 d=5a0a16fd
+[INFO] bench: R 236 17 2 2 us=14545126 next=10 d=5a0a16fd
+[INFO] bench: R 237 17 2 2 us=14547367 next=10 d=5a0a16fd
+[INFO] bench: R 238 17 2 2 us=14546990 next=10 d=5a0a16fd
+[INFO] bench: R 239 17 2 2 us=14546179 next=10 d=5a0a16fd
+[INFO] bench: R 240 17 2 2 us=14546866 next=10 d=5a0a16fd
+[INFO] bench: R 241 17 2 2 us=14546254 next=10 d=5a0a16fd
+[INFO] bench: R 242 17 2 2 us=14547303 next=10 d=5a0a16fd
+[INFO] bench: R 243 17 2 2 us=14546328 next=10 d=5a0a16fd
+[INFO] bench: R 244 17 2 2 us=14546264 next=10 d=5a0a16fd
+[INFO] bench: R 245 17 2 2 us=14546336 next=10 d=5a0a16fd
+[INFO] bench: R 246 17 2 2 us=14546094 next=10 d=5a0a16fd
+[INFO] bench: R 247 17 2 2 us=14546435 next=10 d=5a0a16fd
+[INFO] bench: R 248 17 2 2 us=14544622 next=10 d=5a0a16fd
+[INFO] bench: R 249 17 2 2 us=14546323 next=10 d=5a0a16fd
+[INFO] bench: R 250 17 2 2 us=14548686 next=10 d=5a0a16fd
+[INFO] bench: R 251 17 2 2 us=14548089 next=10 d=5a0a16fd
+[INFO] bench: R 252 17 2 2 us=14546728 next=10 d=5a0a16fd
+[INFO] bench: R 253 17 2 2 us=14547254 next=10 d=5a0a16fd
+[INFO] bench: R 254 17 2 2 us=14543654 next=10 d=5a0a16fd
+[INFO] bench: R 255 17 2 2 us=14546450 next=10 d=5a0a16fd
+[INFO] bench: R 256 17 2 2 us=14544698 next=10 d=5a0a16fd
+[INFO] bench: R 257 17 2 2 us=14546573 next=10 d=5a0a16fd
+[INFO] bench: R 258 17 2 2 us=14544652 next=10 d=5a0a16fd
+[INFO] bench: R 259 17 2 2 us=14547243 next=10 d=5a0a16fd
+[INFO] bench: R 260 17 2 2 us=14546824 next=10 d=5a0a16fd
+[INFO] bench: R 261 17 2 2 us=14545305 next=10 d=5a0a16fd
+[INFO] bench: R 262 17 2 2 us=14546627 next=10 d=5a0a16fd
+[INFO] bench: R 263 17 2 2 us=14545599 next=10 d=5a0a16fd
+[INFO] bench: R 264 17 2 2 us=14547871 next=10 d=5a0a16fd
+[INFO] bench: R 265 17 2 2 us=14546490 next=10 d=5a0a16fd
+[INFO] bench: R 266 17 2 2 us=14547215 next=10 d=5a0a16fd
+[INFO] bench: R 267 17 2 2 us=14546459 next=10 d=5a0a16fd
+[INFO] bench: R 268 17 2 2 us=14547510 next=10 d=5a0a16fd
+[INFO] bench: R 269 17 2 2 us=14546099 next=10 d=5a0a16fd
+[INFO] bench: R 270 17 2 2 us=14546974 next=10 d=5a0a16fd
+[INFO] bench: R 271 17 2 2 us=14545720 next=10 d=5a0a16fd
+[INFO] bench: R 272 17 2 2 us=14546629 next=10 d=5a0a16fd
+[INFO] bench: R 273 17 2 2 us=14546975 next=10 d=5a0a16fd
+[INFO] bench: R 274 17 2 2 us=14547057 next=10 d=5a0a16fd
+[INFO] bench: R 275 17 2 2 us=14545856 next=10 d=5a0a16fd
+[INFO] bench: R 276 17 2 2 us=14548136 next=10 d=5a0a16fd
+[INFO] bench: R 277 17 2 2 us=14548390 next=10 d=5a0a16fd
+[INFO] bench: R 278 17 2 2 us=14548226 next=10 d=5a0a16fd
+[INFO] bench: R 279 17 2 2 us=14546918 next=10 d=5a0a16fd
+[INFO] bench: R 280 17 2 2 us=14547179 next=10 d=5a0a16fd
+[INFO] bench: R 281 17 2 2 us=14547783 next=10 d=5a0a16fd
+[INFO] bench: R 282 17 2 2 us=14546056 next=10 d=5a0a16fd
+[INFO] bench: R 283 17 2 2 us=14546383 next=10 d=5a0a16fd
+[INFO] bench: R 284 17 2 2 us=14547504 next=10 d=5a0a16fd
+[INFO] bench: R 285 17 2 2 us=14546332 next=10 d=5a0a16fd
+[INFO] bench: R 286 17 2 2 us=14547228 next=10 d=5a0a16fd
+[INFO] bench: R 287 17 2 2 us=14545682 next=10 d=5a0a16fd
+[INFO] bench: R 288 17 2 2 us=14546312 next=10 d=5a0a16fd
+[INFO] bench: R 289 17 2 2 us=14546338 next=10 d=5a0a16fd
+[INFO] bench: R 290 17 2 2 us=14546312 next=10 d=5a0a16fd
+[INFO] bench: R 291 17 2 2 us=14547800 next=10 d=5a0a16fd
+[INFO] bench: R 292 17 2 2 us=14547025 next=10 d=5a0a16fd
+[INFO] bench: R 293 17 2 2 us=14545116 next=10 d=5a0a16fd
+[INFO] bench: R 294 17 2 2 us=14547190 next=10 d=5a0a16fd
+[INFO] bench: R 295 17 2 2 us=14546226 next=10 d=5a0a16fd
+[INFO] bench: R 296 17 2 2 us=14546992 next=10 d=5a0a16fd
+[INFO] bench: R 297 17 2 2 us=14547902 next=10 d=5a0a16fd
+[INFO] bench: R 298 17 2 2 us=14547013 next=10 d=5a0a16fd
+[INFO] bench: R 299 17 2 2 us=14547674 next=10 d=5a0a16fd
+[INFO] bench: R 300 17 2 2 us=14545473 next=10 d=5a0a16fd
+[INFO] bench: R 301 17 2 2 us=14548036 next=10 d=5a0a16fd
+[INFO] bench: R 302 17 2 2 us=14546789 next=10 d=5a0a16fd
+[INFO] bench: R 303 17 2 2 us=14547631 next=10 d=5a0a16fd
+[INFO] bench: R 304 17 2 2 us=14546703 next=10 d=5a0a16fd
+[INFO] bench: R 305 17 2 2 us=14546559 next=10 d=5a0a16fd
+[INFO] bench: R 306 17 2 2 us=14546606 next=10 d=5a0a16fd
+[INFO] bench: R 307 17 2 2 us=14546986 next=10 d=5a0a16fd
+[INFO] bench: R 308 17 2 2 us=14546684 next=10 d=5a0a16fd
+[INFO] bench: R 309 17 2 2 us=14547611 next=10 d=5a0a16fd
+[INFO] bench: R 310 17 2 2 us=14546213 next=10 d=5a0a16fd
+[INFO] bench: R 311 17 2 2 us=14545774 next=10 d=5a0a16fd
+[INFO] bench: R 312 17 2 2 us=14546482 next=10 d=5a0a16fd
+[INFO] bench: R 313 17 2 2 us=14547911 next=10 d=5a0a16fd
+[INFO] bench: R 314 17 2 2 us=14547833 next=10 d=5a0a16fd
+[INFO] bench: R 315 17 2 2 us=14548190 next=10 d=5a0a16fd
+[INFO] bench: R 316 17 2 2 us=14547384 next=10 d=5a0a16fd
+[INFO] bench: C 317 20
+[INFO] bench: M 318 K2 tick fillshort n=13 pool=128
+[INFO] bench: R 319 19 1 1 us=250700 next=240010 d=5e117142
+[INFO] bench: M 320 reads
+[INFO] bench: R 321 25 0 0 us=2121 d=05c6bc45
+[INFO] bench: R 322 25 0 0 us=1991 d=5159cc95
+[INFO] bench: R 323 25 0 0 us=1917 d=670c61e7
+[INFO] bench: R 324 25 0 0 us=1909 d=526bfa00
+[INFO] bench: R 325 25 0 0 us=1921 d=2e921221
+[INFO] bench: R 326 25 0 0 us=1920 d=82666c2e
+[INFO] bench: R 327 25 0 0 us=772 d=01faa0ea
+[INFO] bench: R 328 28 0 0 us=10802 d=873515d4
+[INFO] bench: R 329 28 0 0 us=10458 d=eddac4c1
+[INFO] bench: R 330 28 0 0 us=11928 d=d627facc
+[INFO] bench: R 331 28 0 0 us=10638 d=979c0323
+[INFO] bench: R 332 28 0 0 us=10772 d=a3835a0d
+[INFO] bench: R 333 28 0 0 us=10551 d=8e073adc
+[INFO] bench: R 334 28 0 0 us=874 d=b8840bb1
+[INFO] bench: R 335 27 0 0 us=10616 d=8e073adc
+[INFO] bench: R 336 26 0 0 us=1993 d=2cf37424
+[INFO] bench: R 337 24 0 0 us=1415 d=e12ab5be
+[INFO] bench: M 338 K2b erase
+[INFO] bench: R 339 33 0 1 us=256343 d=972c8613
+[INFO] bench: M 340 K2b #1 collecting
+[INFO] bench: R 341 16 2 2 us=14599328 d=2d44f777
+[INFO] bench: M 342 K2b #0 genesis pass
+[INFO] bench: R 343 16 2 2 us=72970354 d=862bbd6f
+[INFO] bench: M 344 K2b #2 tx
+[INFO] bench: R 345 16 2 2 us=174569009 d=862bbd6f
+[INFO] bench: M 346 K2b #3 tx
+[INFO] bench: R 347 16 2 2 us=29153431 d=862bbd6f
+[INFO] bench: M 348 K2b #4 tx
+[INFO] bench: R 349 16 2 2 us=58234715 d=862bbd6f
+[INFO] bench: C 350 0
+[INFO] bench: M 351 K2b #5 tx
+[INFO] bench: R 352 16 2 2 us=43693354 next=-30064650255 d=862bbd6f
+[INFO] bench: M 353 K2b tick replenishment
+[INFO] bench: R 354 19 6 6 us=3783 next=1000000 d=563eb20b
+[INFO] bench: C 355 10
+[INFO] bench: M 356 K2b tx accept x16
+[INFO] bench: R 357 17 2 2 us=14544763 next=900000 d=9ffcd76f
+[INFO] bench: R 358 17 2 2 us=14545616 next=900000 d=9ffcd76f
+[INFO] bench: R 359 17 2 2 us=14544574 next=900000 d=9ffcd76f
+[INFO] bench: R 360 17 2 2 us=14545597 next=900000 d=9ffcd76f
+[INFO] bench: R 361 17 2 2 us=14546497 next=900000 d=9ffcd76f
+[INFO] bench: R 362 17 2 2 us=14544833 next=900000 d=9ffcd76f
+[INFO] bench: R 363 17 2 2 us=14544982 next=900000 d=9ffcd76f
+[INFO] bench: R 364 17 2 2 us=14545041 next=900000 d=9ffcd76f
+[INFO] bench: R 365 17 2 2 us=14545606 next=900000 d=9ffcd76f
+[INFO] bench: R 366 17 2 2 us=14544013 next=900000 d=9ffcd76f
+[INFO] bench: R 367 17 2 2 us=14544839 next=900000 d=9ffcd76f
+[INFO] bench: R 368 17 2 2 us=14545645 next=900000 d=9ffcd76f
+[INFO] bench: R 369 17 2 2 us=14545010 next=900000 d=9ffcd76f
+[INFO] bench: R 370 17 2 2 us=14546043 next=900000 d=9ffcd76f
+[INFO] bench: R 371 17 2 2 us=14545161 next=900000 d=9ffcd76f
+[INFO] bench: R 372 17 2 2 us=14544527 next=10 d=1fa5dd71
+[INFO] bench: C 373 20
+[INFO] bench: M 374 K2b tick fillshort n=13 pool=16
+[INFO] bench: R 375 19 1 1 us=21269 next=240010 d=dc8ca1f4
+[INFO] bench: M 376 reads
+[INFO] bench: R 377 25 0 0 us=2087 d=05c6bc45
+[INFO] bench: R 378 25 0 0 us=1932 d=5159cc95
+[INFO] bench: R 379 25 0 0 us=1903 d=670c61e7
+[INFO] bench: R 380 25 0 0 us=1903 d=526bfa00
+[INFO] bench: R 381 25 0 0 us=1912 d=2e921221
+[INFO] bench: R 382 25 0 0 us=1908 d=82666c2e
+[INFO] bench: R 383 25 0 0 us=727 d=01faa0ea
+[INFO] bench: R 384 28 0 0 us=10849 d=873515d4
+[INFO] bench: R 385 28 0 0 us=10401 d=eddac4c1
+[INFO] bench: R 386 28 0 0 us=11959 d=d627facc
+[INFO] bench: R 387 28 0 0 us=10680 d=979c0323
+[INFO] bench: R 388 28 0 0 us=10784 d=a3835a0d
+[INFO] bench: R 389 28 0 0 us=10534 d=8e073adc
+[INFO] bench: R 390 28 0 0 us=879 d=b8840bb1
+[INFO] bench: R 391 27 0 0 us=10608 d=8e073adc
+[INFO] bench: R 392 26 0 0 us=2002 d=2cf37424
+[INFO] bench: R 393 24 0 0 us=1176 d=e12ab5be
+[INFO] bench: M 394 K3 erase
+[INFO] bench: R 395 33 0 1 us=256419 d=972c8613
+[INFO] bench: M 396 K3 #1 collecting
+[INFO] bench: R 397 16 2 2 us=14596946 d=2d44f777
+[INFO] bench: M 398 K3 #0 genesis pass
+[INFO] bench: R 399 16 2 2 us=72971712 d=fc767132
+[INFO] bench: M 400 K3 #2 tx
+[INFO] bench: R 401 16 2 2 us=174569271 d=fc767132
+[INFO] bench: M 402 K3 #3 tx
+[INFO] bench: R 403 16 2 2 us=29154715 d=fc767132
+[INFO] bench: M 404 K3 #4 tx
+[INFO] bench: R 405 16 2 2 us=58235241 d=fc767132
+[INFO] bench: C 406 0
+[INFO] bench: M 407 K3 #5 tx
+[INFO] bench: R 408 16 2 2 us=43694397 next=-30064650255 d=fc767132
+[INFO] bench: M 409 K3 tick replenishment
+[INFO] bench: R 410 19 6 6 us=3784 next=1000000 d=c6fb1132
+[INFO] bench: C 411 5
+[INFO] bench: M 412 K3 tick idle
+[INFO] bench: R 413 19 1 1 us=3324 next=1000000 d=5a4cccbb
+[INFO] bench: C 414 10
+[INFO] bench: M 415 K3 tx accept x2
+[INFO] bench: R 416 17 2 2 us=14544728 next=900000 d=bc7dc1d5
+[INFO] bench: R 417 17 2 2 us=14546700 next=900000 d=bc7dc1d5
+[INFO] bench: C 418 900001
+[INFO] bench: M 419 K3 tick create n=2
+[INFO] bench: R 420 19 3 3 us=4195971 next=1000000 d=6a9241e4
+[INFO] bench: M 421 reads
+[INFO] bench: R 422 25 0 0 us=2145 d=46da2d35
+[INFO] bench: R 423 25 0 0 us=1930 d=5e605b26
+[INFO] bench: R 424 25 0 0 us=1946 d=82666c2e
+[INFO] bench: R 425 25 0 0 us=1887 d=0db6480c
+[INFO] bench: R 426 25 0 0 us=1925 d=2e921221
+[INFO] bench: R 427 25 0 0 us=1942 d=04712197
+[INFO] bench: R 428 25 0 0 us=742 d=01faa0ea
+[INFO] bench: R 429 28 0 0 us=10800 d=873515d4
+[INFO] bench: R 430 28 0 0 us=10391 d=dc9caf8e
+[INFO] bench: R 431 28 0 0 us=11936 d=6f1829d3
+[INFO] bench: R 432 28 0 0 us=10674 d=4b9dec3d
+[INFO] bench: R 433 28 0 0 us=10815 d=4b039cac
+[INFO] bench: R 434 28 0 0 us=10534 d=33ab41de
+[INFO] bench: R 435 28 0 0 us=10929 d=4dc2adcf
+[INFO] bench: R 436 28 0 0 us=847 d=b8840bb1
+[INFO] bench: R 437 27 0 0 us=10788 d=4dc2adcf
+[INFO] bench: R 438 26 0 0 us=1923 d=2cf37424
+[INFO] bench: R 439 24 0 0 us=5823 d=45543a57
+[INFO] bench: I 440 node=5
+[INFO] bench: M 441 R erase
+[INFO] bench: R 442 33 0 1 us=256463 d=972c8613
+[INFO] bench: M 443 R #1 collecting
+[INFO] bench: R 444 16 2 2 us=14600357 d=2d44f777
+[INFO] bench: M 445 R #0 genesis pass
+[INFO] bench: R 446 16 2 2 us=72967887 d=99804174
+[INFO] bench: M 447 R #2 tx
+[INFO] bench: R 448 16 2 2 us=174568023 d=99804174
+[INFO] bench: M 449 R #3 tx
+[INFO] bench: R 450 16 2 2 us=29151514 d=99804174
+[INFO] bench: M 451 R #4 tx
+[INFO] bench: R 452 16 2 2 us=58233247 d=99804174
+[INFO] bench: C 453 0
+[INFO] bench: M 454 R #5 tx
+[INFO] bench: R 455 16 2 2 us=43696584 next=-30064650255 d=99804174
+[INFO] bench: M 456 R tick replenishment
+[INFO] bench: R 457 19 6 6 us=3290 next=1000000 d=67a5ac98
+[INFO] bench: C 458 10
+[INFO] bench: M 459 R0 Q x8 rep
+[INFO] bench: R 460 17 6 6 us=2142 next=1000000 d=4311ed96
+[INFO] bench: R 461 17 6 6 us=2115 next=1000000 d=4311ed96
+[INFO] bench: R 462 17 6 6 us=2106 next=1000000 d=4311ed96
+[INFO] bench: R 463 17 6 6 us=2110 next=1000000 d=4311ed96
+[INFO] bench: R 464 17 6 6 us=2092 next=1000000 d=4311ed96
+[INFO] bench: R 465 17 6 6 us=2110 next=1000000 d=4311ed96
+[INFO] bench: R 466 17 6 6 us=2105 next=1000000 d=4311ed96
+[INFO] bench: R 467 17 6 6 us=2089 next=1000000 d=4311ed96
+[INFO] bench: C 468 20
+[INFO] bench: M 469 R1 orphan #9
+[INFO] bench: R 470 16 2 2 us=14601621 next=-1949915142384 d=2d44f777
+[INFO] bench: C 471 25
+[INFO] bench: M 472 R1 tick recovery
+[INFO] bench: R 473 19 5 5 us=2927 next=120025 d=a50ad85b
+[INFO] bench: C 474 30
+[INFO] bench: M 475 R1 Q x8 rep+rec
+[INFO] bench: R 476 17 6 6 us=2197 next=120025 d=3598fae3
+[INFO] bench: R 477 17 6 6 us=2128 next=120025 d=3598fae3
+[INFO] bench: R 478 17 6 6 us=2137 next=120025 d=3598fae3
+[INFO] bench: R 479 17 6 6 us=2128 next=120025 d=3598fae3
+[INFO] bench: R 480 17 6 6 us=2142 next=120025 d=3598fae3
+[INFO] bench: R 481 17 6 6 us=2148 next=120025 d=3598fae3
+[INFO] bench: R 482 17 6 6 us=2151 next=120025 d=3598fae3
+[INFO] bench: R 483 17 6 6 us=2133 next=120025 d=3598fae3
+[INFO] bench: C 484 40
+[INFO] bench: M 485 R2 tx candidate
+[INFO] bench: R 486 17 2 2 us=14544946 next=120025 d=ab70a9a7
+[INFO] bench: C 487 50
+[INFO] bench: M 488 R2 Q x8 rep+rec+cre+gra
+[INFO] bench: R 489 17 6 6 us=2386 next=120025 d=3598fae3
+[INFO] bench: R 490 17 6 6 us=2378 next=120025 d=3598fae3
+[INFO] bench: R 491 17 6 6 us=2348 next=120025 d=3598fae3
+[INFO] bench: R 492 17 6 6 us=2349 next=120025 d=3598fae3
+[INFO] bench: R 493 17 6 6 us=2354 next=120025 d=3598fae3
+[INFO] bench: R 494 17 6 6 us=2342 next=120025 d=3598fae3
+[INFO] bench: R 495 17 6 6 us=2354 next=120025 d=3598fae3
+[INFO] bench: R 496 17 6 6 us=2364 next=120025 d=3598fae3
+[INFO] bench: C 497 60
+[INFO] bench: M 498 R3 #6 held by the top
+[INFO] bench: R 499 16 8 8 us=29156334 next=120025 d=b0b6f1c1
+[INFO] bench: C 500 70
+[INFO] bench: M 501 R3 Q x8 rep+rec+cre+gra+rel
+[INFO] bench: R 502 17 6 6 us=5526 next=120025 d=3598fae3
+[INFO] bench: R 503 17 6 6 us=5457 next=120025 d=3598fae3
+[INFO] bench: R 504 17 6 6 us=5443 next=120025 d=3598fae3
+[INFO] bench: R 505 17 6 6 us=5443 next=120025 d=3598fae3
+[INFO] bench: R 506 17 6 6 us=5439 next=120025 d=3598fae3
+[INFO] bench: R 507 17 6 6 us=5391 next=120025 d=3598fae3
+[INFO] bench: R 508 17 6 6 us=5452 next=120025 d=3598fae3
+[INFO] bench: R 509 17 6 6 us=5419 next=120025 d=3598fae3
+[INFO] bench: C 510 80
+[INFO] bench: M 511 R4 #5 sibling by 1
+[INFO] bench: R 512 16 2 2 us=14624343 next=120025 d=44e81c5d
+[INFO] bench: C 513 85
+[INFO] bench: M 514 R4 tw1 Q x8 rep+rec+cre+gra+rel
+[INFO] bench: R 515 17 6 6 us=11011 next=120025 d=3598fae3
+[INFO] bench: R 516 17 6 6 us=10934 next=120025 d=3598fae3
+[INFO] bench: R 517 17 6 6 us=10955 next=120025 d=3598fae3
+[INFO] bench: R 518 17 6 6 us=10988 next=120025 d=3598fae3
+[INFO] bench: R 519 17 6 6 us=10978 next=120025 d=3598fae3
+[INFO] bench: R 520 17 6 6 us=10921 next=120025 d=3598fae3
+[INFO] bench: R 521 17 6 6 us=10989 next=120025 d=3598fae3
+[INFO] bench: R 522 17 6 6 us=11034 next=120025 d=3598fae3
+[INFO] bench: C 523 90
+[INFO] bench: M 524 R5 #5 sibling by 4
+[INFO] bench: R 525 16 2 2 us=14624025 next=120025 d=44e81c5d
+[INFO] bench: C 526 95
+[INFO] bench: M 527 R5 tw2 Q x8 rep+rec+cre+gra+rel
+[INFO] bench: R 528 17 6 6 us=15986 next=120025 d=3598fae3
+[INFO] bench: R 529 17 6 6 us=15809 next=120025 d=3598fae3
+[INFO] bench: R 530 17 6 6 us=15943 next=120025 d=3598fae3
+[INFO] bench: R 531 17 6 6 us=15884 next=120025 d=3598fae3
+[INFO] bench: R 532 17 6 6 us=15915 next=120025 d=3598fae3
+[INFO] bench: R 533 17 6 6 us=15927 next=120025 d=3598fae3
+[INFO] bench: R 534 17 6 6 us=15931 next=120025 d=3598fae3
+[INFO] bench: R 535 17 6 6 us=15847 next=120025 d=3598fae3
+[INFO] bench: M 536 reads
+[INFO] bench: R 537 25 0 0 us=2159 d=05c6bc45
+[INFO] bench: R 538 25 0 0 us=1977 d=5159cc95
+[INFO] bench: R 539 25 0 0 us=1885 d=670c61e7
+[INFO] bench: R 540 25 0 0 us=1894 d=526bfa00
+[INFO] bench: R 541 25 0 0 us=1945 d=2e921221
+[INFO] bench: R 542 25 0 0 us=1884 d=82666c2e
+[INFO] bench: R 543 25 0 0 us=752 d=01faa0ea
+[INFO] bench: R 544 28 0 0 us=10840 d=873515d4
+[INFO] bench: R 545 28 0 0 us=10406 d=dc9caf8e
+[INFO] bench: R 546 28 0 0 us=11940 d=6f1829d3
+[INFO] bench: R 547 28 0 0 us=10582 d=4b9dec3d
+[INFO] bench: R 548 28 0 0 us=10797 d=4b039cac
+[INFO] bench: R 549 28 0 0 us=10539 d=33ab41de
+[INFO] bench: R 550 28 0 0 us=891 d=b8840bb1
+[INFO] bench: R 551 27 0 0 us=10562 d=33ab41de
+[INFO] bench: R 552 26 0 0 us=1988 d=2cf37424
+[INFO] bench: R 553 24 0 0 us=1147 d=34a60963
+[INFO] bench: M 554 RT erase
+[INFO] bench: R 555 33 0 1 us=256513 d=972c8613
+[INFO] bench: M 556 RT #1 collecting
+[INFO] bench: R 557 16 2 2 us=14602761 d=2d44f777
+[INFO] bench: M 558 RT #0 genesis pass
+[INFO] bench: R 559 16 2 2 us=72966045 d=8f5d2647
+[INFO] bench: M 560 RT #2 tx
+[INFO] bench: R 561 16 2 2 us=174572683 d=8f5d2647
+[INFO] bench: M 562 RT #3 tx
+[INFO] bench: R 563 16 2 2 us=29151397 d=8f5d2647
+[INFO] bench: M 564 RT #4 tx
+[INFO] bench: R 565 16 2 2 us=58233395 d=8f5d2647
+[INFO] bench: M 566 RT #5 tx
+[INFO] bench: R 567 16 2 2 us=43696956 d=8f5d2647
+[INFO] bench: M 568 RT #6 fact
+[INFO] bench: R 569 16 2 2 us=29145834 d=8f5d2647
+[INFO] bench: M 570 RT #7 tx
+[INFO] bench: R 571 16 2 2 us=29150311 d=8f5d2647
+[INFO] bench: M 572 RT #8 tx
+[INFO] bench: R 573 16 2 2 us=29154139 d=8f5d2647
+[INFO] bench: M 574 RT #9 tx
+[INFO] bench: R 575 16 2 2 us=29159699 d=8f5d2647
+[INFO] bench: M 576 RT #10 tx
+[INFO] bench: R 577 16 2 2 us=29151167 d=8f5d2647
+[INFO] bench: M 578 RT #11 tx
+[INFO] bench: R 579 16 2 2 us=29152847 d=8f5d2647
+[INFO] bench: C 580 0
+[INFO] bench: M 581 RT #12 fact
+[INFO] bench: R 582 16 2 2 us=29151239 next=-90194192399 d=8f5d2647
+[INFO] bench: M 583 RT tick replenishment
+[INFO] bench: R 584 19 6 6 us=3320 next=1000000 d=e9383c37
+[INFO] bench: C 585 10
+[INFO] bench: M 586 RT tx candidate
+[INFO] bench: R 587 17 2 2 us=14557581 next=1000000 d=f7f24cea
+[INFO] bench: C 588 20
+[INFO] bench: M 589 R6 Q x8 rep+cre+gra d=0 tw=0
+[INFO] bench: R 590 17 6 6 us=2382 next=1000000 d=3ad56a12
+[INFO] bench: R 591 17 6 6 us=2355 next=1000000 d=3ad56a12
+[INFO] bench: R 592 17 6 6 us=2332 next=1000000 d=3ad56a12
+[INFO] bench: R 593 17 6 6 us=2331 next=1000000 d=3ad56a12
+[INFO] bench: R 594 17 6 6 us=2333 next=1000000 d=3ad56a12
+[INFO] bench: R 595 17 6 6 us=2329 next=1000000 d=3ad56a12
+[INFO] bench: R 596 17 6 6 us=2331 next=1000000 d=3ad56a12
+[INFO] bench: R 597 17 6 6 us=2331 next=1000000 d=3ad56a12
+[INFO] bench: C 598 30
+[INFO] bench: M 599 R7 #11 twin by 0
+[INFO] bench: R 600 16 2 2 us=14623266 next=1000000 d=c124a9d8
+[INFO] bench: C 601 35
+[INFO] bench: M 602 R7 Q x8 rep+cre+gra d=1 tw=1
+[INFO] bench: R 603 17 6 6 us=10705 next=1000000 d=3ad56a12
+[INFO] bench: R 604 17 6 6 us=10690 next=1000000 d=3ad56a12
+[INFO] bench: R 605 17 6 6 us=10724 next=1000000 d=3ad56a12
+[INFO] bench: R 606 17 6 6 us=10646 next=1000000 d=3ad56a12
+[INFO] bench: R 607 17 6 6 us=10723 next=1000000 d=3ad56a12
+[INFO] bench: R 608 17 6 6 us=10681 next=1000000 d=3ad56a12
+[INFO] bench: R 609 17 6 6 us=10726 next=1000000 d=3ad56a12
+[INFO] bench: R 610 17 6 6 us=10674 next=1000000 d=3ad56a12
+[INFO] bench: C 611 40
+[INFO] bench: M 612 R8 #5 twin by 3
+[INFO] bench: R 613 16 2 2 us=14645998 next=1000000 d=c124a9d8
+[INFO] bench: C 614 45
+[INFO] bench: M 615 R8 Q x8 rep+cre+gra d=7 tw=2
+[INFO] bench: R 616 17 6 6 us=19111 next=1000000 d=3ad56a12
+[INFO] bench: R 617 17 6 6 us=19049 next=1000000 d=3ad56a12
+[INFO] bench: R 618 17 6 6 us=19077 next=1000000 d=3ad56a12
+[INFO] bench: R 619 17 6 6 us=19071 next=1000000 d=3ad56a12
+[INFO] bench: R 620 17 6 6 us=19091 next=1000000 d=3ad56a12
+[INFO] bench: R 621 17 6 6 us=19094 next=1000000 d=3ad56a12
+[INFO] bench: R 622 17 6 6 us=19055 next=1000000 d=3ad56a12
+[INFO] bench: R 623 17 6 6 us=19050 next=1000000 d=3ad56a12
+[INFO] bench: M 624 reads
+[INFO] bench: R 625 25 0 0 us=2110 d=9fb6257f
+[INFO] bench: R 626 25 0 0 us=1937 d=18c77226
+[INFO] bench: R 627 25 0 0 us=1919 d=953d747a
+[INFO] bench: R 628 25 0 0 us=1918 d=526bfa00
+[INFO] bench: R 629 25 0 0 us=1929 d=852a96c1
+[INFO] bench: R 630 25 0 0 us=1915 d=953d747a
+[INFO] bench: R 631 25 0 0 us=742 d=01faa0ea
+[INFO] bench: R 632 28 0 0 us=10800 d=873515d4
+[INFO] bench: R 633 28 0 0 us=10432 d=dc9caf8e
+[INFO] bench: R 634 28 0 0 us=11959 d=6f1829d3
+[INFO] bench: R 635 28 0 0 us=10637 d=4b9dec3d
+[INFO] bench: R 636 28 0 0 us=10792 d=4b039cac
+[INFO] bench: R 637 28 0 0 us=10550 d=33ab41de
+[INFO] bench: R 638 28 0 0 us=10901 d=20d16a77
+[INFO] bench: R 639 28 0 0 us=10639 d=f66be624
+[INFO] bench: R 640 28 0 0 us=10591 d=ab6b686e
+[INFO] bench: R 641 28 0 0 us=10418 d=26ec851f
+[INFO] bench: R 642 28 0 0 us=10824 d=5d31bbd2
+[INFO] bench: R 643 28 0 0 us=10698 d=d4092810
+[INFO] bench: R 644 28 0 0 us=10605 d=ee6ad0ed
+[INFO] bench: R 645 28 0 0 us=913 d=b8840bb1
+[INFO] bench: R 646 27 0 0 us=10521 d=ee6ad0ed
+[INFO] bench: R 647 26 0 0 us=2017 d=2cf37424
+[INFO] bench: R 648 24 0 0 us=1152 d=34a60963
+[INFO] bench: M 649 V erase
+[INFO] bench: R 650 33 0 1 us=256600 d=972c8613
+[INFO] bench: M 651 V #1 collecting
+[INFO] bench: R 652 16 2 2 us=14601957 d=2d44f777
+[INFO] bench: M 653 V #0 genesis pass
+[INFO] bench: R 654 16 2 2 us=72973160 d=e8b43608
+[INFO] bench: M 655 V #2 tx
+[INFO] bench: R 656 16 2 2 us=174567664 d=e8b43608
+[INFO] bench: M 657 V #3 tx
+[INFO] bench: R 658 16 2 2 us=29153273 d=e8b43608
+[INFO] bench: M 659 V #4 tx
+[INFO] bench: R 660 16 2 2 us=58234681 d=e8b43608
+[INFO] bench: C 661 0
+[INFO] bench: M 662 V #5 tx
+[INFO] bench: R 663 16 2 2 us=43694340 next=-30064650255 d=e8b43608
+[INFO] bench: M 664 V tick replenishment
+[INFO] bench: R 665 19 6 6 us=3294 next=1000000 d=e2c98353
+[INFO] bench: C 666 40
+[INFO] bench: M 667 V tx candidate
+[INFO] bench: R 668 17 2 2 us=14544554 next=1000000 d=937ed90c
+[INFO] bench: C 669 1000000
+[INFO] bench: M 670 V tick replenishment @1000000
+[INFO] bench: R 671 19 6 6 us=3954 next=1140000 d=2acb1fdb
+[INFO] bench: C 672 1140000
+[INFO] bench: M 673 V tick deviation
+[INFO] bench: R 674 19 3 3 us=4200223 next=1140000 d=1752216d
+[INFO] bench: C 675 1140005
+[INFO] bench: M 676 V orphan #9
+[INFO] bench: R 677 16 2 2 us=14602564 next=-2843268339952 d=2d44f777
+[INFO] bench: C 678 1140006
+[INFO] bench: M 679 V tick recovery
+[INFO] bench: R 680 19 5 5 us=24696 next=1260006 d=41cbf3b8
+[INFO] bench: C 681 1140010
+[INFO] bench: M 682 V support x2 of m=3
+[INFO] bench: R 683 18 1 1 us=14545902 next=1260006 d=8199b0db
+[INFO] bench: R 684 18 1 1 us=14550033 next=1140010 d=58574f71
+[INFO] bench: C 685 1140020
+[INFO] bench: M 686 V Q x8 rep+rec+gra+evi
+[INFO] bench: R 687 17 6 6 us=5920 next=1140020 d=2be2500d
+[INFO] bench: R 688 17 6 6 us=5848 next=1140020 d=2be2500d
+[INFO] bench: R 689 17 6 6 us=5802 next=1140020 d=2be2500d
+[INFO] bench: R 690 17 6 6 us=5823 next=1140020 d=2be2500d
+[INFO] bench: R 691 17 6 6 us=5829 next=1140020 d=2be2500d
+[INFO] bench: R 692 17 6 6 us=5784 next=1140020 d=2be2500d
+[INFO] bench: R 693 17 6 6 us=5789 next=1140020 d=2be2500d
+[INFO] bench: R 694 17 6 6 us=5832 next=1140020 d=2be2500d
+[INFO] bench: C 695 1140030
+[INFO] bench: M 696 V tick evidence
+[INFO] bench: R 697 19 3 3 us=7345506 next=1260006 d=13c3e6f3
+[INFO] bench: M 698 reads
+[INFO] bench: R 699 25 0 0 us=2141 d=482bc9fb
+[INFO] bench: R 700 25 0 0 us=1993 d=91125f0d
+[INFO] bench: R 701 25 0 0 us=1919 d=670c61e7
+[INFO] bench: R 702 25 0 0 us=1906 d=526bfa00
+[INFO] bench: R 703 25 0 0 us=1901 d=2e921221
+[INFO] bench: R 704 25 0 0 us=1925 d=953d747a
+[INFO] bench: R 705 25 0 0 us=729 d=01faa0ea
+[INFO] bench: R 706 28 0 0 us=10830 d=873515d4
+[INFO] bench: R 707 28 0 0 us=10420 d=dc9caf8e
+[INFO] bench: R 708 28 0 0 us=11941 d=6f1829d3
+[INFO] bench: R 709 28 0 0 us=10662 d=4b9dec3d
+[INFO] bench: R 710 28 0 0 us=10838 d=4b039cac
+[INFO] bench: R 711 28 0 0 us=10525 d=33ab41de
+[INFO] bench: R 712 28 0 0 us=10838 d=6667293b
+[INFO] bench: R 713 28 0 0 us=10546 d=d40e2b69
+[INFO] bench: R 714 28 0 0 us=905 d=b8840bb1
+[INFO] bench: R 715 27 0 0 us=10464 d=d40e2b69
+[INFO] bench: R 716 26 0 0 us=1959 d=2cf37424
+[INFO] bench: R 717 24 0 0 us=1153 d=34a60963
+[INFO] bench: I 718 node=3
+[INFO] bench: M 719 G1 erase
+[INFO] bench: R 720 33 0 1 us=256452 d=972c8613
+[INFO] bench: M 721 G1 #1 collecting
+[INFO] bench: R 722 16 2 2 us=14599618 d=2d44f777
+[INFO] bench: M 723 G1 #0 genesis pass
+[INFO] bench: R 724 16 2 2 us=72968645 d=34727466
+[INFO] bench: M 725 G1 #2 tx
+[INFO] bench: R 726 16 2 2 us=174571121 d=34727466
+[INFO] bench: M 727 G1 #3 tx
+[INFO] bench: R 728 16 2 2 us=29153761 d=34727466
+[INFO] bench: M 729 G1 #4 tx
+[INFO] bench: R 730 16 2 2 us=58234411 d=34727466
+[INFO] bench: C 731 0
+[INFO] bench: M 732 G1 #5 tx
+[INFO] bench: R 733 16 2 2 us=43696186 next=-30064650255 d=34727466
+[INFO] bench: M 734 G1 tick replenishment
+[INFO] bench: R 735 19 6 6 us=3331 next=1000000 d=bda12052
+[INFO] bench: C 736 10
+[INFO] bench: M 737 G1 tx candidate
+[INFO] bench: R 738 17 2 2 us=14544608 next=1000000 d=b1433973
+[INFO] bench: C 739 900010
+[INFO] bench: M 740 G1 #6 deviation by 5
+[INFO] bench: R 741 16 2 2 us=29147439 next=1000000 d=95d5c9d0
+[INFO] bench: C 742 1000000
+[INFO] bench: M 743 G1 tick replenishment @1000000
+[INFO] bench: R 744 19 6 6 us=2555 next=1140000 d=ade27684
+[INFO] bench: C 745 1140000
+[INFO] bench: M 746 G1 tick support m=3
+[INFO] bench: R 747 19 4 4 us=4169994 next=2000000 d=ab7aa1ac
+[INFO] bench: M 748 G1 tick sibling_due idle
+[INFO] bench: R 749 19 1 1 us=20851 next=2000000 d=849950af
+[INFO] bench: M 750 reads
+[INFO] bench: R 751 25 0 0 us=2107 d=4f155de8
+[INFO] bench: R 752 25 0 0 us=1950 d=18c77226
+[INFO] bench: R 753 25 0 0 us=1898 d=670c61e7
+[INFO] bench: R 754 25 0 0 us=1930 d=526bfa00
+[INFO] bench: R 755 25 0 0 us=1915 d=2e921221
+[INFO] bench: R 756 25 0 0 us=1892 d=953d747a
+[INFO] bench: R 757 25 0 0 us=727 d=01faa0ea
+[INFO] bench: R 758 28 0 0 us=10818 d=873515d4
+[INFO] bench: R 759 28 0 0 us=10427 d=dc9caf8e
+[INFO] bench: R 760 28 0 0 us=11915 d=6f1829d3
+[INFO] bench: R 761 28 0 0 us=10634 d=4b9dec3d
+[INFO] bench: R 762 28 0 0 us=10761 d=4b039cac
+[INFO] bench: R 763 28 0 0 us=10535 d=33ab41de
+[INFO] bench: R 764 28 0 0 us=10789 d=832ef889
+[INFO] bench: R 765 28 0 0 us=829 d=b8840bb1
+[INFO] bench: R 766 27 0 0 us=10689 d=832ef889
+[INFO] bench: R 767 26 0 0 us=1935 d=2cf37424
+[INFO] bench: R 768 24 0 0 us=1108 d=e12ab5be
+[INFO] bench: I 769 node=4
+[INFO] bench: M 770 G2 erase
+[INFO] bench: R 771 33 0 1 us=256610 d=972c8613
+[INFO] bench: M 772 G2 #1 collecting
+[INFO] bench: R 773 16 2 2 us=14603832 d=2d44f777
+[INFO] bench: M 774 G2 #0 genesis pass
+[INFO] bench: R 775 16 2 2 us=72972771 d=6f214bb7
+[INFO] bench: M 776 G2 #2 tx
+[INFO] bench: R 777 16 2 2 us=174573682 d=6f214bb7
+[INFO] bench: M 778 G2 #3 tx
+[INFO] bench: R 779 16 2 2 us=29157757 d=6f214bb7
+[INFO] bench: M 780 G2 #4 tx
+[INFO] bench: R 781 16 2 2 us=58238191 d=6f214bb7
+[INFO] bench: C 782 0
+[INFO] bench: M 783 G2 #5 tx
+[INFO] bench: R 784 16 2 2 us=43696625 next=-30064650255 d=6f214bb7
+[INFO] bench: M 785 G2 tick replenishment
+[INFO] bench: R 786 19 6 6 us=3437 next=1000000 d=9f344815
+[INFO] bench: C 787 10
+[INFO] bench: M 788 G2 tx candidate
+[INFO] bench: R 789 17 2 2 us=14545222 next=1000000 d=309bd6b8
+[INFO] bench: C 790 900010
+[INFO] bench: M 791 G2 #6 deviation by 5
+[INFO] bench: R 792 16 2 2 us=29147582 next=1000000 d=a91ec4f0
+[INFO] bench: C 793 1000000
+[INFO] bench: M 794 G2 tick replenishment @1000000
+[INFO] bench: R 795 19 6 6 us=2699 next=1140000 d=675c2ad5
+[INFO] bench: C 796 1140000
+[INFO] bench: M 797 G2 tick support m=1
+[INFO] bench: R 798 19 4 4 us=4170550 next=2000000 d=72ccb917
+[INFO] bench: M 799 G2 tick sibling_due idle
+[INFO] bench: R 800 19 1 1 us=20847 next=2000000 d=583f3b75
+[INFO] bench: M 801 reads
+[INFO] bench: R 802 25 0 0 us=2148 d=4f155de8
+[INFO] bench: R 803 25 0 0 us=1944 d=18c77226
+[INFO] bench: R 804 25 0 0 us=1911 d=670c61e7
+[INFO] bench: R 805 25 0 0 us=1897 d=526bfa00
+[INFO] bench: R 806 25 0 0 us=1901 d=2e921221
+[INFO] bench: R 807 25 0 0 us=1927 d=953d747a
+[INFO] bench: R 808 25 0 0 us=746 d=01faa0ea
+[INFO] bench: R 809 28 0 0 us=10818 d=873515d4
+[INFO] bench: R 810 28 0 0 us=10446 d=13e28354
+[INFO] bench: R 811 28 0 0 us=11946 d=8ea04c11
+[INFO] bench: R 812 28 0 0 us=10644 d=5c038ee3
+[INFO] bench: R 813 28 0 0 us=10755 d=ccbc7b1d
+[INFO] bench: R 814 28 0 0 us=10526 d=d9dac809
+[INFO] bench: R 815 28 0 0 us=10884 d=fd5f4053
+[INFO] bench: R 816 28 0 0 us=840 d=b8840bb1
+[INFO] bench: R 817 27 0 0 us=10682 d=fd5f4053
+[INFO] bench: R 818 26 0 0 us=1931 d=2cf37424
+[INFO] bench: R 819 24 0 0 us=1126 d=e12ab5be
+[INFO] bench: DIGEST 30155644
+[INFO] bench: STACK core0 53288
+[INFO] bench: HEAD 0 head block=100000:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=0 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99497
+[INFO] bench: LINE room us=153
+[INFO] bench: HEAD 1 head block=100001:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=1 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99498
+[INFO] bench: LINE room us=99
+[INFO] bench: HEAD 2 head block=100002:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=2 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99499
+[INFO] bench: LINE room us=93
+[INFO] bench: HEAD 3 head block=100003:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=3 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99500
+[INFO] bench: LINE room us=94
+[INFO] bench: HEAD 4 head block=100004:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=4 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99501
+[INFO] bench: LINE room us=91
+[INFO] bench: HEAD 5 head block=100005:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=5 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99502
+[INFO] bench: LINE room us=91
+[INFO] bench: HEAD 6 head block=100006:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=6 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99503
+[INFO] bench: LINE room us=93
+[INFO] bench: HEAD 7 head block=100007:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=7 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99504
+[INFO] bench: LINE room us=91
+[INFO] bench: HEAD 100 head block=100100:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=100 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99597
+[INFO] bench: HEAD 101 head block=100101:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=101 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99598
+[INFO] bench: HEAD 102 head block=100102:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=102 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99599
+[INFO] bench: HEAD 103 head block=100103:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=103 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99600
+[INFO] bench: HEAD 104 head block=100104:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=104 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99601
+[INFO] bench: HEAD 105 head block=100105:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=105 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99602
+[INFO] bench: HEAD 106 head block=100106:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=106 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99603
+[INFO] bench: HEAD 107 head block=100107:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=107 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99604
+[INFO] bench: HEAD 108 head block=100108:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=108 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99605
+[INFO] bench: HEAD 109 head block=100109:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=109 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99606
+[INFO] bench: HEAD 110 head block=100110:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=110 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99607
+[INFO] bench: HEAD 111 head block=100111:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=111 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99608
+[INFO] bench: HEAD 112 head block=100112:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=112 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99609
+[INFO] bench: HEAD 113 head block=100113:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=113 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99610
+[INFO] bench: HEAD 114 head block=100114:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=114 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99611
+[INFO] bench: HEAD 115 head block=100115:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=115 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99612
+[INFO] bench: HEAD 116 head block=100116:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=116 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99613
+[INFO] bench: HEAD 117 head block=100117:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=117 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99614
+[INFO] bench: HEAD 118 head block=100118:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=118 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99615
+[INFO] bench: HEAD 119 head block=100119:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=119 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99616
+[INFO] rp_usb_console: 9 lines lost
+[INFO] bench: HEAD 129 head block=100129:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=129 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99626
+[INFO] rp_usb_console: 12 lines lost
+[INFO] bench: HEAD 142 head block=100142:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=142 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99639
+[INFO] rp_usb_console: 11 lines lost
+[INFO] bench: HEAD 154 head block=100154:a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5 creator=154 kind=1 txs=13 votes=12345 spent=0 added=0 value=987654321 tail=99651
+[WARN] rp_usb_console: 6 lines lost
+[WARN] bench: BURST end sent=61
+[INFO] bench: LINE burst us=96
+[INFO] bench: LINE burst us=93
+[INFO] bench: LINE burst us=90
+[INFO] bench: LINE burst us=90
+[INFO] bench: LINE burst us=94
+[INFO] bench: LINE burst us=91
+[INFO] bench: LINE burst us=92
+[INFO] bench: LINE burst us=93
+[INFO] bench: LINE burst us=91
+[INFO] bench: LINE burst us=92
+[INFO] bench: LINE burst us=91
+[INFO] bench: LINE burst us=91
+[INFO] bench: LINE burst us=92
+[INFO] bench: LINE burst us=90
+[INFO] bench: LINE burst us=91
+[INFO] bench: LINE burst us=93
+[INFO] bench: LINE burst us=91
+[INFO] bench: LINE burst us=92
+[INFO] bench: LINE burst us=91
+[INFO] bench: LINE burst us=90
+[INFO] bench: LINE burst us=16
+[INFO] bench: LINE burst us=13
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=13
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=13
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=13
+[INFO] bench: LINE burst us=134
+[INFO] bench: LINE burst us=13
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=123
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=15
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=13
+[INFO] bench: LINE burst us=12
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=13
+[INFO] bench: LINE burst us=122
+[INFO] bench: LINE burst us=13
+[INFO] bench: LINE burst us=11
+[INFO] bench: LINE burst us=17
+[INFO] bench: LINE burst us=10
+[INFO] bench: LINE burst us=11
+[INFO] bench: LONG xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...
+[INFO] bench: AFTER long
+[INFO] bench: BENCH done
+[INFO] rp_usb_console: Log level set to Trace
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[TRACE] bench: LEVEL trace
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] rp_usb_console: Log level set to Debug
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[DEBUG] bench: LEVEL debug
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] rp_usb_console: Log level set to Info
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] rp_usb_console: Log level set to Warn
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[ERROR] rp_usb_console: Log level set to Error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[ERROR] bench: LEVEL error
+[INFO] rp_usb_console: Log level set to Info
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] rp_usb_console: 141 lines lost
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error
+[INFO] bench: LEVEL info
+[WARN] bench: LEVEL warn
+[ERROR] bench: LEVEL error

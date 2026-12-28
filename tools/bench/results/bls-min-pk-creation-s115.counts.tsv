@@ -1,0 +1,632 @@
+idx	kind	label	block_sigs	tx_sigs	aggregates	scan_reads	next
+2	33	K1 erase	0	0	0	0	-
+4	16	K1 #1 collecting	0	0	0	0	-
+6	16	K1 #0 genesis pass	2	2	0	0	-
+8	16	K1 #2 tx	1	6	0	0	-
+10	16	K1 #3 tx	1	1	0	0	-
+12	16	K1 #4 tx	1	3	0	0	-
+15	16	K1 #5 tx	1	2	0	0	-30064650255
+17	19	K1 tick replenishment	0	0	0	0	1000000
+20	17	K1 tx accept x128	0	1	0	0	900000
+21	17	K1 tx accept x128	0	1	0	0	900000
+22	17	K1 tx accept x128	0	1	0	0	900000
+23	17	K1 tx accept x128	0	1	0	0	900000
+24	17	K1 tx accept x128	0	1	0	0	900000
+25	17	K1 tx accept x128	0	1	0	0	900000
+26	17	K1 tx accept x128	0	1	0	0	900000
+27	17	K1 tx accept x128	0	1	0	0	900000
+28	17	K1 tx accept x128	0	1	0	0	900000
+29	17	K1 tx accept x128	0	1	0	0	900000
+30	17	K1 tx accept x128	0	1	0	0	900000
+31	17	K1 tx accept x128	0	1	0	0	900000
+32	17	K1 tx accept x128	0	1	0	0	10
+33	17	K1 tx accept x128	0	1	0	0	10
+34	17	K1 tx accept x128	0	1	0	0	10
+35	17	K1 tx accept x128	0	1	0	0	10
+36	17	K1 tx accept x128	0	1	0	0	10
+37	17	K1 tx accept x128	0	1	0	0	10
+38	17	K1 tx accept x128	0	1	0	0	10
+39	17	K1 tx accept x128	0	1	0	0	10
+40	17	K1 tx accept x128	0	1	0	0	10
+41	17	K1 tx accept x128	0	1	0	0	10
+42	17	K1 tx accept x128	0	1	0	0	10
+43	17	K1 tx accept x128	0	1	0	0	10
+44	17	K1 tx accept x128	0	1	0	0	10
+45	17	K1 tx accept x128	0	1	0	0	10
+46	17	K1 tx accept x128	0	1	0	0	10
+47	17	K1 tx accept x128	0	1	0	0	10
+48	17	K1 tx accept x128	0	1	0	0	10
+49	17	K1 tx accept x128	0	1	0	0	10
+50	17	K1 tx accept x128	0	1	0	0	10
+51	17	K1 tx accept x128	0	1	0	0	10
+52	17	K1 tx accept x128	0	1	0	0	10
+53	17	K1 tx accept x128	0	1	0	0	10
+54	17	K1 tx accept x128	0	1	0	0	10
+55	17	K1 tx accept x128	0	1	0	0	10
+56	17	K1 tx accept x128	0	1	0	0	10
+57	17	K1 tx accept x128	0	1	0	0	10
+58	17	K1 tx accept x128	0	1	0	0	10
+59	17	K1 tx accept x128	0	1	0	0	10
+60	17	K1 tx accept x128	0	1	0	0	10
+61	17	K1 tx accept x128	0	1	0	0	10
+62	17	K1 tx accept x128	0	1	0	0	10
+63	17	K1 tx accept x128	0	1	0	0	10
+64	17	K1 tx accept x128	0	1	0	0	10
+65	17	K1 tx accept x128	0	1	0	0	10
+66	17	K1 tx accept x128	0	1	0	0	10
+67	17	K1 tx accept x128	0	1	0	0	10
+68	17	K1 tx accept x128	0	1	0	0	10
+69	17	K1 tx accept x128	0	1	0	0	10
+70	17	K1 tx accept x128	0	1	0	0	10
+71	17	K1 tx accept x128	0	1	0	0	10
+72	17	K1 tx accept x128	0	1	0	0	10
+73	17	K1 tx accept x128	0	1	0	0	10
+74	17	K1 tx accept x128	0	1	0	0	10
+75	17	K1 tx accept x128	0	1	0	0	10
+76	17	K1 tx accept x128	0	1	0	0	10
+77	17	K1 tx accept x128	0	1	0	0	10
+78	17	K1 tx accept x128	0	1	0	0	10
+79	17	K1 tx accept x128	0	1	0	0	10
+80	17	K1 tx accept x128	0	1	0	0	10
+81	17	K1 tx accept x128	0	1	0	0	10
+82	17	K1 tx accept x128	0	1	0	0	10
+83	17	K1 tx accept x128	0	1	0	0	10
+84	17	K1 tx accept x128	0	1	0	0	10
+85	17	K1 tx accept x128	0	1	0	0	10
+86	17	K1 tx accept x128	0	1	0	0	10
+87	17	K1 tx accept x128	0	1	0	0	10
+88	17	K1 tx accept x128	0	1	0	0	10
+89	17	K1 tx accept x128	0	1	0	0	10
+90	17	K1 tx accept x128	0	1	0	0	10
+91	17	K1 tx accept x128	0	1	0	0	10
+92	17	K1 tx accept x128	0	1	0	0	10
+93	17	K1 tx accept x128	0	1	0	0	10
+94	17	K1 tx accept x128	0	1	0	0	10
+95	17	K1 tx accept x128	0	1	0	0	10
+96	17	K1 tx accept x128	0	1	0	0	10
+97	17	K1 tx accept x128	0	1	0	0	10
+98	17	K1 tx accept x128	0	1	0	0	10
+99	17	K1 tx accept x128	0	1	0	0	10
+100	17	K1 tx accept x128	0	1	0	0	10
+101	17	K1 tx accept x128	0	1	0	0	10
+102	17	K1 tx accept x128	0	1	0	0	10
+103	17	K1 tx accept x128	0	1	0	0	10
+104	17	K1 tx accept x128	0	1	0	0	10
+105	17	K1 tx accept x128	0	1	0	0	10
+106	17	K1 tx accept x128	0	1	0	0	10
+107	17	K1 tx accept x128	0	1	0	0	10
+108	17	K1 tx accept x128	0	1	0	0	10
+109	17	K1 tx accept x128	0	1	0	0	10
+110	17	K1 tx accept x128	0	1	0	0	10
+111	17	K1 tx accept x128	0	1	0	0	10
+112	17	K1 tx accept x128	0	1	0	0	10
+113	17	K1 tx accept x128	0	1	0	0	10
+114	17	K1 tx accept x128	0	1	0	0	10
+115	17	K1 tx accept x128	0	1	0	0	10
+116	17	K1 tx accept x128	0	1	0	0	10
+117	17	K1 tx accept x128	0	1	0	0	10
+118	17	K1 tx accept x128	0	1	0	0	10
+119	17	K1 tx accept x128	0	1	0	0	10
+120	17	K1 tx accept x128	0	1	0	0	10
+121	17	K1 tx accept x128	0	1	0	0	10
+122	17	K1 tx accept x128	0	1	0	0	10
+123	17	K1 tx accept x128	0	1	0	0	10
+124	17	K1 tx accept x128	0	1	0	0	10
+125	17	K1 tx accept x128	0	1	0	0	10
+126	17	K1 tx accept x128	0	1	0	0	10
+127	17	K1 tx accept x128	0	1	0	0	10
+128	17	K1 tx accept x128	0	1	0	0	10
+129	17	K1 tx accept x128	0	1	0	0	10
+130	17	K1 tx accept x128	0	1	0	0	10
+131	17	K1 tx accept x128	0	1	0	0	10
+132	17	K1 tx accept x128	0	1	0	0	10
+133	17	K1 tx accept x128	0	1	0	0	10
+134	17	K1 tx accept x128	0	1	0	0	10
+135	17	K1 tx accept x128	0	1	0	0	10
+136	17	K1 tx accept x128	0	1	0	0	10
+137	17	K1 tx accept x128	0	1	0	0	10
+138	17	K1 tx accept x128	0	1	0	0	10
+139	17	K1 tx accept x128	0	1	0	0	10
+140	17	K1 tx accept x128	0	1	0	0	10
+141	17	K1 tx accept x128	0	1	0	0	10
+142	17	K1 tx accept x128	0	1	0	0	10
+143	17	K1 tx accept x128	0	1	0	0	10
+144	17	K1 tx accept x128	0	1	0	0	10
+145	17	K1 tx accept x128	0	1	0	0	10
+146	17	K1 tx accept x128	0	1	0	0	10
+147	17	K1 tx accept x128	0	1	0	0	10
+150	19	K1 tick create n=13	0	0	0	0	240020
+152	25	reads	0	0	0	0	-
+153	25	reads	0	0	0	0	-
+154	25	reads	0	0	0	0	-
+155	25	reads	0	0	0	0	-
+156	25	reads	0	0	0	0	-
+157	25	reads	0	0	0	0	-
+158	25	reads	0	0	0	0	-
+159	28	reads	0	0	0	0	-
+160	28	reads	0	0	0	0	-
+161	28	reads	0	0	0	0	-
+162	28	reads	0	0	0	0	-
+163	28	reads	0	0	0	0	-
+164	28	reads	0	0	0	0	-
+165	28	reads	0	0	0	0	-
+166	28	reads	0	0	0	0	-
+167	27	reads	0	0	0	0	-
+168	26	reads	0	0	0	0	-
+169	24	reads	0	0	0	0	-
+171	33	K2 erase	0	0	0	0	-
+173	16	K2 #1 collecting	0	0	0	0	-
+175	16	K2 #0 genesis pass	2	2	0	0	-
+177	16	K2 #2 tx	1	6	0	0	-
+179	16	K2 #3 tx	1	1	0	0	-
+181	16	K2 #4 tx	1	3	0	0	-
+184	16	K2 #5 tx	1	2	0	0	-30064650255
+186	19	K2 tick replenishment	0	0	0	0	1000000
+189	17	K2 tx accept x128	0	1	0	0	900000
+190	17	K2 tx accept x128	0	1	0	0	900000
+191	17	K2 tx accept x128	0	1	0	0	900000
+192	17	K2 tx accept x128	0	1	0	0	900000
+193	17	K2 tx accept x128	0	1	0	0	900000
+194	17	K2 tx accept x128	0	1	0	0	900000
+195	17	K2 tx accept x128	0	1	0	0	900000
+196	17	K2 tx accept x128	0	1	0	0	900000
+197	17	K2 tx accept x128	0	1	0	0	900000
+198	17	K2 tx accept x128	0	1	0	0	900000
+199	17	K2 tx accept x128	0	1	0	0	900000
+200	17	K2 tx accept x128	0	1	0	0	900000
+201	17	K2 tx accept x128	0	1	0	0	900000
+202	17	K2 tx accept x128	0	1	0	0	900000
+203	17	K2 tx accept x128	0	1	0	0	900000
+204	17	K2 tx accept x128	0	1	0	0	10
+205	17	K2 tx accept x128	0	1	0	0	10
+206	17	K2 tx accept x128	0	1	0	0	10
+207	17	K2 tx accept x128	0	1	0	0	10
+208	17	K2 tx accept x128	0	1	0	0	10
+209	17	K2 tx accept x128	0	1	0	0	10
+210	17	K2 tx accept x128	0	1	0	0	10
+211	17	K2 tx accept x128	0	1	0	0	10
+212	17	K2 tx accept x128	0	1	0	0	10
+213	17	K2 tx accept x128	0	1	0	0	10
+214	17	K2 tx accept x128	0	1	0	0	10
+215	17	K2 tx accept x128	0	1	0	0	10
+216	17	K2 tx accept x128	0	1	0	0	10
+217	17	K2 tx accept x128	0	1	0	0	10
+218	17	K2 tx accept x128	0	1	0	0	10
+219	17	K2 tx accept x128	0	1	0	0	10
+220	17	K2 tx accept x128	0	1	0	0	10
+221	17	K2 tx accept x128	0	1	0	0	10
+222	17	K2 tx accept x128	0	1	0	0	10
+223	17	K2 tx accept x128	0	1	0	0	10
+224	17	K2 tx accept x128	0	1	0	0	10
+225	17	K2 tx accept x128	0	1	0	0	10
+226	17	K2 tx accept x128	0	1	0	0	10
+227	17	K2 tx accept x128	0	1	0	0	10
+228	17	K2 tx accept x128	0	1	0	0	10
+229	17	K2 tx accept x128	0	1	0	0	10
+230	17	K2 tx accept x128	0	1	0	0	10
+231	17	K2 tx accept x128	0	1	0	0	10
+232	17	K2 tx accept x128	0	1	0	0	10
+233	17	K2 tx accept x128	0	1	0	0	10
+234	17	K2 tx accept x128	0	1	0	0	10
+235	17	K2 tx accept x128	0	1	0	0	10
+236	17	K2 tx accept x128	0	1	0	0	10
+237	17	K2 tx accept x128	0	1	0	0	10
+238	17	K2 tx accept x128	0	1	0	0	10
+239	17	K2 tx accept x128	0	1	0	0	10
+240	17	K2 tx accept x128	0	1	0	0	10
+241	17	K2 tx accept x128	0	1	0	0	10
+242	17	K2 tx accept x128	0	1	0	0	10
+243	17	K2 tx accept x128	0	1	0	0	10
+244	17	K2 tx accept x128	0	1	0	0	10
+245	17	K2 tx accept x128	0	1	0	0	10
+246	17	K2 tx accept x128	0	1	0	0	10
+247	17	K2 tx accept x128	0	1	0	0	10
+248	17	K2 tx accept x128	0	1	0	0	10
+249	17	K2 tx accept x128	0	1	0	0	10
+250	17	K2 tx accept x128	0	1	0	0	10
+251	17	K2 tx accept x128	0	1	0	0	10
+252	17	K2 tx accept x128	0	1	0	0	10
+253	17	K2 tx accept x128	0	1	0	0	10
+254	17	K2 tx accept x128	0	1	0	0	10
+255	17	K2 tx accept x128	0	1	0	0	10
+256	17	K2 tx accept x128	0	1	0	0	10
+257	17	K2 tx accept x128	0	1	0	0	10
+258	17	K2 tx accept x128	0	1	0	0	10
+259	17	K2 tx accept x128	0	1	0	0	10
+260	17	K2 tx accept x128	0	1	0	0	10
+261	17	K2 tx accept x128	0	1	0	0	10
+262	17	K2 tx accept x128	0	1	0	0	10
+263	17	K2 tx accept x128	0	1	0	0	10
+264	17	K2 tx accept x128	0	1	0	0	10
+265	17	K2 tx accept x128	0	1	0	0	10
+266	17	K2 tx accept x128	0	1	0	0	10
+267	17	K2 tx accept x128	0	1	0	0	10
+268	17	K2 tx accept x128	0	1	0	0	10
+269	17	K2 tx accept x128	0	1	0	0	10
+270	17	K2 tx accept x128	0	1	0	0	10
+271	17	K2 tx accept x128	0	1	0	0	10
+272	17	K2 tx accept x128	0	1	0	0	10
+273	17	K2 tx accept x128	0	1	0	0	10
+274	17	K2 tx accept x128	0	1	0	0	10
+275	17	K2 tx accept x128	0	1	0	0	10
+276	17	K2 tx accept x128	0	1	0	0	10
+277	17	K2 tx accept x128	0	1	0	0	10
+278	17	K2 tx accept x128	0	1	0	0	10
+279	17	K2 tx accept x128	0	1	0	0	10
+280	17	K2 tx accept x128	0	1	0	0	10
+281	17	K2 tx accept x128	0	1	0	0	10
+282	17	K2 tx accept x128	0	1	0	0	10
+283	17	K2 tx accept x128	0	1	0	0	10
+284	17	K2 tx accept x128	0	1	0	0	10
+285	17	K2 tx accept x128	0	1	0	0	10
+286	17	K2 tx accept x128	0	1	0	0	10
+287	17	K2 tx accept x128	0	1	0	0	10
+288	17	K2 tx accept x128	0	1	0	0	10
+289	17	K2 tx accept x128	0	1	0	0	10
+290	17	K2 tx accept x128	0	1	0	0	10
+291	17	K2 tx accept x128	0	1	0	0	10
+292	17	K2 tx accept x128	0	1	0	0	10
+293	17	K2 tx accept x128	0	1	0	0	10
+294	17	K2 tx accept x128	0	1	0	0	10
+295	17	K2 tx accept x128	0	1	0	0	10
+296	17	K2 tx accept x128	0	1	0	0	10
+297	17	K2 tx accept x128	0	1	0	0	10
+298	17	K2 tx accept x128	0	1	0	0	10
+299	17	K2 tx accept x128	0	1	0	0	10
+300	17	K2 tx accept x128	0	1	0	0	10
+301	17	K2 tx accept x128	0	1	0	0	10
+302	17	K2 tx accept x128	0	1	0	0	10
+303	17	K2 tx accept x128	0	1	0	0	10
+304	17	K2 tx accept x128	0	1	0	0	10
+305	17	K2 tx accept x128	0	1	0	0	10
+306	17	K2 tx accept x128	0	1	0	0	10
+307	17	K2 tx accept x128	0	1	0	0	10
+308	17	K2 tx accept x128	0	1	0	0	10
+309	17	K2 tx accept x128	0	1	0	0	10
+310	17	K2 tx accept x128	0	1	0	0	10
+311	17	K2 tx accept x128	0	1	0	0	10
+312	17	K2 tx accept x128	0	1	0	0	10
+313	17	K2 tx accept x128	0	1	0	0	10
+314	17	K2 tx accept x128	0	1	0	0	10
+315	17	K2 tx accept x128	0	1	0	0	10
+316	17	K2 tx accept x128	0	1	0	0	10
+319	19	K2 tick fillshort n=13 pool=128	0	0	0	0	240010
+321	25	reads	0	0	0	0	-
+322	25	reads	0	0	0	0	-
+323	25	reads	0	0	0	0	-
+324	25	reads	0	0	0	0	-
+325	25	reads	0	0	0	0	-
+326	25	reads	0	0	0	0	-
+327	25	reads	0	0	0	0	-
+328	28	reads	0	0	0	0	-
+329	28	reads	0	0	0	0	-
+330	28	reads	0	0	0	0	-
+331	28	reads	0	0	0	0	-
+332	28	reads	0	0	0	0	-
+333	28	reads	0	0	0	0	-
+334	28	reads	0	0	0	0	-
+335	27	reads	0	0	0	0	-
+336	26	reads	0	0	0	0	-
+337	24	reads	0	0	0	0	-
+339	33	K2b erase	0	0	0	0	-
+341	16	K2b #1 collecting	0	0	0	0	-
+343	16	K2b #0 genesis pass	2	2	0	0	-
+345	16	K2b #2 tx	1	6	0	0	-
+347	16	K2b #3 tx	1	1	0	0	-
+349	16	K2b #4 tx	1	3	0	0	-
+352	16	K2b #5 tx	1	2	0	0	-30064650255
+354	19	K2b tick replenishment	0	0	0	0	1000000
+357	17	K2b tx accept x16	0	1	0	0	900000
+358	17	K2b tx accept x16	0	1	0	0	900000
+359	17	K2b tx accept x16	0	1	0	0	900000
+360	17	K2b tx accept x16	0	1	0	0	900000
+361	17	K2b tx accept x16	0	1	0	0	900000
+362	17	K2b tx accept x16	0	1	0	0	900000
+363	17	K2b tx accept x16	0	1	0	0	900000
+364	17	K2b tx accept x16	0	1	0	0	900000
+365	17	K2b tx accept x16	0	1	0	0	900000
+366	17	K2b tx accept x16	0	1	0	0	900000
+367	17	K2b tx accept x16	0	1	0	0	900000
+368	17	K2b tx accept x16	0	1	0	0	900000
+369	17	K2b tx accept x16	0	1	0	0	900000
+370	17	K2b tx accept x16	0	1	0	0	900000
+371	17	K2b tx accept x16	0	1	0	0	900000
+372	17	K2b tx accept x16	0	1	0	0	10
+375	19	K2b tick fillshort n=13 pool=16	0	0	0	0	240010
+377	25	reads	0	0	0	0	-
+378	25	reads	0	0	0	0	-
+379	25	reads	0	0	0	0	-
+380	25	reads	0	0	0	0	-
+381	25	reads	0	0	0	0	-
+382	25	reads	0	0	0	0	-
+383	25	reads	0	0	0	0	-
+384	28	reads	0	0	0	0	-
+385	28	reads	0	0	0	0	-
+386	28	reads	0	0	0	0	-
+387	28	reads	0	0	0	0	-
+388	28	reads	0	0	0	0	-
+389	28	reads	0	0	0	0	-
+390	28	reads	0	0	0	0	-
+391	27	reads	0	0	0	0	-
+392	26	reads	0	0	0	0	-
+393	24	reads	0	0	0	0	-
+395	33	K3 erase	0	0	0	0	-
+397	16	K3 #1 collecting	0	0	0	0	-
+399	16	K3 #0 genesis pass	2	2	0	0	-
+401	16	K3 #2 tx	1	6	0	0	-
+403	16	K3 #3 tx	1	1	0	0	-
+405	16	K3 #4 tx	1	3	0	0	-
+408	16	K3 #5 tx	1	2	0	0	-30064650255
+410	19	K3 tick replenishment	0	0	0	0	1000000
+413	19	K3 tick idle	0	0	0	0	1000000
+416	17	K3 tx accept x2	0	1	0	0	900000
+417	17	K3 tx accept x2	0	1	0	0	900000
+420	19	K3 tick create n=2	0	0	0	0	1000000
+422	25	reads	0	0	0	0	-
+423	25	reads	0	0	0	0	-
+424	25	reads	0	0	0	0	-
+425	25	reads	0	0	0	0	-
+426	25	reads	0	0	0	0	-
+427	25	reads	0	0	0	0	-
+428	25	reads	0	0	0	0	-
+429	28	reads	0	0	0	0	-
+430	28	reads	0	0	0	0	-
+431	28	reads	0	0	0	0	-
+432	28	reads	0	0	0	0	-
+433	28	reads	0	0	0	0	-
+434	28	reads	0	0	0	0	-
+435	28	reads	0	0	0	0	-
+436	28	reads	0	0	0	0	-
+437	27	reads	0	0	0	0	-
+438	26	reads	0	0	0	0	-
+439	24	reads	0	0	0	1	-
+442	33	R erase	0	0	0	0	-
+444	16	R #1 collecting	0	0	0	0	-
+446	16	R #0 genesis pass	2	2	0	0	-
+448	16	R #2 tx	1	6	0	0	-
+450	16	R #3 tx	1	1	0	0	-
+452	16	R #4 tx	1	3	0	0	-
+455	16	R #5 tx	1	2	0	0	-30064650255
+457	19	R tick replenishment	0	0	0	0	1000000
+460	17	R0 Q x8 rep	0	0	0	0	1000000
+461	17	R0 Q x8 rep	0	0	0	0	1000000
+462	17	R0 Q x8 rep	0	0	0	0	1000000
+463	17	R0 Q x8 rep	0	0	0	0	1000000
+464	17	R0 Q x8 rep	0	0	0	0	1000000
+465	17	R0 Q x8 rep	0	0	0	0	1000000
+466	17	R0 Q x8 rep	0	0	0	0	1000000
+467	17	R0 Q x8 rep	0	0	0	0	1000000
+470	16	R1 orphan #9	1	0	0	0	-1949915142384
+473	19	R1 tick recovery	0	0	0	0	120025
+476	17	R1 Q x8 rep+rec	0	0	0	0	120025
+477	17	R1 Q x8 rep+rec	0	0	0	0	120025
+478	17	R1 Q x8 rep+rec	0	0	0	0	120025
+479	17	R1 Q x8 rep+rec	0	0	0	0	120025
+480	17	R1 Q x8 rep+rec	0	0	0	0	120025
+481	17	R1 Q x8 rep+rec	0	0	0	0	120025
+482	17	R1 Q x8 rep+rec	0	0	0	0	120025
+483	17	R1 Q x8 rep+rec	0	0	0	0	120025
+486	17	R2 tx candidate	0	1	0	0	120025
+489	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+490	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+491	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+492	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+493	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+494	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+495	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+496	17	R2 Q x8 rep+rec+cre+gra	0	0	0	0	120025
+499	16	R3 #6 held by the top	1	1	0	0	120025
+502	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+503	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+504	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+505	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+506	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+507	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+508	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+509	17	R3 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+512	16	R4 #5 sibling by 1	1	0	0	0	120025
+515	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+516	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+517	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+518	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+519	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+520	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+521	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+522	17	R4 tw1 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+525	16	R5 #5 sibling by 4	1	0	0	0	120025
+528	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+529	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+530	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+531	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+532	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+533	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+534	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+535	17	R5 tw2 Q x8 rep+rec+cre+gra+rel	0	0	0	0	120025
+537	25	reads	0	0	0	0	-
+538	25	reads	0	0	0	0	-
+539	25	reads	0	0	0	0	-
+540	25	reads	0	0	0	0	-
+541	25	reads	0	0	0	0	-
+542	25	reads	0	0	0	0	-
+543	25	reads	0	0	0	0	-
+544	28	reads	0	0	0	0	-
+545	28	reads	0	0	0	0	-
+546	28	reads	0	0	0	0	-
+547	28	reads	0	0	0	0	-
+548	28	reads	0	0	0	0	-
+549	28	reads	0	0	0	0	-
+550	28	reads	0	0	0	0	-
+551	27	reads	0	0	0	0	-
+552	26	reads	0	0	0	0	-
+553	24	reads	0	0	0	0	-
+555	33	RT erase	0	0	0	0	-
+557	16	RT #1 collecting	0	0	0	0	-
+559	16	RT #0 genesis pass	2	2	0	0	-
+561	16	RT #2 tx	1	6	0	0	-
+563	16	RT #3 tx	1	1	0	0	-
+565	16	RT #4 tx	1	3	0	0	-
+567	16	RT #5 tx	1	2	0	0	-
+569	16	RT #6 fact	1	0	0	0	-
+571	16	RT #7 tx	1	1	0	0	-
+573	16	RT #8 tx	1	1	0	0	-
+575	16	RT #9 tx	1	1	0	0	-
+577	16	RT #10 tx	1	1	0	0	-
+579	16	RT #11 tx	1	1	0	0	-
+582	16	RT #12 fact	1	0	0	0	-90194192399
+584	19	RT tick replenishment	0	0	0	0	1000000
+587	17	RT tx candidate	0	1	0	5	1000000
+590	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	1000000
+591	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	1000000
+592	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	1000000
+593	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	1000000
+594	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	1000000
+595	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	1000000
+596	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	1000000
+597	17	R6 Q x8 rep+cre+gra d=0 tw=0	0	0	0	0	1000000
+600	16	R7 #11 twin by 0	1	0	0	0	1000000
+603	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	1000000
+604	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	1000000
+605	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	1000000
+606	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	1000000
+607	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	1000000
+608	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	1000000
+609	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	1000000
+610	17	R7 Q x8 rep+cre+gra d=1 tw=1	0	0	0	0	1000000
+613	16	R8 #5 twin by 3	1	0	0	0	1000000
+616	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	1000000
+617	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	1000000
+618	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	1000000
+619	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	1000000
+620	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	1000000
+621	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	1000000
+622	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	1000000
+623	17	R8 Q x8 rep+cre+gra d=7 tw=2	0	0	0	0	1000000
+625	25	reads	0	0	0	0	-
+626	25	reads	0	0	0	0	-
+627	25	reads	0	0	0	0	-
+628	25	reads	0	0	0	0	-
+629	25	reads	0	0	0	0	-
+630	25	reads	0	0	0	0	-
+631	25	reads	0	0	0	0	-
+632	28	reads	0	0	0	0	-
+633	28	reads	0	0	0	0	-
+634	28	reads	0	0	0	0	-
+635	28	reads	0	0	0	0	-
+636	28	reads	0	0	0	0	-
+637	28	reads	0	0	0	0	-
+638	28	reads	0	0	0	0	-
+639	28	reads	0	0	0	0	-
+640	28	reads	0	0	0	0	-
+641	28	reads	0	0	0	0	-
+642	28	reads	0	0	0	0	-
+643	28	reads	0	0	0	0	-
+644	28	reads	0	0	0	0	-
+645	28	reads	0	0	0	0	-
+646	27	reads	0	0	0	0	-
+647	26	reads	0	0	0	0	-
+648	24	reads	0	0	0	0	-
+650	33	V erase	0	0	0	0	-
+652	16	V #1 collecting	0	0	0	0	-
+654	16	V #0 genesis pass	2	2	0	0	-
+656	16	V #2 tx	1	6	0	0	-
+658	16	V #3 tx	1	1	0	0	-
+660	16	V #4 tx	1	3	0	0	-
+663	16	V #5 tx	1	2	0	0	-30064650255
+665	19	V tick replenishment	0	0	0	0	1000000
+668	17	V tx candidate	0	1	0	0	1000000
+671	19	V tick replenishment @1000000	0	0	0	0	1140000
+674	19	V tick deviation	0	0	0	0	1140000
+677	16	V orphan #9	1	0	0	0	-2843268339952
+680	19	V tick recovery	0	0	0	0	1260006
+683	18	V support x2 of m=3	0	0	0	0	1260006
+684	18	V support x2 of m=3	0	0	0	0	1140010
+687	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+688	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+689	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+690	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+691	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+692	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+693	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+694	17	V Q x8 rep+rec+gra+evi	0	0	0	0	1140020
+697	19	V tick evidence	0	0	0	0	1260006
+699	25	reads	0	0	0	0	-
+700	25	reads	0	0	0	0	-
+701	25	reads	0	0	0	0	-
+702	25	reads	0	0	0	0	-
+703	25	reads	0	0	0	0	-
+704	25	reads	0	0	0	0	-
+705	25	reads	0	0	0	0	-
+706	28	reads	0	0	0	0	-
+707	28	reads	0	0	0	0	-
+708	28	reads	0	0	0	0	-
+709	28	reads	0	0	0	0	-
+710	28	reads	0	0	0	0	-
+711	28	reads	0	0	0	0	-
+712	28	reads	0	0	0	0	-
+713	28	reads	0	0	0	0	-
+714	28	reads	0	0	0	0	-
+715	27	reads	0	0	0	0	-
+716	26	reads	0	0	0	0	-
+717	24	reads	0	0	0	0	-
+720	33	G1 erase	0	0	0	0	-
+722	16	G1 #1 collecting	0	0	0	0	-
+724	16	G1 #0 genesis pass	2	2	0	0	-
+726	16	G1 #2 tx	1	6	0	0	-
+728	16	G1 #3 tx	1	1	0	0	-
+730	16	G1 #4 tx	1	3	0	0	-
+733	16	G1 #5 tx	1	2	0	0	-30064650255
+735	19	G1 tick replenishment	0	0	0	0	1000000
+738	17	G1 tx candidate	0	1	0	0	1000000
+741	16	G1 #6 deviation by 5	1	1	0	0	1000000
+744	19	G1 tick replenishment @1000000	0	0	0	0	1140000
+747	19	G1 tick support m=3	0	0	0	0	2000000
+749	19	G1 tick sibling_due idle	0	0	0	0	2000000
+751	25	reads	0	0	0	0	-
+752	25	reads	0	0	0	0	-
+753	25	reads	0	0	0	0	-
+754	25	reads	0	0	0	0	-
+755	25	reads	0	0	0	0	-
+756	25	reads	0	0	0	0	-
+757	25	reads	0	0	0	0	-
+758	28	reads	0	0	0	0	-
+759	28	reads	0	0	0	0	-
+760	28	reads	0	0	0	0	-
+761	28	reads	0	0	0	0	-
+762	28	reads	0	0	0	0	-
+763	28	reads	0	0	0	0	-
+764	28	reads	0	0	0	0	-
+765	28	reads	0	0	0	0	-
+766	27	reads	0	0	0	0	-
+767	26	reads	0	0	0	0	-
+768	24	reads	0	0	0	0	-
+771	33	G2 erase	0	0	0	0	-
+773	16	G2 #1 collecting	0	0	0	0	-
+775	16	G2 #0 genesis pass	2	2	0	0	-
+777	16	G2 #2 tx	1	6	0	0	-
+779	16	G2 #3 tx	1	1	0	0	-
+781	16	G2 #4 tx	1	3	0	0	-
+784	16	G2 #5 tx	1	2	0	0	-30064650255
+786	19	G2 tick replenishment	0	0	0	0	1000000
+789	17	G2 tx candidate	0	1	0	0	1000000
+792	16	G2 #6 deviation by 5	1	1	0	0	1000000
+795	19	G2 tick replenishment @1000000	0	0	0	0	1140000
+798	19	G2 tick support m=1	0	0	0	0	2000000
+800	19	G2 tick sibling_due idle	0	0	0	0	2000000
+802	25	reads	0	0	0	0	-
+803	25	reads	0	0	0	0	-
+804	25	reads	0	0	0	0	-
+805	25	reads	0	0	0	0	-
+806	25	reads	0	0	0	0	-
+807	25	reads	0	0	0	0	-
+808	25	reads	0	0	0	0	-
+809	28	reads	0	0	0	0	-
+810	28	reads	0	0	0	0	-
+811	28	reads	0	0	0	0	-
+812	28	reads	0	0	0	0	-
+813	28	reads	0	0	0	0	-
+814	28	reads	0	0	0	0	-
+815	28	reads	0	0	0	0	-
+816	28	reads	0	0	0	0	-
+817	27	reads	0	0	0	0	-
+818	26	reads	0	0	0	0	-
+819	24	reads	0	0	0	0	-
