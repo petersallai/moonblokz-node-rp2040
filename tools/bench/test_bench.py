@@ -51,6 +51,13 @@ class Console(unittest.TestCase):
     def test_a_right_log(self):
         self.assertTrue(bench.console_report(self.log())[1])
 
+    def test_the_times_of_lost_lines(self):
+        log = self.log() + '[INFO] bench: LINE lost us=9\n' * 8
+        report, good = bench.console_report(log)
+        self.assertTrue(good)
+        self.assertIn('full queue: median 9', report[0])
+        self.assertFalse(bench.console_report(log + '[INFO] bench: LINE lost us=9\n')[1])
+
     def test_an_early_notice_has_the_level_of_its_line_too(self):
         log = self.log(notice='[WARN] rp_usb_console: 53 lines lost')
         for level, right in [('INFO', True), ('WARN', False)]:

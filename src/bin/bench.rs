@@ -32,7 +32,7 @@
 //   `DIGEST <hex>`                          one digest over all of them
 //   `FAIL <idx> <what>`                     the run stops here
 //   `STACK core0 <bytes>`                   painted high-water mark
-//   `HEAD <n> …`, `LINE room|burst us=<t>`, `BURST end sent=<n>`, `LONG …`,
+//   `HEAD <n> …`, `LINE room|burst|lost us=<t>`, `BURST end sent=<n>`, `LONG …`,
 //   `AFTER long`                            the console's own checks (11.5)
 //   `BENCH done`, then `LEVEL <level>` lines for the script's commands
 
@@ -455,19 +455,25 @@ async fn console_lines() {
         line(format_args!("LINE room us={}", us)).await;
     }
     Timer::after_millis(500).await;
-    // Without a pause: the queue of ten lines is full most of the time.
+    // Without a pause. A head line takes about as long as the console needs to
+    // send one, so the queue of ten lines fills slowly.
     let mut times = [0u64; BURST as usize];
     for (no, us) in (100..).zip(&mut times) {
         *us = time_head_line(no);
     }
-    // Until one is lost, which takes about 10 µs, a fraction of any that gets
-    // into the queue: the next line that does, a warning, then has a notice
-    // before it. The bound only keeps a wrong guess from running for ever.
+    // Until eight are lost, which takes about 10 µs each, a fraction of any
+    // that gets into the queue. The last one is lost: the next line that gets
+    // through, a warning, then has a notice before it. The bound only keeps a
+    // wrong guess from running for ever.
+    let mut lost = [0u64; 8];
+    let mut found = 0;
     let mut sent = BURST;
-    while sent < 2 * BURST {
+    while sent < 20 * BURST && found < lost.len() {
         sent += 1;
-        if time_head_line(99 + sent) < 40 {
-            break;
+        let us = time_head_line(99 + sent);
+        if us < 40 {
+            lost[found] = us;
+            found += 1;
         }
     }
     Timer::after_millis(500).await;
@@ -475,6 +481,9 @@ async fn console_lines() {
     Timer::after_millis(500).await;
     for us in times {
         line(format_args!("LINE burst us={}", us)).await;
+    }
+    for us in &lost[..found] {
+        line(format_args!("LINE lost us={}", us)).await;
     }
     let long = [b'x'; 400];
     let long = core::str::from_utf8(&long).unwrap_or("");

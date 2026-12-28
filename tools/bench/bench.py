@@ -406,7 +406,9 @@ def console_report(text):
     first, end, long = at('HEAD 100 '), at('BURST end sent='), at(' LONG x')
     room = [int(t) for t in re.findall(r'LINE room us=(\d+)', text)]
     burst = [int(t) for t in re.findall(r'LINE burst us=(\d+)', text)]
-    if None in (first, end, long) or (len(room), len(burst)) != (8, 60):
+    # Absent in the logs of the first runs, whose cheaper line filled the queue at once.
+    gone = [int(t) for t in re.findall(r'LINE lost us=(\d+)', text)]
+    if None in (first, end, long) or (len(room), len(burst)) != (8, 60) or len(gone) not in (0, 8):
         return ['Console lines: FAILED, some are missing.', ''], False
     part = lines[first:end + 1]
     arrived = sum('HEAD ' in line for line in part)
@@ -420,7 +422,7 @@ def console_report(text):
                and all(f'[{level}]' in part[i + 1] for i, _, level in notices)),
               ('a long line is cut and ended',
                lines[long].endswith('x...') and lines[long + 1:long + 2] == ['[INFO] bench: AFTER long'])]
-    fast = sorted(burst)[:max(lost - 1, 1)]  # the last lost line is not among the times
+    fast = gone or sorted(burst)[:max(lost - 1, 1)]  # the last lost line is not among the times
     out = [f'Head line on the console, room in the queue: median {statistics.median(room)} µs '
            f'(max {max(room)}); full queue: median {statistics.median(fast)} µs, '
            f'{lost} of {sent} lines lost.', '']
