@@ -90,14 +90,17 @@ fn run(storage: &mut NodeStorage, say: fn(core::fmt::Arguments<'_>)) {
 
 #[cfg(not(target_os = "none"))]
 fn main() {
-    /// Formats every log record and throws it away.
+    use std::sync::atomic::{AtomicU32, Ordering};
+    /// Formats every log record, counts it and throws it away.
     struct Formats;
+    static LOGGED: AtomicU32 = AtomicU32::new(0);
     impl log::Log for Formats {
         fn enabled(&self, _: &log::Metadata<'_>) -> bool {
             true
         }
         fn log(&self, record: &log::Record<'_>) {
             std::hint::black_box(record.args().to_string());
+            LOGGED.fetch_add(1, Ordering::Relaxed);
         }
         fn flush(&self) {}
     }
@@ -110,6 +113,7 @@ fn main() {
         .expect("a thread")
         .join()
         .expect("the replay ends");
+    println!("LOGGED {}", LOGGED.load(Ordering::Relaxed));
 }
 
 /// The emulated board: its output and its end go through semihosting. The
@@ -153,6 +157,15 @@ mod board {
     #[panic_handler]
     fn panic(info: &core::panic::PanicInfo<'_>) -> ! {
         say(format_args!("FAIL {info}"));
+        loop {
+            host(EXIT, FAILED);
+        }
+    }
+
+    /// The default one would wait for ever.
+    #[cortex_m_rt::exception]
+    unsafe fn HardFault(frame: &cortex_m_rt::ExceptionFrame) -> ! {
+        say(format_args!("FAIL hard fault at {:#x}", frame.pc()));
         loop {
             host(EXIT, FAILED);
         }

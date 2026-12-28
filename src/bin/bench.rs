@@ -16,6 +16,9 @@
 // `virtual_now`, every later record runs at anchor + the latest offset) and
 // IDENTITY between sessions (the next ERASE takes it). Output lines (each
 // under the console's 384 B):
+//   `RESET <cause>, <trace>`                why the bench starts, as the chip says,
+//                                           and what the last run left in the memory:
+//                                           its last record, the place of a panic
 //   `BENCH start records=<n>`
 //   `SEED <i> us=<t>`                       node-seed derivation repetitions
 //   `SIGN <i> us=<t>`                       one signature by the first identity
@@ -85,9 +88,123 @@ fn storage_flash_offset() -> usize {
     core::ptr::addr_of!(__storage_flash_offset) as usize
 }
 
+/// What the last run left behind (Story 11.5 review): the startup code does not
+/// clear `.uninit`, and the memory outlives a reset, but not a loss of power.
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct Trace {
+    /// [`Trace::WRITTEN`] once a run has begun.
+    written: u32,
+    /// The last record that was started.
+    record: u32,
+    /// The place of a panic: the line, and the end of the file's name. After a
+    /// hard fault, the address of the instruction.
+    line: u32,
+    file: [u8; 40],
+}
+
+#[unsafe(link_section = ".uninit.TRACE")]
+static mut TRACE: MaybeUninit<Trace> = MaybeUninit::uninit();
+
+impl Trace {
+    const WRITTEN: u32 = 0x7ACE_0115;
+
+    /// Record `record` begins. Out of line, like the report: the bench task's
+    /// frame lies under every measured call.
+    #[inline(never)]
+    fn start(record: u32) {
+        let new = Trace {
+            written: Self::WRITTEN,
+            record,
+            line: 0,
+            file: [0; 40],
+        };
+        new.write();
+    }
+
+    fn read() -> Trace {
+        // SAFETY: every bit pattern is a `Trace`; volatile, since the last run
+        // wrote it.
+        unsafe { core::ptr::addr_of!(TRACE).cast::<Trace>().read_volatile() }
+    }
+
+    fn write(self) {
+        // SAFETY: Core 0 alone writes while it runs; a panic or a fault, on
+        // either core, writes last and resets the chip.
+        unsafe {
+            core::ptr::addr_of_mut!(TRACE)
+                .cast::<Trace>()
+                .write_volatile(self);
+        }
+    }
+
+    /// Keeps the place and resets the chip.
+    fn end(file: &str, line: u32) -> ! {
+        let mut trace = Self::read();
+        let name = file.as_bytes();
+        let name = &name[name.len().saturating_sub(trace.file.len())..];
+        for (to, from) in trace.file.iter_mut().zip(name) {
+            *to = *from;
+        }
+        trace.line = line;
+        trace.write();
+        rp2040_hal::reset()
+    }
+}
+
+/// What caused the last reset, from the chip's own registers.
+fn last_reset() -> &'static str {
+    let reason = embassy_rp::pac::WATCHDOG.reason().read();
+    let chip = embassy_rp::pac::VREG_AND_CHIP_RESET.chip_reset().read();
+    if reason.force() {
+        "by the firmware"
+    } else if reason.timer() {
+        "by the watchdog"
+    } else if chip.had_run() {
+        "by the RUN pin"
+    } else if chip.had_psm_restart() {
+        "by a debugger"
+    } else if chip.had_por() {
+        "by a loss of power"
+    } else {
+        "unknown"
+    }
+}
+
+/// The `RESET` line.
+#[inline(never)]
+fn say_why_it_starts() {
+    let last = Trace::read();
+    let why = last_reset();
+    if last.written != Trace::WRITTEN {
+        log::info!("RESET {}, no trace", why);
+    } else if last.file[0] == 0 {
+        log::info!("RESET {}, no panic, record {}", why, last.record);
+    } else {
+        let end = last.file.iter().position(|byte| *byte == 0);
+        let file = &last.file[..end.unwrap_or(last.file.len())];
+        let file = core::str::from_utf8(file).unwrap_or("?");
+        log::info!(
+            "RESET {}, panic at {}:{}, record {}",
+            why,
+            file,
+            last.line,
+            last.record
+        );
+    }
+}
+
 #[panic_handler]
-fn panic(_info: &PanicInfo) -> ! {
-    rp2040_hal::reset()
+fn panic(info: &PanicInfo) -> ! {
+    match info.location() {
+        Some(at) => Trace::end(at.file(), at.line()),
+        None => Trace::end("panic", 0),
+    }
+}
+
+#[cortex_m_rt::exception]
+unsafe fn HardFault(frame: &cortex_m_rt::ExceptionFrame) -> ! {
+    Trace::end("hard fault", frame.pc())
 }
 
 /// The clock the replay times its calls with.
@@ -127,6 +244,9 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
         }
         count
     };
+    say_why_it_starts();
+    Timer::after_millis(LINE_PACE_MS).await;
+    Trace::start(0);
     line(format_args!("BENCH start records={}", records)).await;
 
     let first = record_at(INPUTS, 0).and_then(|(r, next)| Some((identity_of(&r)?, next)));
@@ -246,6 +366,7 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
                     line(format_args!("C {} {}", idx, clock.offset)).await;
                 }
                 kind => {
+                    Trace::start(idx);
                     let answer = match call(bc, &record, clock.now(idx), &mut given) {
                         Ok(answer) => answer,
                         Err(what) => fail(idx, what).await,
@@ -290,26 +411,27 @@ async fn bench_task(flash: Peri<'static, FLASH>) {
     }
 }
 
+/// A block's name in a log record, as the blockchain writes it: every byte of
+/// the hash is a `write!` of its own, which takes most of the line's time.
+struct Name(u32, [u8; 32]);
+
+impl core::fmt::Display for Name {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        write!(f, "{}:", self.0)?;
+        self.1.iter().try_for_each(|byte| write!(f, "{byte:02x}"))
+    }
+}
+
 /// One line with the fields of the blockchain's `head` record; the time it
 /// took.
 #[inline(never)]
 fn time_head_line(no: u32) -> u64 {
-    let hash = core::hint::black_box([0xA5u8; 32]);
-    let hash = hash.map(u64::from);
-    let words: [u64; 4] = core::array::from_fn(|k| {
-        hash[8 * k..8 * k + 8]
-            .iter()
-            .fold(0, |word, byte| word << 8 | byte)
-    });
+    let name = Name(no + 100_000, core::hint::black_box([0xA5; 32]));
     let t0 = Instant::now();
     log::info!(
-        "HEAD {} head block={}:{:016x}{:016x}{:016x}{:016x} creator={} kind={} txs={} votes={} spent={} added={} value={} tail={}",
+        "HEAD {} head block={} creator={} kind={} txs={} votes={} spent={} added={} value={} tail={}",
         no,
-        no + 100_000,
-        words[0],
-        words[1],
-        words[2],
-        words[3],
+        name,
         no,
         1,
         13,
@@ -338,10 +460,11 @@ async fn console_lines() {
     for (no, us) in (100..).zip(&mut times) {
         *us = time_head_line(no);
     }
-    // Until one is lost, which takes about 10 µs instead of 90: the next line
-    // that gets through, a warning, then has a notice before it.
+    // Until one is lost, which takes about 10 µs, a fraction of any that gets
+    // into the queue: the next line that does, a warning, then has a notice
+    // before it. The bound only keeps a wrong guess from running for ever.
     let mut sent = BURST;
-    loop {
+    while sent < 2 * BURST {
         sent += 1;
         if time_head_line(99 + sent) < 40 {
             break;

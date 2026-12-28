@@ -14,8 +14,10 @@ use core::fmt::{self, Write};
 use core::mem::MaybeUninit;
 
 use moonblokz_blockchain::{
-    Blockchain, InitOutcome, NextCall, ReceiveBlockOutcome, ReceiveSupportOutcome,
-    ReceiveTransactionOutcome, RejectReason, StoredBlock, SupportView, TickOutcome,
+    Blockchain, HeldReason, InitOutcome, LocalRejectReason, LocalTransactionOutcome, NextCall,
+    ReceiveBlockOutcome, ReceiveSupportOutcome, ReceiveTransactionOutcome, RejectReason,
+    ReplenishmentRequestOutcome, StoredBlock, SupportView, TickOutcome, TransactionState,
+    TxStateQueryError,
 };
 use moonblokz_chain_types::{BlockView, MAX_BLOCK_SIZE, TransactionView, calculate_hash};
 use moonblokz_configuration::{ChainConfiguration, NoopConfigChangeSink};
@@ -147,8 +149,9 @@ impl Clock {
     }
 }
 
-/// A hash over text, each 64 bytes chained to the hash so far. It is the
-/// digest of an answer: its `Debug` text (DEC-661), so a new variant or field
+/// A hash over text, chained piece by piece as the text is written, so it also
+/// depends on the pieces: both sides of a comparison need the same compiler.
+/// It is the digest of an answer: its `Debug` text (DEC-661), so a new variant or field
 /// joins by itself.
 pub struct Digest([u8; 32]);
 
@@ -203,7 +206,7 @@ fn block_hash(view: BlockView<'_>) -> [u8; 32] {
 
 /// What one record gave.
 pub struct Answer {
-    /// The outcome code, 0 for a call that has none.
+    /// The outcome code.
     pub code: u8,
     pub us: u64,
     pub digest: u32,
@@ -396,8 +399,40 @@ fn tick_code(outcome: &TickOutcome) -> u8 {
     }
 }
 
-/// Story 11.5: the calls that have no code of their own. The time of a read
-/// includes its digest, that of a call that changes the node does not.
+fn local_code(outcome: &LocalTransactionOutcome) -> u8 {
+    use LocalRejectReason as R;
+    match outcome {
+        LocalTransactionOutcome::Created => 1,
+        LocalTransactionOutcome::Held(HeldReason::Waiting) => 2,
+        LocalTransactionOutcome::Held(HeldReason::NotChecked) => 3,
+        LocalTransactionOutcome::Rejected(R::NotReady) => 4,
+        LocalTransactionOutcome::Rejected(R::AlreadyConfirmed) => 5,
+        LocalTransactionOutcome::Rejected(R::DuplicateInMempool) => 6,
+        LocalTransactionOutcome::Rejected(R::OutputUnavailable) => 7,
+        LocalTransactionOutcome::Rejected(R::Invalid) => 8,
+        LocalTransactionOutcome::Rejected(R::MempoolFull) => 9,
+    }
+}
+
+fn request_code(outcome: &ReplenishmentRequestOutcome) -> u8 {
+    match outcome {
+        ReplenishmentRequestOutcome::NotReady => 1,
+        ReplenishmentRequestOutcome::Nothing => 2,
+        ReplenishmentRequestOutcome::SendTransaction(_) => 3,
+    }
+}
+
+fn state_code(state: &Result<TransactionState, TxStateQueryError>) -> u8 {
+    match state {
+        Err(_) => 1,
+        Ok(TransactionState::Unknown) => 2,
+        Ok(TransactionState::InMempool) => 3,
+        Ok(TransactionState::Confirmed { .. }) => 4,
+    }
+}
+
+/// The calls of Story 11.5. A read has the code 1 if it succeeds and 2 if not.
+/// Every time is taken before the digest is made.
 #[inline(never)]
 fn time_other(
     bc: &mut Chain<'_>,
@@ -408,29 +443,33 @@ fn time_other(
     const SHORT: &str = "payload size";
     let bytes = record.payload;
     let number = || bytes.try_into().map(u32::from_le_bytes).map_err(|_| SHORT);
+    let transaction = || TransactionView::from_bytes(bytes).ok_or("transaction does not parse");
     let mut buf = [0u8; MAX_BLOCK_SIZE];
+    let read = |ok: bool| if ok { 1 } else { 2 };
     let t0 = micros();
-    let digest = match record.kind {
+    let passed = || micros() - t0;
+    Ok(match record.kind {
         KIND_GENESIS => {
             let (currency, config) = bytes.split_first_chunk().ok_or(SHORT)?;
             let founded = bc.process_genesis(u64::from_le_bytes(*currency), config);
-            let us = micros() - t0;
+            let us = passed();
             let blocks = founded.map_err(|_| "genesis refused")?;
             let hashes = (
                 block_hash(blocks.block_zero.view()),
                 block_hash(blocks.block_one.view()),
             );
-            return Ok(Answer::new(us, 0, format_args!("{hashes:?}"), None));
+            Answer::new(us, 1, format_args!("{hashes:?}"), None)
         }
         KIND_LOCAL_TX => {
-            let view = TransactionView::from_bytes(bytes).ok_or("transaction does not parse")?;
-            let (outcome, next) = bc.submit_local_transaction(view, now);
-            let us = micros() - t0;
-            return Ok(Answer::new(us, 0, format_args!("{outcome:?}"), Some(next)));
+            let (outcome, next) = bc.submit_local_transaction(transaction()?, now);
+            let (us, code) = (passed(), local_code(&outcome));
+            Answer::new(us, code, format_args!("{outcome:?}"), Some(next))
         }
         KIND_REQUEST => {
             let mut held = [0u32; MEMPOOL_MAX_ENTRIES];
-            let (words, _) = bytes.as_chunks();
+            let (words, []) = bytes.as_chunks() else {
+                return Err(SHORT);
+            };
             let (requester, words) = words.split_first().ok_or(SHORT)?;
             let held = held.get_mut(..words.len()).ok_or(SHORT)?;
             for (held, word) in held.iter_mut().zip(words) {
@@ -438,48 +477,57 @@ fn time_other(
             }
             let (outcome, next) =
                 bc.receive_replenishment_request(u32::from_le_bytes(*requester), held, now);
-            let us = micros() - t0;
-            return Ok(Answer::new(us, 0, format_args!("{outcome:?}"), Some(next)));
+            let (us, code) = (passed(), request_code(&outcome));
+            Answer::new(us, code, format_args!("{outcome:?}"), Some(next))
         }
         KIND_STORED => {
             let stored = given.as_ref().ok_or("no block to be sent")?;
-            let read = bc.stored_block(stored, &mut buf).map(block_hash);
-            digest_of(format_args!("{read:?}"), None)
+            let block = bc.stored_block(stored, &mut buf);
+            let us = passed();
+            let block = block.map(block_hash);
+            Answer::new(us, read(block.is_some()), format_args!("{block:?}"), None)
         }
         KIND_STATE => {
-            let view = TransactionView::from_bytes(bytes).ok_or("transaction does not parse")?;
-            let state = bc.query_transaction_state(&view);
-            digest_of(format_args!("{state:?}"), None)
+            let state = bc.query_transaction_state(&transaction()?);
+            let us = passed();
+            Answer::new(us, state_code(&state), format_args!("{state:?}"), None)
         }
         KIND_BALANCE => {
             let balance = bc.query_balance(number()?);
-            digest_of(format_args!("{balance:?}"), None)
+            let us = passed();
+            Answer::new(us, read(balance.is_ok()), format_args!("{balance:?}"), None)
         }
         KIND_UTXOS => {
+            let address = bytes.try_into().map_err(|_| SHORT)?;
+            // Once for the time, once for the digest.
+            let _ = bc.query_address_utxos(address, |utxo| {
+                core::hint::black_box(utxo);
+            });
+            let us = passed();
             let mut all = Digest::new();
-            let read = bc.query_address_utxos(bytes.try_into().map_err(|_| SHORT)?, |utxo| {
+            let end = bc.query_address_utxos(address, |utxo| {
                 // Writing into a hash cannot fail.
                 let _ = write!(all, "{utxo:?}");
             });
-            digest_of(format_args!("{read:?} {:08x}", all.short()), None)
+            let all = all.short();
+            Answer::new(
+                us,
+                read(end.is_ok()),
+                format_args!("{end:?} {all:08x}"),
+                None,
+            )
         }
-        KIND_BY_HASH => {
-            let hash = bytes.try_into().map_err(|_| SHORT)?;
-            let read = bc.query_block_by_hash(hash, &mut buf).map(block_hash);
-            digest_of(format_args!("{read:?}"), None)
-        }
-        KIND_BY_SEQUENCE => {
-            let read = bc.query_block_by_sequence(number()?, &mut buf);
-            let read = read.map(block_hash);
-            digest_of(format_args!("{read:?}"), None)
+        KIND_BY_HASH | KIND_BY_SEQUENCE => {
+            let block = if record.kind == KIND_BY_HASH {
+                bc.query_block_by_hash(bytes.try_into().map_err(|_| SHORT)?, &mut buf)
+            } else {
+                bc.query_block_by_sequence(number()?, &mut buf)
+            };
+            let us = passed();
+            let block = block.map(block_hash);
+            Answer::new(us, read(block.is_ok()), format_args!("{block:?}"), None)
         }
         _ => return Err("unknown record kind"),
-    };
-    Ok(Answer {
-        code: 0,
-        us: micros() - t0,
-        digest,
-        next: None,
     })
 }
 
