@@ -379,7 +379,7 @@ def table(before, after):
 # Story 12.3 (DEC-418): the bench ELF's blockchain entry points, for the node
 # peaks as the board links them (the probe's paths can differ, e.g. on
 # `receive_block`'s continuation path).
-# The bench's out-of-line wrapper of each entry point (`src/bin/bench.rs`).
+# The bench's out-of-line wrapper of each entry point (`src/replay.rs`).
 BENCH_ENTRIES = {"receive_block": "time_block", "receive_transaction": "time_transaction",
                  "receive_support": "time_support", "initialize_from_storage": "time_restart",
                  "on_tick": "time_tick"}  # Story 12.5
@@ -409,7 +409,7 @@ def measure_bench(scratch, scheme, inputs):
     # `deepest_task_poll`: the deepest `TaskStorage::poll` of the ELF, Core 1's
     # console tasks included — the bench task's is the deepest in practice.
     targets = [("deepest_task_poll", polls)] + [
-        (entry, [n for n in names if n.startswith("_ZN5bench%d%s17h" % (len(f), f))])
+        (entry, [n for n in names if n.startswith("_ZN5bench6replay%d%s17h" % (len(f), f))])
         for entry, f in BENCH_ENTRIES.items()]
     for label, roots in targets:
         if not roots:

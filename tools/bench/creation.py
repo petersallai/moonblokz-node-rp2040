@@ -27,7 +27,7 @@ ARMING = [
     '(R0); creation at trigger (b) and grace arm on the same first candidate (R2). Twin-scan '
     'candidates are held deviation siblings with no fact block due (R4, R5).', '']
 
-R_LINE = re.compile(r'(?:^|\s)R (\d+) (\d+) (\d+) (\d+) us=(\d+)(?: next=(\S+))?\s*$')
+R_LINE = re.compile(r'(?:^|\s)R (\d+) (\d+) (\d+) (\d+) us=(\d+)(?: next=(\S+))?(?: d=[0-9a-f]{8})?\s*$')
 M_LINE = re.compile(r'(?:^|\s)M (\d+) (.*?)\s*$')
 SIGN_LINE = re.compile(r'(?:^|\s)SIGN \d+ us=(\d+)\s*$')
 

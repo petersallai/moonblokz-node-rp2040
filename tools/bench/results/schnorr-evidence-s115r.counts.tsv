@@ -1,0 +1,73 @@
+idx	kind	label	block_sigs	tx_sigs	aggregates	scan_reads
+2	33	E3 erase	0	0	0	0
+4	16	E3 #1 collecting	0	0	0	0
+6	16	E3 #0 genesis pass	2	2	0	0
+8	16	E3 #2 tx	1	6	0	0
+10	16	E3 #3 tx	1	1	0	0
+12	16	E3 #4 tx	1	3	0	0
+14	16	E3 #5 tx	1	2	0	0
+16	16	E3 #6 tx	1	2	0	0
+18	16	E3 #7 tx	1	4	0	0
+20	16	E3 #8 balance	1	0	0	0
+22	16	E3 #9 config	1	0	0	0
+24	16	E3 #10 tx	1	1	0	0
+26	16	E3 #11 tx	1	1	0	0
+28	16	E3 #12 tx	1	2	0	0
+30	16	E3 #13 deviation	1	1	0	0
+32	16	E3 #14 evidence signers=3	1	0	1	0
+34	25	reads	0	0	0	0
+35	25	reads	0	0	0	0
+36	25	reads	0	0	0	0
+37	25	reads	0	0	0	0
+38	25	reads	0	0	0	0
+39	25	reads	0	0	0	0
+40	25	reads	0	0	0	0
+41	28	reads	0	0	0	0
+42	28	reads	0	0	0	0
+43	28	reads	0	0	0	0
+44	28	reads	0	0	0	0
+45	28	reads	0	0	0	0
+46	28	reads	0	0	0	0
+47	28	reads	0	0	0	0
+48	28	reads	0	0	0	0
+49	28	reads	0	0	0	0
+50	27	reads	0	0	0	0
+51	26	reads	0	0	0	0
+52	24	reads	0	0	0	0
+54	33	E4 erase	0	0	0	0
+56	16	E4 #1 collecting	0	0	0	0
+58	16	E4 #0 genesis pass	2	2	0	0
+60	16	E4 #2 tx	1	6	0	0
+62	16	E4 #3 tx	1	1	0	0
+64	16	E4 #4 tx	1	2	0	0
+66	16	E4 #5 tx	1	1	0	0
+68	16	E4 #6 tx	1	1	0	0
+70	16	E4 #7 tx	1	1	0	0
+72	16	E4 #8 balance	1	0	0	0
+74	16	E4 #9 config	1	0	0	0
+76	16	E4 #10 tx	1	1	0	0
+78	16	E4 #11 tx	1	1	0	0
+80	16	E4 #12 tx	1	1	0	0
+82	16	E4 #13 deviation	1	1	0	0
+84	16	E4 #14 evidence signers=4	1	0	1	0
+86	25	reads	0	0	0	0
+87	25	reads	0	0	0	0
+88	25	reads	0	0	0	0
+89	25	reads	0	0	0	0
+90	25	reads	0	0	0	0
+91	25	reads	0	0	0	0
+92	25	reads	0	0	0	0
+93	25	reads	0	0	0	0
+94	25	reads	0	0	0	0
+95	28	reads	0	0	0	0
+96	28	reads	0	0	0	0
+97	28	reads	0	0	0	0
+98	28	reads	0	0	0	0
+99	28	reads	0	0	0	0
+100	28	reads	0	0	0	0
+101	28	reads	0	0	0	0
+102	28	reads	0	0	0	0
+103	28	reads	0	0	0	0
+104	27	reads	0	0	0	0
+105	26	reads	0	0	0	0
+106	24	reads	0	0	0	0

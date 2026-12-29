@@ -1,0 +1,637 @@
+R 2 33 1 1 us=0 d=972c8613
+R 4 16 2 2 us=0 d=2d44f777
+R 6 16 2 2 us=0 d=1ca07de0
+R 8 16 2 2 us=0 d=1ca07de0
+R 10 16 2 2 us=0 d=1ca07de0
+R 12 16 2 2 us=0 d=1ca07de0
+R 15 16 2 2 us=0 next=-30064650255 d=1ca07de0
+R 17 19 6 6 us=0 next=1000000 d=234a274e
+R 20 17 2 2 us=0 next=900000 d=370a56a8
+R 21 17 2 2 us=0 next=900000 d=370a56a8
+R 22 17 2 2 us=0 next=900000 d=370a56a8
+R 23 17 2 2 us=0 next=900000 d=370a56a8
+R 24 17 2 2 us=0 next=900000 d=370a56a8
+R 25 17 2 2 us=0 next=900000 d=370a56a8
+R 26 17 2 2 us=0 next=900000 d=370a56a8
+R 27 17 2 2 us=0 next=900000 d=370a56a8
+R 28 17 2 2 us=0 next=900000 d=370a56a8
+R 29 17 2 2 us=0 next=900000 d=370a56a8
+R 30 17 2 2 us=0 next=900000 d=370a56a8
+R 31 17 2 2 us=0 next=900000 d=370a56a8
+R 32 17 2 2 us=0 next=900000 d=370a56a8
+R 33 17 2 2 us=0 next=900000 d=370a56a8
+R 34 17 2 2 us=0 next=900000 d=370a56a8
+R 35 17 2 2 us=0 next=10 d=c0ea07b5
+R 36 17 2 2 us=0 next=10 d=c0ea07b5
+R 37 17 2 2 us=0 next=10 d=c0ea07b5
+R 38 17 2 2 us=0 next=10 d=c0ea07b5
+R 39 17 2 2 us=0 next=10 d=c0ea07b5
+R 40 17 2 2 us=0 next=10 d=c0ea07b5
+R 41 17 2 2 us=0 next=10 d=c0ea07b5
+R 42 17 2 2 us=0 next=10 d=c0ea07b5
+R 43 17 2 2 us=0 next=10 d=c0ea07b5
+R 44 17 2 2 us=0 next=10 d=c0ea07b5
+R 45 17 2 2 us=0 next=10 d=c0ea07b5
+R 46 17 2 2 us=0 next=10 d=c0ea07b5
+R 47 17 2 2 us=0 next=10 d=c0ea07b5
+R 48 17 2 2 us=0 next=10 d=c0ea07b5
+R 49 17 2 2 us=0 next=10 d=c0ea07b5
+R 50 17 2 2 us=0 next=10 d=c0ea07b5
+R 51 17 2 2 us=0 next=10 d=c0ea07b5
+R 52 17 2 2 us=0 next=10 d=c0ea07b5
+R 53 17 2 2 us=0 next=10 d=c0ea07b5
+R 54 17 2 2 us=0 next=10 d=c0ea07b5
+R 55 17 2 2 us=0 next=10 d=c0ea07b5
+R 56 17 2 2 us=0 next=10 d=c0ea07b5
+R 57 17 2 2 us=0 next=10 d=c0ea07b5
+R 58 17 2 2 us=0 next=10 d=c0ea07b5
+R 59 17 2 2 us=0 next=10 d=c0ea07b5
+R 60 17 2 2 us=0 next=10 d=c0ea07b5
+R 61 17 2 2 us=0 next=10 d=c0ea07b5
+R 62 17 2 2 us=0 next=10 d=c0ea07b5
+R 63 17 2 2 us=0 next=10 d=c0ea07b5
+R 64 17 2 2 us=0 next=10 d=c0ea07b5
+R 65 17 2 2 us=0 next=10 d=c0ea07b5
+R 66 17 2 2 us=0 next=10 d=c0ea07b5
+R 67 17 2 2 us=0 next=10 d=c0ea07b5
+R 68 17 2 2 us=0 next=10 d=c0ea07b5
+R 69 17 2 2 us=0 next=10 d=c0ea07b5
+R 70 17 2 2 us=0 next=10 d=c0ea07b5
+R 71 17 2 2 us=0 next=10 d=c0ea07b5
+R 72 17 2 2 us=0 next=10 d=c0ea07b5
+R 73 17 2 2 us=0 next=10 d=c0ea07b5
+R 74 17 2 2 us=0 next=10 d=c0ea07b5
+R 75 17 2 2 us=0 next=10 d=c0ea07b5
+R 76 17 2 2 us=0 next=10 d=c0ea07b5
+R 77 17 2 2 us=0 next=10 d=c0ea07b5
+R 78 17 2 2 us=0 next=10 d=c0ea07b5
+R 79 17 2 2 us=0 next=10 d=c0ea07b5
+R 80 17 2 2 us=0 next=10 d=c0ea07b5
+R 81 17 2 2 us=0 next=10 d=c0ea07b5
+R 82 17 2 2 us=0 next=10 d=c0ea07b5
+R 83 17 2 2 us=0 next=10 d=c0ea07b5
+R 84 17 2 2 us=0 next=10 d=c0ea07b5
+R 85 17 2 2 us=0 next=10 d=c0ea07b5
+R 86 17 2 2 us=0 next=10 d=c0ea07b5
+R 87 17 2 2 us=0 next=10 d=c0ea07b5
+R 88 17 2 2 us=0 next=10 d=c0ea07b5
+R 89 17 2 2 us=0 next=10 d=c0ea07b5
+R 90 17 2 2 us=0 next=10 d=c0ea07b5
+R 91 17 2 2 us=0 next=10 d=c0ea07b5
+R 92 17 2 2 us=0 next=10 d=c0ea07b5
+R 93 17 2 2 us=0 next=10 d=c0ea07b5
+R 94 17 2 2 us=0 next=10 d=c0ea07b5
+R 95 17 2 2 us=0 next=10 d=c0ea07b5
+R 96 17 2 2 us=0 next=10 d=c0ea07b5
+R 97 17 2 2 us=0 next=10 d=c0ea07b5
+R 98 17 2 2 us=0 next=10 d=c0ea07b5
+R 99 17 2 2 us=0 next=10 d=c0ea07b5
+R 100 17 2 2 us=0 next=10 d=c0ea07b5
+R 101 17 2 2 us=0 next=10 d=c0ea07b5
+R 102 17 2 2 us=0 next=10 d=c0ea07b5
+R 103 17 2 2 us=0 next=10 d=c0ea07b5
+R 104 17 2 2 us=0 next=10 d=c0ea07b5
+R 105 17 2 2 us=0 next=10 d=c0ea07b5
+R 106 17 2 2 us=0 next=10 d=c0ea07b5
+R 107 17 2 2 us=0 next=10 d=c0ea07b5
+R 108 17 2 2 us=0 next=10 d=c0ea07b5
+R 109 17 2 2 us=0 next=10 d=c0ea07b5
+R 110 17 2 2 us=0 next=10 d=c0ea07b5
+R 111 17 2 2 us=0 next=10 d=c0ea07b5
+R 112 17 2 2 us=0 next=10 d=c0ea07b5
+R 113 17 2 2 us=0 next=10 d=c0ea07b5
+R 114 17 2 2 us=0 next=10 d=c0ea07b5
+R 115 17 2 2 us=0 next=10 d=c0ea07b5
+R 116 17 2 2 us=0 next=10 d=c0ea07b5
+R 117 17 2 2 us=0 next=10 d=c0ea07b5
+R 118 17 2 2 us=0 next=10 d=c0ea07b5
+R 119 17 2 2 us=0 next=10 d=c0ea07b5
+R 120 17 2 2 us=0 next=10 d=c0ea07b5
+R 121 17 2 2 us=0 next=10 d=c0ea07b5
+R 122 17 2 2 us=0 next=10 d=c0ea07b5
+R 123 17 2 2 us=0 next=10 d=c0ea07b5
+R 124 17 2 2 us=0 next=10 d=c0ea07b5
+R 125 17 2 2 us=0 next=10 d=c0ea07b5
+R 126 17 2 2 us=0 next=10 d=c0ea07b5
+R 127 17 2 2 us=0 next=10 d=c0ea07b5
+R 128 17 2 2 us=0 next=10 d=c0ea07b5
+R 129 17 2 2 us=0 next=10 d=c0ea07b5
+R 130 17 2 2 us=0 next=10 d=c0ea07b5
+R 131 17 2 2 us=0 next=10 d=c0ea07b5
+R 132 17 2 2 us=0 next=10 d=c0ea07b5
+R 133 17 2 2 us=0 next=10 d=c0ea07b5
+R 134 17 2 2 us=0 next=10 d=c0ea07b5
+R 135 17 2 2 us=0 next=10 d=c0ea07b5
+R 136 17 2 2 us=0 next=10 d=c0ea07b5
+R 137 17 2 2 us=0 next=10 d=c0ea07b5
+R 138 17 2 2 us=0 next=10 d=c0ea07b5
+R 139 17 2 2 us=0 next=10 d=c0ea07b5
+R 140 17 2 2 us=0 next=10 d=c0ea07b5
+R 141 17 2 2 us=0 next=10 d=c0ea07b5
+R 142 17 2 2 us=0 next=10 d=c0ea07b5
+R 143 17 2 2 us=0 next=10 d=c0ea07b5
+R 144 17 2 2 us=0 next=10 d=c0ea07b5
+R 145 17 2 2 us=0 next=10 d=c0ea07b5
+R 146 17 2 2 us=0 next=10 d=c0ea07b5
+R 147 17 2 2 us=0 next=10 d=c0ea07b5
+R 150 19 3 3 us=0 next=240020 d=9dfffeda
+R 152 25 1 1 us=0 d=39d7da41
+R 153 25 1 1 us=0 d=afe7b441
+R 154 25 1 1 us=0 d=82666c2e
+R 155 25 1 1 us=0 d=59e88d9d
+R 156 25 1 1 us=0 d=6e50450f
+R 157 25 1 1 us=0 d=1157e70e
+R 158 25 2 2 us=0 d=01faa0ea
+R 159 28 1 1 us=0 d=560d9694
+R 160 28 1 1 us=0 d=1c211f81
+R 161 28 1 1 us=0 d=ac89e1c6
+R 162 28 1 1 us=0 d=354b1102
+R 163 28 1 1 us=0 d=128b9cd5
+R 164 28 1 1 us=0 d=2c47aaa4
+R 165 28 1 1 us=0 d=db21e895
+R 166 28 2 2 us=0 d=b8840bb1
+R 167 27 1 1 us=0 d=db21e895
+R 168 26 1 1 us=0 d=2cf37424
+R 169 24 3 3 us=0 d=e12ab5be
+R 171 33 1 1 us=0 d=972c8613
+R 173 16 2 2 us=0 d=2d44f777
+R 175 16 2 2 us=0 d=4fb8c31f
+R 177 16 2 2 us=0 d=4fb8c31f
+R 179 16 2 2 us=0 d=4fb8c31f
+R 181 16 2 2 us=0 d=4fb8c31f
+R 184 16 2 2 us=0 next=-30064650255 d=4fb8c31f
+R 186 19 6 6 us=0 next=1000000 d=95e9d781
+R 189 17 2 2 us=0 next=900000 d=b9483b46
+R 190 17 2 2 us=0 next=900000 d=b9483b46
+R 191 17 2 2 us=0 next=900000 d=b9483b46
+R 192 17 2 2 us=0 next=900000 d=b9483b46
+R 193 17 2 2 us=0 next=900000 d=b9483b46
+R 194 17 2 2 us=0 next=900000 d=b9483b46
+R 195 17 2 2 us=0 next=900000 d=b9483b46
+R 196 17 2 2 us=0 next=900000 d=b9483b46
+R 197 17 2 2 us=0 next=900000 d=b9483b46
+R 198 17 2 2 us=0 next=900000 d=b9483b46
+R 199 17 2 2 us=0 next=900000 d=b9483b46
+R 200 17 2 2 us=0 next=900000 d=b9483b46
+R 201 17 2 2 us=0 next=900000 d=b9483b46
+R 202 17 2 2 us=0 next=900000 d=b9483b46
+R 203 17 2 2 us=0 next=900000 d=b9483b46
+R 204 17 2 2 us=0 next=900000 d=b9483b46
+R 205 17 2 2 us=0 next=900000 d=b9483b46
+R 206 17 2 2 us=0 next=900000 d=b9483b46
+R 207 17 2 2 us=0 next=900000 d=b9483b46
+R 208 17 2 2 us=0 next=10 d=5a0a16fd
+R 209 17 2 2 us=0 next=10 d=5a0a16fd
+R 210 17 2 2 us=0 next=10 d=5a0a16fd
+R 211 17 2 2 us=0 next=10 d=5a0a16fd
+R 212 17 2 2 us=0 next=10 d=5a0a16fd
+R 213 17 2 2 us=0 next=10 d=5a0a16fd
+R 214 17 2 2 us=0 next=10 d=5a0a16fd
+R 215 17 2 2 us=0 next=10 d=5a0a16fd
+R 216 17 2 2 us=0 next=10 d=5a0a16fd
+R 217 17 2 2 us=0 next=10 d=5a0a16fd
+R 218 17 2 2 us=0 next=10 d=5a0a16fd
+R 219 17 2 2 us=0 next=10 d=5a0a16fd
+R 220 17 2 2 us=0 next=10 d=5a0a16fd
+R 221 17 2 2 us=0 next=10 d=5a0a16fd
+R 222 17 2 2 us=0 next=10 d=5a0a16fd
+R 223 17 2 2 us=0 next=10 d=5a0a16fd
+R 224 17 2 2 us=0 next=10 d=5a0a16fd
+R 225 17 2 2 us=0 next=10 d=5a0a16fd
+R 226 17 2 2 us=0 next=10 d=5a0a16fd
+R 227 17 2 2 us=0 next=10 d=5a0a16fd
+R 228 17 2 2 us=0 next=10 d=5a0a16fd
+R 229 17 2 2 us=0 next=10 d=5a0a16fd
+R 230 17 2 2 us=0 next=10 d=5a0a16fd
+R 231 17 2 2 us=0 next=10 d=5a0a16fd
+R 232 17 2 2 us=0 next=10 d=5a0a16fd
+R 233 17 2 2 us=0 next=10 d=5a0a16fd
+R 234 17 2 2 us=0 next=10 d=5a0a16fd
+R 235 17 2 2 us=0 next=10 d=5a0a16fd
+R 236 17 2 2 us=0 next=10 d=5a0a16fd
+R 237 17 2 2 us=0 next=10 d=5a0a16fd
+R 238 17 2 2 us=0 next=10 d=5a0a16fd
+R 239 17 2 2 us=0 next=10 d=5a0a16fd
+R 240 17 2 2 us=0 next=10 d=5a0a16fd
+R 241 17 2 2 us=0 next=10 d=5a0a16fd
+R 242 17 2 2 us=0 next=10 d=5a0a16fd
+R 243 17 2 2 us=0 next=10 d=5a0a16fd
+R 244 17 2 2 us=0 next=10 d=5a0a16fd
+R 245 17 2 2 us=0 next=10 d=5a0a16fd
+R 246 17 2 2 us=0 next=10 d=5a0a16fd
+R 247 17 2 2 us=0 next=10 d=5a0a16fd
+R 248 17 2 2 us=0 next=10 d=5a0a16fd
+R 249 17 2 2 us=0 next=10 d=5a0a16fd
+R 250 17 2 2 us=0 next=10 d=5a0a16fd
+R 251 17 2 2 us=0 next=10 d=5a0a16fd
+R 252 17 2 2 us=0 next=10 d=5a0a16fd
+R 253 17 2 2 us=0 next=10 d=5a0a16fd
+R 254 17 2 2 us=0 next=10 d=5a0a16fd
+R 255 17 2 2 us=0 next=10 d=5a0a16fd
+R 256 17 2 2 us=0 next=10 d=5a0a16fd
+R 257 17 2 2 us=0 next=10 d=5a0a16fd
+R 258 17 2 2 us=0 next=10 d=5a0a16fd
+R 259 17 2 2 us=0 next=10 d=5a0a16fd
+R 260 17 2 2 us=0 next=10 d=5a0a16fd
+R 261 17 2 2 us=0 next=10 d=5a0a16fd
+R 262 17 2 2 us=0 next=10 d=5a0a16fd
+R 263 17 2 2 us=0 next=10 d=5a0a16fd
+R 264 17 2 2 us=0 next=10 d=5a0a16fd
+R 265 17 2 2 us=0 next=10 d=5a0a16fd
+R 266 17 2 2 us=0 next=10 d=5a0a16fd
+R 267 17 2 2 us=0 next=10 d=5a0a16fd
+R 268 17 2 2 us=0 next=10 d=5a0a16fd
+R 269 17 2 2 us=0 next=10 d=5a0a16fd
+R 270 17 2 2 us=0 next=10 d=5a0a16fd
+R 271 17 2 2 us=0 next=10 d=5a0a16fd
+R 272 17 2 2 us=0 next=10 d=5a0a16fd
+R 273 17 2 2 us=0 next=10 d=5a0a16fd
+R 274 17 2 2 us=0 next=10 d=5a0a16fd
+R 275 17 2 2 us=0 next=10 d=5a0a16fd
+R 276 17 2 2 us=0 next=10 d=5a0a16fd
+R 277 17 2 2 us=0 next=10 d=5a0a16fd
+R 278 17 2 2 us=0 next=10 d=5a0a16fd
+R 279 17 2 2 us=0 next=10 d=5a0a16fd
+R 280 17 2 2 us=0 next=10 d=5a0a16fd
+R 281 17 2 2 us=0 next=10 d=5a0a16fd
+R 282 17 2 2 us=0 next=10 d=5a0a16fd
+R 283 17 2 2 us=0 next=10 d=5a0a16fd
+R 284 17 2 2 us=0 next=10 d=5a0a16fd
+R 285 17 2 2 us=0 next=10 d=5a0a16fd
+R 286 17 2 2 us=0 next=10 d=5a0a16fd
+R 287 17 2 2 us=0 next=10 d=5a0a16fd
+R 288 17 2 2 us=0 next=10 d=5a0a16fd
+R 289 17 2 2 us=0 next=10 d=5a0a16fd
+R 290 17 2 2 us=0 next=10 d=5a0a16fd
+R 291 17 2 2 us=0 next=10 d=5a0a16fd
+R 292 17 2 2 us=0 next=10 d=5a0a16fd
+R 293 17 2 2 us=0 next=10 d=5a0a16fd
+R 294 17 2 2 us=0 next=10 d=5a0a16fd
+R 295 17 2 2 us=0 next=10 d=5a0a16fd
+R 296 17 2 2 us=0 next=10 d=5a0a16fd
+R 297 17 2 2 us=0 next=10 d=5a0a16fd
+R 298 17 2 2 us=0 next=10 d=5a0a16fd
+R 299 17 2 2 us=0 next=10 d=5a0a16fd
+R 300 17 2 2 us=0 next=10 d=5a0a16fd
+R 301 17 2 2 us=0 next=10 d=5a0a16fd
+R 302 17 2 2 us=0 next=10 d=5a0a16fd
+R 303 17 2 2 us=0 next=10 d=5a0a16fd
+R 304 17 2 2 us=0 next=10 d=5a0a16fd
+R 305 17 2 2 us=0 next=10 d=5a0a16fd
+R 306 17 2 2 us=0 next=10 d=5a0a16fd
+R 307 17 2 2 us=0 next=10 d=5a0a16fd
+R 308 17 2 2 us=0 next=10 d=5a0a16fd
+R 309 17 2 2 us=0 next=10 d=5a0a16fd
+R 310 17 2 2 us=0 next=10 d=5a0a16fd
+R 311 17 2 2 us=0 next=10 d=5a0a16fd
+R 312 17 2 2 us=0 next=10 d=5a0a16fd
+R 313 17 2 2 us=0 next=10 d=5a0a16fd
+R 314 17 2 2 us=0 next=10 d=5a0a16fd
+R 315 17 2 2 us=0 next=10 d=5a0a16fd
+R 316 17 2 2 us=0 next=10 d=5a0a16fd
+R 319 19 1 1 us=0 next=240010 d=5e117142
+R 321 25 1 1 us=0 d=a3806b96
+R 322 25 1 1 us=0 d=0795cf1d
+R 323 25 1 1 us=0 d=670c61e7
+R 324 25 1 1 us=0 d=e6252108
+R 325 25 1 1 us=0 d=8edb0ac6
+R 326 25 1 1 us=0 d=82666c2e
+R 327 25 2 2 us=0 d=01faa0ea
+R 328 28 1 1 us=0 d=560d9694
+R 329 28 1 1 us=0 d=911351df
+R 330 28 1 1 us=0 d=36e96162
+R 331 28 1 1 us=0 d=cfa8ea92
+R 332 28 1 1 us=0 d=7196fedf
+R 333 28 1 1 us=0 d=d0d0714b
+R 334 28 2 2 us=0 d=b8840bb1
+R 335 27 1 1 us=0 d=d0d0714b
+R 336 26 1 1 us=0 d=2cf37424
+R 337 24 3 3 us=0 d=e12ab5be
+R 339 33 1 1 us=0 d=972c8613
+R 341 16 2 2 us=0 d=2d44f777
+R 343 16 2 2 us=0 d=862bbd6f
+R 345 16 2 2 us=0 d=862bbd6f
+R 347 16 2 2 us=0 d=862bbd6f
+R 349 16 2 2 us=0 d=862bbd6f
+R 352 16 2 2 us=0 next=-30064650255 d=862bbd6f
+R 354 19 6 6 us=0 next=1000000 d=563eb20b
+R 357 17 2 2 us=0 next=900000 d=9ffcd76f
+R 358 17 2 2 us=0 next=900000 d=9ffcd76f
+R 359 17 2 2 us=0 next=900000 d=9ffcd76f
+R 360 17 2 2 us=0 next=900000 d=9ffcd76f
+R 361 17 2 2 us=0 next=900000 d=9ffcd76f
+R 362 17 2 2 us=0 next=900000 d=9ffcd76f
+R 363 17 2 2 us=0 next=900000 d=9ffcd76f
+R 364 17 2 2 us=0 next=900000 d=9ffcd76f
+R 365 17 2 2 us=0 next=900000 d=9ffcd76f
+R 366 17 2 2 us=0 next=900000 d=9ffcd76f
+R 367 17 2 2 us=0 next=900000 d=9ffcd76f
+R 368 17 2 2 us=0 next=900000 d=9ffcd76f
+R 369 17 2 2 us=0 next=900000 d=9ffcd76f
+R 370 17 2 2 us=0 next=900000 d=9ffcd76f
+R 371 17 2 2 us=0 next=900000 d=9ffcd76f
+R 372 17 2 2 us=0 next=900000 d=9ffcd76f
+R 373 17 2 2 us=0 next=900000 d=9ffcd76f
+R 374 17 2 2 us=0 next=900000 d=9ffcd76f
+R 375 17 2 2 us=0 next=900000 d=9ffcd76f
+R 376 17 2 2 us=0 next=10 d=1fa5dd71
+R 379 19 1 1 us=0 next=240010 d=dc8ca1f4
+R 381 25 1 1 us=0 d=a3806b96
+R 382 25 1 1 us=0 d=0795cf1d
+R 383 25 1 1 us=0 d=670c61e7
+R 384 25 1 1 us=0 d=e6252108
+R 385 25 1 1 us=0 d=8edb0ac6
+R 386 25 1 1 us=0 d=82666c2e
+R 387 25 2 2 us=0 d=01faa0ea
+R 388 28 1 1 us=0 d=560d9694
+R 389 28 1 1 us=0 d=911351df
+R 390 28 1 1 us=0 d=36e96162
+R 391 28 1 1 us=0 d=cfa8ea92
+R 392 28 1 1 us=0 d=7196fedf
+R 393 28 1 1 us=0 d=d0d0714b
+R 394 28 2 2 us=0 d=b8840bb1
+R 395 27 1 1 us=0 d=d0d0714b
+R 396 26 1 1 us=0 d=2cf37424
+R 397 24 3 3 us=0 d=e12ab5be
+R 399 33 1 1 us=0 d=972c8613
+R 401 16 2 2 us=0 d=2d44f777
+R 403 16 2 2 us=0 d=5e5111e0
+R 405 16 2 2 us=0 d=5e5111e0
+R 407 16 2 2 us=0 d=5e5111e0
+R 409 16 2 2 us=0 d=5e5111e0
+R 412 16 2 2 us=0 next=-30064650255 d=5e5111e0
+R 414 19 6 6 us=0 next=1000000 d=8447e143
+R 417 19 1 1 us=0 next=1000000 d=88051e31
+R 420 17 2 2 us=0 next=900000 d=3c0c921e
+R 421 17 2 2 us=0 next=900000 d=3c0c921e
+R 424 19 3 3 us=0 next=1000000 d=638e3d3a
+R 426 25 1 1 us=0 d=79898977
+R 427 25 1 1 us=0 d=eb93900c
+R 428 25 1 1 us=0 d=82666c2e
+R 429 25 1 1 us=0 d=59e88d9d
+R 430 25 1 1 us=0 d=8edb0ac6
+R 431 25 1 1 us=0 d=04712197
+R 432 25 2 2 us=0 d=01faa0ea
+R 433 28 1 1 us=0 d=560d9694
+R 434 28 1 1 us=0 d=1c211f81
+R 435 28 1 1 us=0 d=ac89e1c6
+R 436 28 1 1 us=0 d=354b1102
+R 437 28 1 1 us=0 d=128b9cd5
+R 438 28 1 1 us=0 d=2c47aaa4
+R 439 28 1 1 us=0 d=ad85a74c
+R 440 28 2 2 us=0 d=b8840bb1
+R 441 27 1 1 us=0 d=ad85a74c
+R 442 26 1 1 us=0 d=2cf37424
+R 443 24 4 4 us=0 d=45543a57
+R 446 33 1 1 us=0 d=972c8613
+R 448 16 2 2 us=0 d=2d44f777
+R 450 16 2 2 us=0 d=5779b877
+R 452 16 2 2 us=0 d=5779b877
+R 454 16 2 2 us=0 d=5779b877
+R 456 16 2 2 us=0 d=5779b877
+R 459 16 2 2 us=0 next=-30064650255 d=5779b877
+R 461 19 6 6 us=0 next=1000000 d=a4c1e4a7
+R 464 17 6 6 us=0 next=1000000 d=14e09142
+R 465 17 6 6 us=0 next=1000000 d=14e09142
+R 466 17 6 6 us=0 next=1000000 d=14e09142
+R 467 17 6 6 us=0 next=1000000 d=14e09142
+R 468 17 6 6 us=0 next=1000000 d=14e09142
+R 469 17 6 6 us=0 next=1000000 d=14e09142
+R 470 17 6 6 us=0 next=1000000 d=14e09142
+R 471 17 6 6 us=0 next=1000000 d=14e09142
+R 474 16 2 2 us=0 next=-1967095011568 d=2d44f777
+R 477 19 5 5 us=0 next=120025 d=55e6d2bc
+R 480 17 6 6 us=0 next=120025 d=4d69d646
+R 481 17 6 6 us=0 next=120025 d=4d69d646
+R 482 17 6 6 us=0 next=120025 d=4d69d646
+R 483 17 6 6 us=0 next=120025 d=4d69d646
+R 484 17 6 6 us=0 next=120025 d=4d69d646
+R 485 17 6 6 us=0 next=120025 d=4d69d646
+R 486 17 6 6 us=0 next=120025 d=4d69d646
+R 487 17 6 6 us=0 next=120025 d=4d69d646
+R 490 17 2 2 us=0 next=120025 d=bf664188
+R 493 17 6 6 us=0 next=120025 d=4d69d646
+R 494 17 6 6 us=0 next=120025 d=4d69d646
+R 495 17 6 6 us=0 next=120025 d=4d69d646
+R 496 17 6 6 us=0 next=120025 d=4d69d646
+R 497 17 6 6 us=0 next=120025 d=4d69d646
+R 498 17 6 6 us=0 next=120025 d=4d69d646
+R 499 17 6 6 us=0 next=120025 d=4d69d646
+R 500 17 6 6 us=0 next=120025 d=4d69d646
+R 503 16 8 8 us=0 next=120025 d=fcc9c382
+R 506 17 6 6 us=0 next=120025 d=4d69d646
+R 507 17 6 6 us=0 next=120025 d=4d69d646
+R 508 17 6 6 us=0 next=120025 d=4d69d646
+R 509 17 6 6 us=0 next=120025 d=4d69d646
+R 510 17 6 6 us=0 next=120025 d=4d69d646
+R 511 17 6 6 us=0 next=120025 d=4d69d646
+R 512 17 6 6 us=0 next=120025 d=4d69d646
+R 513 17 6 6 us=0 next=120025 d=4d69d646
+R 516 16 2 2 us=0 next=120025 d=f6f7b547
+R 519 17 6 6 us=0 next=120025 d=4d69d646
+R 520 17 6 6 us=0 next=120025 d=4d69d646
+R 521 17 6 6 us=0 next=120025 d=4d69d646
+R 522 17 6 6 us=0 next=120025 d=4d69d646
+R 523 17 6 6 us=0 next=120025 d=4d69d646
+R 524 17 6 6 us=0 next=120025 d=4d69d646
+R 525 17 6 6 us=0 next=120025 d=4d69d646
+R 526 17 6 6 us=0 next=120025 d=4d69d646
+R 529 16 2 2 us=0 next=120025 d=f6f7b547
+R 532 17 6 6 us=0 next=120025 d=4d69d646
+R 533 17 6 6 us=0 next=120025 d=4d69d646
+R 534 17 6 6 us=0 next=120025 d=4d69d646
+R 535 17 6 6 us=0 next=120025 d=4d69d646
+R 536 17 6 6 us=0 next=120025 d=4d69d646
+R 537 17 6 6 us=0 next=120025 d=4d69d646
+R 538 17 6 6 us=0 next=120025 d=4d69d646
+R 539 17 6 6 us=0 next=120025 d=4d69d646
+R 541 25 1 1 us=0 d=a3806b96
+R 542 25 1 1 us=0 d=0795cf1d
+R 543 25 1 1 us=0 d=670c61e7
+R 544 25 1 1 us=0 d=e6252108
+R 545 25 1 1 us=0 d=8edb0ac6
+R 546 25 1 1 us=0 d=82666c2e
+R 547 25 2 2 us=0 d=01faa0ea
+R 548 28 1 1 us=0 d=560d9694
+R 549 28 1 1 us=0 d=1c211f81
+R 550 28 1 1 us=0 d=ac89e1c6
+R 551 28 1 1 us=0 d=354b1102
+R 552 28 1 1 us=0 d=128b9cd5
+R 553 28 1 1 us=0 d=2c47aaa4
+R 554 28 2 2 us=0 d=b8840bb1
+R 555 27 1 1 us=0 d=2c47aaa4
+R 556 26 1 1 us=0 d=2cf37424
+R 557 24 2 2 us=0 d=34a60963
+R 559 33 1 1 us=0 d=972c8613
+R 561 16 2 2 us=0 d=2d44f777
+R 563 16 2 2 us=0 d=9e2e8577
+R 565 16 2 2 us=0 d=9e2e8577
+R 567 16 2 2 us=0 d=9e2e8577
+R 569 16 2 2 us=0 d=9e2e8577
+R 571 16 2 2 us=0 d=9e2e8577
+R 573 16 2 2 us=0 d=9e2e8577
+R 575 16 2 2 us=0 d=9e2e8577
+R 577 16 2 2 us=0 d=9e2e8577
+R 579 16 2 2 us=0 d=9e2e8577
+R 581 16 2 2 us=0 d=9e2e8577
+R 583 16 2 2 us=0 d=9e2e8577
+R 586 16 2 2 us=0 next=-90194192399 d=9e2e8577
+R 588 19 6 6 us=0 next=1000000 d=276825d4
+R 591 17 2 2 us=0 next=1000000 d=f9b9e4a0
+R 594 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 595 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 596 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 597 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 598 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 599 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 600 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 601 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 604 16 2 2 us=0 next=1000000 d=6f180300
+R 607 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 608 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 609 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 610 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 611 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 612 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 613 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 614 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 617 16 2 2 us=0 next=1000000 d=6f180300
+R 620 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 621 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 622 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 623 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 624 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 625 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 626 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 627 17 6 6 us=0 next=1000000 d=88ddc6a7
+R 629 25 1 1 us=0 d=bbe1122a
+R 630 25 1 1 us=0 d=5035ff5f
+R 631 25 1 1 us=0 d=f29ebb38
+R 632 25 1 1 us=0 d=e6252108
+R 633 25 1 1 us=0 d=8ee635fc
+R 634 25 1 1 us=0 d=f29ebb38
+R 635 25 2 2 us=0 d=01faa0ea
+R 636 28 1 1 us=0 d=560d9694
+R 637 28 1 1 us=0 d=1c211f81
+R 638 28 1 1 us=0 d=ac89e1c6
+R 639 28 1 1 us=0 d=354b1102
+R 640 28 1 1 us=0 d=128b9cd5
+R 641 28 1 1 us=0 d=2c47aaa4
+R 642 28 1 1 us=0 d=054982a4
+R 643 28 1 1 us=0 d=de624f0a
+R 644 28 1 1 us=0 d=f34de5a3
+R 645 28 1 1 us=0 d=7a8427e7
+R 646 28 1 1 us=0 d=7a6d34ff
+R 647 28 1 1 us=0 d=fbb4ccd8
+R 648 28 1 1 us=0 d=5a57319e
+R 649 28 2 2 us=0 d=b8840bb1
+R 650 27 1 1 us=0 d=5a57319e
+R 651 26 1 1 us=0 d=2cf37424
+R 652 24 2 2 us=0 d=34a60963
+R 654 33 1 1 us=0 d=972c8613
+R 656 16 2 2 us=0 d=2d44f777
+R 658 16 2 2 us=0 d=1cdfa8ba
+R 660 16 2 2 us=0 d=1cdfa8ba
+R 662 16 2 2 us=0 d=1cdfa8ba
+R 664 16 2 2 us=0 d=1cdfa8ba
+R 667 16 2 2 us=0 next=-30064650255 d=1cdfa8ba
+R 669 19 6 6 us=0 next=1000000 d=a7226c8a
+R 672 17 2 2 us=0 next=1000000 d=178d5a0a
+R 675 19 6 6 us=0 next=1140000 d=2f9e498c
+R 678 19 3 3 us=0 next=1140000 d=d39a8925
+R 681 16 2 2 us=0 next=-2860448209136 d=2d44f777
+R 684 19 5 5 us=0 next=1260006 d=cb80d364
+R 687 18 1 1 us=0 next=1260006 d=3372702b
+R 688 18 1 1 us=0 next=1140010 d=d7d81294
+R 691 17 6 6 us=0 next=1140020 d=39c06af1
+R 692 17 6 6 us=0 next=1140020 d=39c06af1
+R 693 17 6 6 us=0 next=1140020 d=39c06af1
+R 694 17 6 6 us=0 next=1140020 d=39c06af1
+R 695 17 6 6 us=0 next=1140020 d=39c06af1
+R 696 17 6 6 us=0 next=1140020 d=39c06af1
+R 697 17 6 6 us=0 next=1140020 d=39c06af1
+R 698 17 6 6 us=0 next=1140020 d=39c06af1
+R 701 19 3 3 us=0 next=1260006 d=ceae0c26
+R 703 25 1 1 us=0 d=8da4549f
+R 704 25 1 1 us=0 d=71c7c67d
+R 705 25 1 1 us=0 d=670c61e7
+R 706 25 1 1 us=0 d=e6252108
+R 707 25 1 1 us=0 d=8edb0ac6
+R 708 25 1 1 us=0 d=f29ebb38
+R 709 25 2 2 us=0 d=01faa0ea
+R 710 28 1 1 us=0 d=560d9694
+R 711 28 1 1 us=0 d=1c211f81
+R 712 28 1 1 us=0 d=ac89e1c6
+R 713 28 1 1 us=0 d=354b1102
+R 714 28 1 1 us=0 d=128b9cd5
+R 715 28 1 1 us=0 d=2c47aaa4
+R 716 28 1 1 us=0 d=297aaf17
+R 717 28 1 1 us=0 d=6282a201
+R 718 28 2 2 us=0 d=b8840bb1
+R 719 27 1 1 us=0 d=6282a201
+R 720 26 1 1 us=0 d=2cf37424
+R 721 24 2 2 us=0 d=34a60963
+R 724 33 1 1 us=0 d=972c8613
+R 726 16 2 2 us=0 d=2d44f777
+R 728 16 2 2 us=0 d=59173540
+R 730 16 2 2 us=0 d=59173540
+R 732 16 2 2 us=0 d=59173540
+R 734 16 2 2 us=0 d=59173540
+R 737 16 2 2 us=0 next=-30064650255 d=59173540
+R 739 19 6 6 us=0 next=1000000 d=648cee4a
+R 742 17 2 2 us=0 next=1000000 d=e5d805ee
+R 745 16 2 2 us=0 next=1000000 d=22fe6c0c
+R 748 19 6 6 us=0 next=1140000 d=95c57551
+R 751 19 4 4 us=0 next=2000000 d=2cf512a3
+R 753 19 1 1 us=0 next=2000000 d=d8be3a67
+R 755 25 1 1 us=0 d=fdecc053
+R 756 25 1 1 us=0 d=5035ff5f
+R 757 25 1 1 us=0 d=670c61e7
+R 758 25 1 1 us=0 d=e6252108
+R 759 25 1 1 us=0 d=8edb0ac6
+R 760 25 1 1 us=0 d=f29ebb38
+R 761 25 2 2 us=0 d=01faa0ea
+R 762 28 1 1 us=0 d=560d9694
+R 763 28 1 1 us=0 d=1c211f81
+R 764 28 1 1 us=0 d=ac89e1c6
+R 765 28 1 1 us=0 d=354b1102
+R 766 28 1 1 us=0 d=128b9cd5
+R 767 28 1 1 us=0 d=2c47aaa4
+R 768 28 1 1 us=0 d=6ce7ae81
+R 769 28 2 2 us=0 d=b8840bb1
+R 770 27 1 1 us=0 d=6ce7ae81
+R 771 26 1 1 us=0 d=2cf37424
+R 772 24 3 3 us=0 d=e12ab5be
+R 775 33 1 1 us=0 d=972c8613
+R 777 16 2 2 us=0 d=2d44f777
+R 779 16 2 2 us=0 d=80b48a15
+R 781 16 2 2 us=0 d=80b48a15
+R 783 16 2 2 us=0 d=80b48a15
+R 785 16 2 2 us=0 d=80b48a15
+R 788 16 2 2 us=0 next=-30064650255 d=80b48a15
+R 790 19 6 6 us=0 next=1000000 d=1c4915d2
+R 793 17 2 2 us=0 next=1000000 d=44e1c859
+R 796 16 2 2 us=0 next=1000000 d=3aa9edd3
+R 799 19 6 6 us=0 next=1140000 d=fdeeda5b
+R 802 19 4 4 us=0 next=2000000 d=8f43c290
+R 804 19 1 1 us=0 next=2000000 d=4c9b146e
+R 806 25 1 1 us=0 d=fdecc053
+R 807 25 1 1 us=0 d=5035ff5f
+R 808 25 1 1 us=0 d=670c61e7
+R 809 25 1 1 us=0 d=e6252108
+R 810 25 1 1 us=0 d=8edb0ac6
+R 811 25 1 1 us=0 d=f29ebb38
+R 812 25 2 2 us=0 d=01faa0ea
+R 813 28 1 1 us=0 d=560d9694
+R 814 28 1 1 us=0 d=f0ef675d
+R 815 28 1 1 us=0 d=13119cd4
+R 816 28 1 1 us=0 d=006199eb
+R 817 28 1 1 us=0 d=989c416c
+R 818 28 1 1 us=0 d=ecea6027
+R 819 28 1 1 us=0 d=01fe1170
+R 820 28 2 2 us=0 d=b8840bb1
+R 821 27 1 1 us=0 d=01fe1170
+R 822 26 1 1 us=0 d=2cf37424
+R 823 24 3 3 us=0 d=e12ab5be
+DIGEST 69607ad8
+LOGGED 0
