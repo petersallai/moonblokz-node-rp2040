@@ -52,6 +52,8 @@ class Console(unittest.TestCase):
         self.assertTrue(bench.console_report(self.log())[1])
 
     def test_the_times_of_lost_lines(self):
+        one = self.log(notice='[WARN] rp_usb_console: 1 lines lost').replace('sent=60', 'sent=3')
+        self.assertIn('full queue: not measured, 1 of 3', bench.console_report(one)[0][0])
         log = self.log() + '[INFO] bench: LINE lost us=9\n' * 8
         report, good = bench.console_report(log)
         self.assertTrue(good)

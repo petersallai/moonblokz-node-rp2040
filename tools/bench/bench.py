@@ -422,9 +422,11 @@ def console_report(text):
                and all(f'[{level}]' in part[i + 1] for i, _, level in notices)),
               ('a long line is cut and ended',
                lines[long].endswith('x...') and lines[long + 1:long + 2] == ['[INFO] bench: AFTER long'])]
-    fast = gone or sorted(burst)[:max(lost - 1, 1)]  # the last lost line is not among the times
+    # The last lost line is not among the times of the burst.
+    fast = gone or sorted(burst)[:lost - 1]
+    full = f'median {statistics.median(fast)} µs' if fast else 'not measured'
     out = [f'Head line on the console, room in the queue: median {statistics.median(room)} µs '
-           f'(max {max(room)}); full queue: median {statistics.median(fast)} µs, '
+           f'(max {max(room)}); full queue: {full}, '
            f'{lost} of {sent} lines lost.', '']
     out += [f'- {name}: {"yes" if good else "FAILED"}' for name, good in checks] + ['']
     return out, all(good for _, good in checks)
