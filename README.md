@@ -1,3 +1,5 @@
+> **This repository has moved.** MoonBlokz is developed in one repository now: [moonblokz/moonblokz](https://github.com/moonblokz/moonblokz). The content of this one is in [`firmware/moonblokz-node-rp2040`](https://github.com/moonblokz/moonblokz/tree/main/firmware/moonblokz-node-rp2040), with its history. This copy is archived and no longer changes.
+
 # moonblokz-node-rp2040
 
 MoonBlokz node firmware for RP2040 boards with an SX1262 LoRa radio (Raspberry Pi Pico + Waveshare board). The board binary of the node (DEC-288): it owns the executor, the core assignment, the peripherals, the stacks and the capacity profile, and runs the chain through [`moonblokz-node-runtime`](https://github.com/petersallai/moonblokz-node-runtime).
